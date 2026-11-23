@@ -1,0 +1,791 @@
+[
+  {
+    "courseId": "CS-1000",
+    "title": "Computing Fundamentals",
+    "semesterHours": 3,
+    "prerequisites": [],
+    "termsOffered": [
+      "FALL",
+      "SPRING"
+    ],
+    "attributes": [
+      "FREE_ELECTIVE"
+    ]
+  },
+  {
+    "courseId": "CS-1010",
+    "title": "Intro to Programming",
+    "semesterHours": 3,
+    "prerequisites": [],
+    "termsOffered": [
+      "FALL",
+      "SPRING",
+      "SUMMER"
+    ],
+    "attributes": [
+      "CS_CORE"
+    ]
+  },
+  {
+    "courseId": "CS-1020",
+    "title": "Object-Oriented Programming",
+    "semesterHours": 3,
+    "prerequisites": [
+      "CS-1010"
+    ],
+    "termsOffered": [
+      "FALL",
+      "SPRING"
+    ],
+    "attributes": [
+      "CS_CORE"
+    ]
+  },
+  {
+    "courseId": "CS-1500",
+    "title": "Intro to Computer Systems",
+    "semesterHours": 3,
+    "prerequisites": [
+      "CS-1010"
+    ],
+    "termsOffered": [
+      "FALL",
+      "SPRING"
+    ],
+    "attributes": [
+      "CS_CORE"
+    ]
+  },
+  {
+    "courseId": "CS-1800",
+    "title": "Ethics in Computing",
+    "semesterHours": 3,
+    "prerequisites": [
+      "CS-1010"
+    ],
+    "termsOffered": [
+      "FALL",
+      "SPRING",
+      "SUMMER"
+    ],
+    "attributes": [
+      "CS_CORE"
+    ]
+  },
+  {
+    "courseId": "CS-2010",
+    "title": "Data Structures",
+    "semesterHours": 3,
+    "prerequisites": [
+      "CS-1020"
+    ],
+    "termsOffered": [
+      "FALL",
+      "SPRING"
+    ],
+    "attributes": [
+      "CS_CORE"
+    ]
+  },
+  {
+    "courseId": "CS-2050",
+    "title": "Unix & Developer Tools",
+    "semesterHours": 3,
+    "prerequisites": [
+      "CS-1020"
+    ],
+    "termsOffered": [
+      "FALL",
+      "SPRING"
+    ],
+    "attributes": [
+      "CS_CORE"
+    ]
+  },
+  {
+    "courseId": "CS-2400",
+    "title": "Computer Organization",
+    "semesterHours": 3,
+    "prerequisites": [
+      "CS-2010"
+    ],
+    "termsOffered": [
+      "FALL",
+      "SPRING"
+    ],
+    "attributes": [
+      "CS_CORE"
+    ]
+  },
+  {
+    "courseId": "CS-3100",
+    "title": "Algorithms",
+    "semesterHours": 3,
+    "prerequisites": [
+      "CS-2010",
+      "MTH-2500"
+    ],
+    "termsOffered": [
+      "FALL",
+      "SPRING"
+    ],
+    "attributes": [
+      "CS_CORE"
+    ]
+  },
+  {
+    "courseId": "CS-3200",
+    "title": "Software Engineering",
+    "semesterHours": 3,
+    "prerequisites": [
+      "CS-2010"
+    ],
+    "termsOffered": [
+      "FALL",
+      "SPRING"
+    ],
+    "attributes": [
+      "CS_CORE"
+    ]
+  },
+  {
+    "courseId": "CS-3400",
+    "title": "Operating Systems",
+    "semesterHours": 3,
+    "prerequisites": [
+      "CS-2400"
+    ],
+    "termsOffered": [
+      "FALL",
+      "SPRING"
+    ],
+    "attributes": [
+      "CS_CORE"
+    ]
+  },
+  {
+    "courseId": "CS-3500",
+    "title": "Database Systems",
+    "semesterHours": 3,
+    "prerequisites": [
+      "CS-2010"
+    ],
+    "termsOffered": [
+      "FALL",
+      "SPRING"
+    ],
+    "attributes": [
+      "CS_CORE"
+    ]
+  },
+  {
+    "courseId": "CS-3600",
+    "title": "Computer Networks",
+    "semesterHours": 3,
+    "prerequisites": [
+      "CS-2400"
+    ],
+    "termsOffered": [
+      "FALL",
+      "SPRING"
+    ],
+    "attributes": [
+      "CS_ELECTIVE"
+    ]
+  },
+  {
+    "courseId": "CS-3700",
+    "title": "Human-Computer Interaction",
+    "semesterHours": 3,
+    "prerequisites": [
+      "CS-2010"
+    ],
+    "termsOffered": [
+      "FALL",
+      "SPRING"
+    ],
+    "attributes": [
+      "CS_ELECTIVE"
+    ]
+  },
+  {
+    "courseId": "CS-3800",
+    "title": "Computer Security",
+    "semesterHours": 3,
+    "prerequisites": [
+      "CS-2400"
+    ],
+    "termsOffered": [
+      "FALL",
+      "SPRING"
+    ],
+    "attributes": [
+      "CS_ELECTIVE"
+    ]
+  },
+  {
+    "courseId": "CS-4150",
+    "title": "Machine Learning",
+    "semesterHours": 3,
+    "prerequisites": [
+      "CS-2010",
+      "MTH-2410"
+    ],
+    "termsOffered": [
+      "SPRING",
+      "SUMMER"
+    ],
+    "attributes": [
+      "CS_ELECTIVE"
+    ]
+  },
+  {
+    "courseId": "CS-4300",
+    "title": "Cloud Computing",
+    "semesterHours": 3,
+    "prerequisites": [
+      "CS-3400"
+    ],
+    "termsOffered": [
+      "FALL"
+    ],
+    "attributes": [
+      "CS_ELECTIVE"
+    ]
+  },
+  {
+    "courseId": "CS-4900",
+    "title": "Senior Capstone",
+    "semesterHours": 3,
+    "prerequisites": [
+      "CS-3200"
+    ],
+    "termsOffered": [
+      "FALL",
+      "SPRING"
+    ],
+    "attributes": [
+      "CS_CORE"
+    ]
+  },
+  {
+    "courseId": "MTH-1410",
+    "title": "Precalculus",
+    "semesterHours": 3,
+    "prerequisites": [],
+    "termsOffered": [
+      "FALL",
+      "SPRING",
+      "SUMMER"
+    ],
+    "attributes": [
+      "FREE_ELECTIVE"
+    ]
+  },
+  {
+    "courseId": "MTH-1460",
+    "title": "Elementary Statistics",
+    "semesterHours": 3,
+    "prerequisites": [],
+    "termsOffered": [
+      "FALL",
+      "SPRING",
+      "SUMMER"
+    ],
+    "attributes": [
+      "FREE_ELECTIVE"
+    ]
+  },
+  {
+    "courseId": "MTH-1510",
+    "title": "Calculus I",
+    "semesterHours": 4,
+    "prerequisites": [],
+    "termsOffered": [
+      "FALL",
+      "SPRING",
+      "SUMMER"
+    ],
+    "attributes": [
+      "MATH_REQ"
+    ]
+  },
+  {
+    "courseId": "MTH-2210",
+    "title": "Calculus II",
+    "semesterHours": 4,
+    "prerequisites": [
+      "MTH-1510"
+    ],
+    "termsOffered": [
+      "FALL",
+      "SPRING"
+    ],
+    "attributes": [
+      "MATH_REQ"
+    ]
+  },
+  {
+    "courseId": "MTH-2410",
+    "title": "Linear Algebra",
+    "semesterHours": 4,
+    "prerequisites": [
+      "MTH-2210"
+    ],
+    "termsOffered": [
+      "FALL",
+      "SPRING"
+    ],
+    "attributes": [
+      "MATH_REQ"
+    ]
+  },
+  {
+    "courseId": "MTH-2500",
+    "title": "Discrete Mathematics",
+    "semesterHours": 3,
+    "prerequisites": [
+      "MTH-1510"
+    ],
+    "termsOffered": [
+      "FALL",
+      "SPRING"
+    ],
+    "attributes": [
+      "MATH_REQ"
+    ]
+  },
+  {
+    "courseId": "MTH-2510",
+    "title": "Calculus III",
+    "semesterHours": 4,
+    "prerequisites": [
+      "MTH-2210"
+    ],
+    "termsOffered": [
+      "FALL",
+      "SPRING"
+    ],
+    "attributes": [
+      "FREE_ELECTIVE"
+    ]
+  },
+  {
+    "courseId": "STAT-3000",
+    "title": "Probability & Statistics",
+    "semesterHours": 3,
+    "prerequisites": [
+      "MTH-2210"
+    ],
+    "termsOffered": [
+      "FALL",
+      "SPRING",
+      "SUMMER"
+    ],
+    "attributes": [
+      "MATH_REQ"
+    ]
+  },
+  {
+    "courseId": "ENG-1010",
+    "title": "College Writing",
+    "semesterHours": 3,
+    "prerequisites": [],
+    "termsOffered": [
+      "FALL",
+      "SPRING",
+      "SUMMER"
+    ],
+    "attributes": [
+      "GEN_ED:WRITING"
+    ]
+  },
+  {
+    "courseId": "ENG-1020",
+    "title": "Research Writing",
+    "semesterHours": 3,
+    "prerequisites": [
+      "ENG-1010"
+    ],
+    "termsOffered": [
+      "FALL",
+      "SPRING",
+      "SUMMER"
+    ],
+    "attributes": [
+      "GEN_ED:WRITING"
+    ]
+  },
+  {
+    "courseId": "ENG-2020",
+    "title": "Technical Writing",
+    "semesterHours": 3,
+    "prerequisites": [
+      "ENG-1020"
+    ],
+    "termsOffered": [
+      "FALL",
+      "SPRING",
+      "SUMMER"
+    ],
+    "attributes": [
+      "GEN_ED:WRITING"
+    ]
+  },
+  {
+    "courseId": "COM-1100",
+    "title": "Public Speaking",
+    "semesterHours": 3,
+    "prerequisites": [],
+    "termsOffered": [
+      "FALL",
+      "SPRING",
+      "SUMMER"
+    ],
+    "attributes": [
+      "GEN_ED:ORAL"
+    ]
+  },
+  {
+    "courseId": "ART-1000",
+    "title": "Intro to Art",
+    "semesterHours": 3,
+    "prerequisites": [],
+    "termsOffered": [
+      "FALL",
+      "SPRING",
+      "SUMMER"
+    ],
+    "attributes": [
+      "GEN_ED:HUMANITIES"
+    ]
+  },
+  {
+    "courseId": "PHI-1010",
+    "title": "Intro to Philosophy",
+    "semesterHours": 3,
+    "prerequisites": [],
+    "termsOffered": [
+      "FALL",
+      "SPRING"
+    ],
+    "attributes": [
+      "GEN_ED:HUMANITIES"
+    ]
+  },
+  {
+    "courseId": "HIS-1200",
+    "title": "American History",
+    "semesterHours": 3,
+    "prerequisites": [],
+    "termsOffered": [
+      "FALL",
+      "SPRING",
+      "SUMMER"
+    ],
+    "attributes": [
+      "GEN_ED:HUMANITIES"
+    ]
+  },
+  {
+    "courseId": "GEN-2300",
+    "title": "World Literature",
+    "semesterHours": 3,
+    "prerequisites": [
+      "ENG-1010"
+    ],
+    "termsOffered": [
+      "FALL",
+      "SPRING",
+      "SUMMER"
+    ],
+    "attributes": [
+      "GEN_ED:HUMANITIES"
+    ]
+  },
+  {
+    "courseId": "MUS-1000",
+    "title": "Music Appreciation",
+    "semesterHours": 3,
+    "prerequisites": [],
+    "termsOffered": [
+      "FALL",
+      "SPRING",
+      "SUMMER"
+    ],
+    "attributes": [
+      "GEN_ED:HUMANITIES"
+    ]
+  },
+  {
+    "courseId": "PSY-1010",
+    "title": "Intro to Psychology",
+    "semesterHours": 3,
+    "prerequisites": [],
+    "termsOffered": [
+      "FALL",
+      "SPRING",
+      "SUMMER"
+    ],
+    "attributes": [
+      "GEN_ED:SOCIAL"
+    ]
+  },
+  {
+    "courseId": "ECO-2010",
+    "title": "Principles of Microeconomics",
+    "semesterHours": 3,
+    "prerequisites": [],
+    "termsOffered": [
+      "FALL",
+      "SPRING",
+      "SUMMER"
+    ],
+    "attributes": [
+      "GEN_ED:SOCIAL"
+    ]
+  },
+  {
+    "courseId": "ECO-2020",
+    "title": "Principles of Macroeconomics",
+    "semesterHours": 3,
+    "prerequisites": [],
+    "termsOffered": [
+      "FALL",
+      "SPRING"
+    ],
+    "attributes": [
+      "GEN_ED:SOCIAL"
+    ]
+  },
+  {
+    "courseId": "ANT-1000",
+    "title": "Cultural Anthropology",
+    "semesterHours": 3,
+    "prerequisites": [],
+    "termsOffered": [
+      "FALL",
+      "SPRING"
+    ],
+    "attributes": [
+      "GEN_ED:SOCIAL"
+    ]
+  },
+  {
+    "courseId": "GEN-2400",
+    "title": "Intro to Sociology",
+    "semesterHours": 3,
+    "prerequisites": [],
+    "termsOffered": [
+      "FALL",
+      "SPRING",
+      "SUMMER"
+    ],
+    "attributes": [
+      "GEN_ED:SOCIAL"
+    ]
+  },
+  {
+    "courseId": "GEO-1000",
+    "title": "World Geography",
+    "semesterHours": 3,
+    "prerequisites": [],
+    "termsOffered": [
+      "FALL",
+      "SPRING",
+      "SUMMER"
+    ],
+    "attributes": [
+      "GEN_ED:SOCIAL"
+    ]
+  },
+  {
+    "courseId": "BIO-1100",
+    "title": "Biology w/ Lab",
+    "semesterHours": 4,
+    "prerequisites": [],
+    "termsOffered": [
+      "FALL",
+      "SPRING"
+    ],
+    "attributes": [
+      "GEN_ED:LAB"
+    ]
+  },
+  {
+    "courseId": "CHM-1210",
+    "title": "Chemistry w/ Lab",
+    "semesterHours": 4,
+    "prerequisites": [],
+    "termsOffered": [
+      "FALL",
+      "SPRING"
+    ],
+    "attributes": [
+      "GEN_ED:LAB"
+    ]
+  },
+  {
+    "courseId": "PHY-2110",
+    "title": "Physics I w/ Lab",
+    "semesterHours": 4,
+    "prerequisites": [
+      "MTH-1510"
+    ],
+    "termsOffered": [
+      "FALL",
+      "SPRING"
+    ],
+    "attributes": [
+      "GEN_ED:LAB"
+    ]
+  },
+  {
+    "courseId": "PHY-2120",
+    "title": "Physics II w/ Lab",
+    "semesterHours": 4,
+    "prerequisites": [
+      "PHY-2110"
+    ],
+    "termsOffered": [
+      "FALL",
+      "SPRING"
+    ],
+    "attributes": [
+      "GEN_ED:LAB"
+    ]
+  },
+  {
+    "courseId": "AST-1000",
+    "title": "Astronomy w/ Lab",
+    "semesterHours": 4,
+    "prerequisites": [],
+    "termsOffered": [
+      "FALL",
+      "SPRING"
+    ],
+    "attributes": [
+      "GEN_ED:LAB"
+    ]
+  },
+  {
+    "courseId": "SPA-1010",
+    "title": "Elementary Spanish I",
+    "semesterHours": 3,
+    "prerequisites": [],
+    "termsOffered": [
+      "FALL",
+      "SPRING"
+    ],
+    "attributes": [
+      "FREE_ELECTIVE"
+    ]
+  },
+  {
+    "courseId": "SPA-1020",
+    "title": "Elementary Spanish II",
+    "semesterHours": 3,
+    "prerequisites": [
+      "SPA-1010"
+    ],
+    "termsOffered": [
+      "FALL",
+      "SPRING"
+    ],
+    "attributes": [
+      "FREE_ELECTIVE"
+    ]
+  },
+  {
+    "courseId": "PE-1100",
+    "title": "Wellness",
+    "semesterHours": 1,
+    "prerequisites": [],
+    "termsOffered": [
+      "FALL",
+      "SPRING",
+      "SUMMER"
+    ],
+    "attributes": [
+      "FREE_ELECTIVE"
+    ]
+  },
+  {
+    "courseId": "GEN-1100",
+    "title": "First-Year Seminar",
+    "semesterHours": 3,
+    "prerequisites": [],
+    "termsOffered": [
+      "FALL",
+      "SPRING"
+    ],
+    "attributes": [
+      "FREE_ELECTIVE"
+    ]
+  },
+  {
+    "courseId": "BUS-1010",
+    "title": "Intro to Business",
+    "semesterHours": 3,
+    "prerequisites": [],
+    "termsOffered": [
+      "FALL",
+      "SPRING"
+    ],
+    "attributes": [
+      "FREE_ELECTIVE"
+    ]
+  },
+  {
+    "courseId": "ACC-2010",
+    "title": "Financial Accounting",
+    "semesterHours": 3,
+    "prerequisites": [],
+    "termsOffered": [
+      "FALL",
+      "SPRING"
+    ],
+    "attributes": [
+      "FREE_ELECTIVE"
+    ]
+  },
+  {
+    "courseId": "MKT-2100",
+    "title": "Principles of Marketing",
+    "semesterHours": 3,
+    "prerequisites": [],
+    "termsOffered": [
+      "FALL",
+      "SPRING"
+    ],
+    "attributes": [
+      "FREE_ELECTIVE"
+    ]
+  },
+  {
+    "courseId": "BUS-2300",
+    "title": "Business Statistics",
+    "semesterHours": 3,
+    "prerequisites": [],
+    "termsOffered": [
+      "FALL",
+      "SPRING"
+    ],
+    "attributes": [
+      "FREE_ELECTIVE"
+    ]
+  },
+  {
+    "courseId": "BUS-2500",
+    "title": "Business Law",
+    "semesterHours": 3,
+    "prerequisites": [],
+    "termsOffered": [
+      "FALL",
+      "SPRING"
+    ],
+    "attributes": [
+      "FREE_ELECTIVE"
+    ]
+  }
+]

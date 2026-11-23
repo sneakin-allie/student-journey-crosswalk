@@ -1,0 +1,234 @@
+{
+  "entries": [
+    {
+      "from": "CS 110",
+      "to": "CS-1000",
+      "satisfies": "FREE_ELECTIVE",
+      "confidence": 0.89,
+      "rationale": "Not required for the major; counts as elective credit."
+    },
+    {
+      "from": "CS 141",
+      "to": "CS-1010",
+      "satisfies": "CS_CORE",
+      "confidence": 0.97,
+      "rationale": "Same topics and language; matching outcomes."
+    },
+    {
+      "from": "CS 142",
+      "to": "CS-1020",
+      "satisfies": "CS_CORE",
+      "confidence": 0.94,
+      "rationale": "Object-oriented design and testing; matching outcomes. Also waives CS-1500."
+    },
+    {
+      "from": "CS 143",
+      "to": "CS-2010",
+      "satisfies": "CS_CORE",
+      "confidence": 0.93,
+      "rationale": "Covers lists, trees, hashing and complexity, matching Data Structures."
+    },
+    {
+      "from": "CS 160",
+      "to": null,
+      "satisfies": "FREE_ELECTIVE",
+      "confidence": 0.64,
+      "rationale": "Northgate has no 1000-level web course; applied as lower-division elective credit. Needs review.",
+      "flags": [
+        "no_direct_equivalent"
+      ]
+    },
+    {
+      "from": "CS 210",
+      "to": "MTH-2500",
+      "satisfies": "MATH",
+      "confidence": 0.89,
+      "rationale": "Logic, sets, proofs and graphs match Discrete Mathematics."
+    },
+    {
+      "from": "MATH 141",
+      "to": "MTH-1410",
+      "satisfies": "FREE_ELECTIVE",
+      "confidence": 0.95,
+      "rationale": "Below the major's math level; counts as elective credit."
+    },
+    {
+      "from": "MATH 146",
+      "to": "MTH-1460",
+      "satisfies": "FREE_ELECTIVE",
+      "confidence": 0.91,
+      "rationale": "Lower-division statistics; does not satisfy STAT-3000 (upper-division)."
+    },
+    {
+      "from": "MATH 151",
+      "to": "MTH-1510",
+      "satisfies": "MATH",
+      "confidence": 0.88,
+      "rationale": "Same content. Northgate’s course is 4 credits, so the requirement is met but 3.33 credits count."
+    },
+    {
+      "from": "MATH 152",
+      "to": "MTH-2210",
+      "satisfies": "MATH",
+      "confidence": 0.88,
+      "rationale": "Same content. Northgate’s course is 4 credits, so the requirement is met but 3.33 credits count."
+    },
+    {
+      "from": "MATH 153",
+      "to": "MTH-2510",
+      "satisfies": "FREE_ELECTIVE",
+      "confidence": 0.9,
+      "rationale": "Multivariable calculus; not required for the major, counts as elective credit."
+    },
+    {
+      "from": "MATH 220",
+      "to": "MTH-2410",
+      "satisfies": "MATH",
+      "confidence": 0.87,
+      "rationale": "Same content. Northgate’s course is 4 credits, so the requirement is met but 3.33 credits count."
+    },
+    {
+      "from": "ENGL 101",
+      "to": "ENG-1010",
+      "satisfies": "GEN_ED",
+      "confidence": 0.96,
+      "rationale": "First-year composition; matching outcomes."
+    },
+    {
+      "from": "ENGL 102",
+      "to": "ENG-1020",
+      "satisfies": "GEN_ED",
+      "confidence": 0.93,
+      "rationale": "Research writing; matching outcomes."
+    },
+    {
+      "from": "ENGL 235",
+      "to": "ENG-2020",
+      "satisfies": "GEN_ED",
+      "confidence": 0.9,
+      "rationale": "Technical writing for professionals; matching outcomes."
+    },
+    {
+      "from": "COMM 110",
+      "to": "COM-1100",
+      "satisfies": "GEN_ED",
+      "confidence": 0.95,
+      "rationale": "Same course content."
+    },
+    {
+      "from": "PSYC 100",
+      "to": "PSY-1010",
+      "satisfies": "GEN_ED",
+      "confidence": 0.96,
+      "rationale": "Same intro psychology content."
+    },
+    {
+      "from": "ECON 201",
+      "to": "ECO-2010",
+      "satisfies": "GEN_ED",
+      "confidence": 0.94,
+      "rationale": "Same microeconomics content."
+    },
+    {
+      "from": "ECON 202",
+      "to": "ECO-2020",
+      "satisfies": "GEN_ED",
+      "confidence": 0.94,
+      "rationale": "Same macroeconomics content."
+    },
+    {
+      "from": "ANTH 100",
+      "to": "ANT-1000",
+      "satisfies": "GEN_ED",
+      "confidence": 0.92,
+      "rationale": "Same intro anthropology content."
+    },
+    {
+      "from": "SOC 101",
+      "to": "GEN-2400",
+      "satisfies": "GEN_ED",
+      "confidence": 0.93,
+      "rationale": "Same intro sociology content; Northgate lists it under GEN."
+    },
+    {
+      "from": "HIST 120",
+      "to": "HIS-1200",
+      "satisfies": "GEN_ED",
+      "confidence": 0.9,
+      "rationale": "US history survey; matching outcomes."
+    },
+    {
+      "from": "ART 100",
+      "to": "ART-1000",
+      "satisfies": "GEN_ED",
+      "confidence": 0.93,
+      "rationale": "Same art appreciation content."
+    },
+    {
+      "from": "PHIL 101",
+      "to": "PHI-1010",
+      "satisfies": "GEN_ED",
+      "confidence": 0.97,
+      "rationale": "Same intro philosophy content."
+    },
+    {
+      "from": "LIT 230",
+      "to": "GEN-2300",
+      "satisfies": "GEN_ED",
+      "confidence": 0.91,
+      "rationale": "World literature survey; matching outcomes."
+    },
+    {
+      "from": "BIOL 160",
+      "to": "BIO-1100",
+      "satisfies": "GEN_ED",
+      "confidence": 0.92,
+      "rationale": "Lab science with matching lab hours."
+    },
+    {
+      "from": "CHEM 121",
+      "to": "CHM-1210",
+      "satisfies": "GEN_ED",
+      "confidence": 0.9,
+      "rationale": "Lab science with matching lab hours."
+    },
+    {
+      "from": "HLTH 110",
+      "to": "PE-1100",
+      "satisfies": "FREE_ELECTIVE",
+      "confidence": 0.87,
+      "rationale": "Wellness course; counts as elective credit."
+    },
+    {
+      "from": "SPAN 121",
+      "to": "SPA-1010",
+      "satisfies": "FREE_ELECTIVE",
+      "confidence": 0.91,
+      "rationale": "First-term Spanish; matching outcomes."
+    },
+    {
+      "from": "SPAN 122",
+      "to": "SPA-1020",
+      "satisfies": "FREE_ELECTIVE",
+      "confidence": 0.91,
+      "rationale": "Second-term Spanish; matching outcomes."
+    }
+  ],
+  "sequences": [
+    {
+      "from": [
+        "PHYS 121",
+        "PHYS 122",
+        "PHYS 123"
+      ],
+      "to": [
+        "PHY-2110",
+        "PHY-2120"
+      ],
+      "confidence": 0.9,
+      "rationale": "The full three-quarter sequence equals Physics I and II with labs.",
+      "partialRationale": "Physics I–III together equal PHY-2110 + PHY-2120. With only part of the sequence, each quarter applies as elective credit.",
+      "partialConfidence": 0.58
+    }
+  ]
+}

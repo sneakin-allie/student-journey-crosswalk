@@ -1,0 +1,266 @@
+[
+  {
+    "CRS_SUBJ": "CS",
+    "CRS_NUM": "110",
+    "CRS_TITLE": "INTRO TO COMPUTING",
+    "QTR_HRS": 4,
+    "PREREQ_TXT": "",
+    "OFFERED": "F,W,S"
+  },
+  {
+    "CRS_SUBJ": "CS",
+    "CRS_NUM": "141",
+    "CRS_TITLE": "PROGRAMMING I",
+    "QTR_HRS": 5,
+    "PREREQ_TXT": "",
+    "OFFERED": "F,W,S"
+  },
+  {
+    "CRS_SUBJ": "CS",
+    "CRS_NUM": "142",
+    "CRS_TITLE": "PROGRAMMING II",
+    "QTR_HRS": 5,
+    "PREREQ_TXT": "CS 141 with C or better",
+    "OFFERED": "F,W,S"
+  },
+  {
+    "CRS_SUBJ": "CS",
+    "CRS_NUM": "143",
+    "CRS_TITLE": "DATA STRUCTURES & ALGORITHMS I",
+    "QTR_HRS": 5,
+    "PREREQ_TXT": "CS 142 with C or better",
+    "OFFERED": "F,W,S"
+  },
+  {
+    "CRS_SUBJ": "CS",
+    "CRS_NUM": "160",
+    "CRS_TITLE": "INTRO TO WEB DEVELOPMENT",
+    "QTR_HRS": 4,
+    "PREREQ_TXT": "",
+    "OFFERED": "F,W,S"
+  },
+  {
+    "CRS_SUBJ": "CS",
+    "CRS_NUM": "210",
+    "CRS_TITLE": "DISCRETE STRUCTURES",
+    "QTR_HRS": 5,
+    "PREREQ_TXT": "MATH 151 and CS 142",
+    "OFFERED": "F,W,S"
+  },
+  {
+    "CRS_SUBJ": "MATH",
+    "CRS_NUM": "141",
+    "CRS_TITLE": "PRECALCULUS",
+    "QTR_HRS": 5,
+    "PREREQ_TXT": "",
+    "OFFERED": "F,W,S"
+  },
+  {
+    "CRS_SUBJ": "MATH",
+    "CRS_NUM": "146",
+    "CRS_TITLE": "INTRO TO STATISTICS",
+    "QTR_HRS": 5,
+    "PREREQ_TXT": "",
+    "OFFERED": "F,W,S"
+  },
+  {
+    "CRS_SUBJ": "MATH",
+    "CRS_NUM": "151",
+    "CRS_TITLE": "CALCULUS I",
+    "QTR_HRS": 5,
+    "PREREQ_TXT": "MATH 141 with C or better",
+    "OFFERED": "F,W,S"
+  },
+  {
+    "CRS_SUBJ": "MATH",
+    "CRS_NUM": "152",
+    "CRS_TITLE": "CALCULUS II",
+    "QTR_HRS": 5,
+    "PREREQ_TXT": "MATH 151 with C or better",
+    "OFFERED": "F,W,S"
+  },
+  {
+    "CRS_SUBJ": "MATH",
+    "CRS_NUM": "153",
+    "CRS_TITLE": "CALCULUS III",
+    "QTR_HRS": 5,
+    "PREREQ_TXT": "MATH 152",
+    "OFFERED": "F,W,S"
+  },
+  {
+    "CRS_SUBJ": "MATH",
+    "CRS_NUM": "220",
+    "CRS_TITLE": "LINEAR ALGEBRA",
+    "QTR_HRS": 5,
+    "PREREQ_TXT": "MATH 152 with C or better",
+    "OFFERED": "W,S"
+  },
+  {
+    "CRS_SUBJ": "ENGL",
+    "CRS_NUM": "101",
+    "CRS_TITLE": "ENGLISH COMPOSITION I",
+    "QTR_HRS": 5,
+    "PREREQ_TXT": "",
+    "OFFERED": "F,W,S"
+  },
+  {
+    "CRS_SUBJ": "ENGL",
+    "CRS_NUM": "102",
+    "CRS_TITLE": "ENGLISH COMPOSITION II",
+    "QTR_HRS": 5,
+    "PREREQ_TXT": "ENGL 101 with C or better",
+    "OFFERED": "F,W,S"
+  },
+  {
+    "CRS_SUBJ": "ENGL",
+    "CRS_NUM": "235",
+    "CRS_TITLE": "TECHNICAL WRITING",
+    "QTR_HRS": 5,
+    "PREREQ_TXT": "ENGL 101",
+    "OFFERED": "F,W,S"
+  },
+  {
+    "CRS_SUBJ": "COMM",
+    "CRS_NUM": "110",
+    "CRS_TITLE": "PUBLIC SPEAKING",
+    "QTR_HRS": 5,
+    "PREREQ_TXT": "",
+    "OFFERED": "F,W,S"
+  },
+  {
+    "CRS_SUBJ": "PSYC",
+    "CRS_NUM": "100",
+    "CRS_TITLE": "GENERAL PSYCHOLOGY",
+    "QTR_HRS": 5,
+    "PREREQ_TXT": "",
+    "OFFERED": "F,W,S"
+  },
+  {
+    "CRS_SUBJ": "ECON",
+    "CRS_NUM": "201",
+    "CRS_TITLE": "MICROECONOMICS",
+    "QTR_HRS": 5,
+    "PREREQ_TXT": "",
+    "OFFERED": "F,W,S"
+  },
+  {
+    "CRS_SUBJ": "ECON",
+    "CRS_NUM": "202",
+    "CRS_TITLE": "MACROECONOMICS",
+    "QTR_HRS": 5,
+    "PREREQ_TXT": "",
+    "OFFERED": "F,W,S"
+  },
+  {
+    "CRS_SUBJ": "ANTH",
+    "CRS_NUM": "100",
+    "CRS_TITLE": "CULTURAL ANTHROPOLOGY",
+    "QTR_HRS": 5,
+    "PREREQ_TXT": "",
+    "OFFERED": "F,W,S"
+  },
+  {
+    "CRS_SUBJ": "SOC",
+    "CRS_NUM": "101",
+    "CRS_TITLE": "INTRO TO SOCIOLOGY",
+    "QTR_HRS": 5,
+    "PREREQ_TXT": "",
+    "OFFERED": "F,W,S"
+  },
+  {
+    "CRS_SUBJ": "HIST",
+    "CRS_NUM": "120",
+    "CRS_TITLE": "US HISTORY",
+    "QTR_HRS": 5,
+    "PREREQ_TXT": "",
+    "OFFERED": "F,W,S"
+  },
+  {
+    "CRS_SUBJ": "ART",
+    "CRS_NUM": "100",
+    "CRS_TITLE": "ART APPRECIATION",
+    "QTR_HRS": 5,
+    "PREREQ_TXT": "",
+    "OFFERED": "F,W,S"
+  },
+  {
+    "CRS_SUBJ": "PHIL",
+    "CRS_NUM": "101",
+    "CRS_TITLE": "INTRO TO PHILOSOPHY",
+    "QTR_HRS": 5,
+    "PREREQ_TXT": "",
+    "OFFERED": "F,W,S"
+  },
+  {
+    "CRS_SUBJ": "LIT",
+    "CRS_NUM": "230",
+    "CRS_TITLE": "WORLD LITERATURE",
+    "QTR_HRS": 5,
+    "PREREQ_TXT": "ENGL 101",
+    "OFFERED": "F,W,S"
+  },
+  {
+    "CRS_SUBJ": "BIOL",
+    "CRS_NUM": "160",
+    "CRS_TITLE": "GENERAL BIOLOGY W/ LAB",
+    "QTR_HRS": 5,
+    "PREREQ_TXT": "",
+    "OFFERED": "F,W,S"
+  },
+  {
+    "CRS_SUBJ": "CHEM",
+    "CRS_NUM": "121",
+    "CRS_TITLE": "INTRO CHEMISTRY W/ LAB",
+    "QTR_HRS": 5,
+    "PREREQ_TXT": "",
+    "OFFERED": "F,W,S"
+  },
+  {
+    "CRS_SUBJ": "PHYS",
+    "CRS_NUM": "121",
+    "CRS_TITLE": "PHYSICS I (CALCULUS-BASED)",
+    "QTR_HRS": 5,
+    "PREREQ_TXT": "MATH 151",
+    "OFFERED": "F"
+  },
+  {
+    "CRS_SUBJ": "PHYS",
+    "CRS_NUM": "122",
+    "CRS_TITLE": "PHYSICS II (CALCULUS-BASED)",
+    "QTR_HRS": 5,
+    "PREREQ_TXT": "PHYS 121",
+    "OFFERED": "W"
+  },
+  {
+    "CRS_SUBJ": "PHYS",
+    "CRS_NUM": "123",
+    "CRS_TITLE": "PHYSICS III (CALCULUS-BASED)",
+    "QTR_HRS": 5,
+    "PREREQ_TXT": "PHYS 122",
+    "OFFERED": "S"
+  },
+  {
+    "CRS_SUBJ": "HLTH",
+    "CRS_NUM": "110",
+    "CRS_TITLE": "PERSONAL WELLNESS",
+    "QTR_HRS": 4,
+    "PREREQ_TXT": "",
+    "OFFERED": "F,W,S"
+  },
+  {
+    "CRS_SUBJ": "SPAN",
+    "CRS_NUM": "121",
+    "CRS_TITLE": "SPANISH I",
+    "QTR_HRS": 4,
+    "PREREQ_TXT": "",
+    "OFFERED": "F,W,S"
+  },
+  {
+    "CRS_SUBJ": "SPAN",
+    "CRS_NUM": "122",
+    "CRS_TITLE": "SPANISH II",
+    "QTR_HRS": 4,
+    "PREREQ_TXT": "SPAN 121",
+    "OFFERED": "F,W,S"
+  }
+]

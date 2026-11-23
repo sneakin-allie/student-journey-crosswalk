@@ -1,0 +1,449 @@
+[
+  {
+    "planId": "pln_2311",
+    "studentNumber": "N00872311",
+    "label": "Advisor plan",
+    "createdOn": "2026-09-15",
+    "terms": [
+      {
+        "termCode": "202701",
+        "courseIds": [
+          "CS-2010",
+          "MTH-2210",
+          "GEN-2300"
+        ]
+      },
+      {
+        "termCode": "202708",
+        "courseIds": [
+          "CS-2400",
+          "MTH-2500",
+          "MTH-2410"
+        ]
+      },
+      {
+        "termCode": "202801",
+        "courseIds": [
+          "CS-3100",
+          "CS-3200",
+          "GEN-2400"
+        ]
+      },
+      {
+        "termCode": "202808",
+        "courseIds": [
+          "CS-3400",
+          "CS-3500",
+          "CS-3700"
+        ]
+      },
+      {
+        "termCode": "202901",
+        "courseIds": [
+          "CS-4900",
+          "CS-4150",
+          "STAT-3000"
+        ]
+      }
+    ],
+    "unplaced": []
+  },
+  {
+    "planId": "pln_1544",
+    "studentNumber": "N00791544",
+    "label": "Advisor plan",
+    "createdOn": "2026-09-15",
+    "terms": [
+      {
+        "termCode": "202701",
+        "courseIds": [
+          "CS-3200",
+          "CS-3400",
+          "STAT-3000",
+          "GEN-2400",
+          "SPA-1020"
+        ]
+      },
+      {
+        "termCode": "202708",
+        "courseIds": [
+          "CS-3500",
+          "CS-3700",
+          "ENG-2020",
+          "GEN-2300",
+          "ANT-1000"
+        ]
+      },
+      {
+        "termCode": "202801",
+        "courseIds": [
+          "CS-4900",
+          "CS-4150",
+          "CS-3600",
+          "MUS-1000"
+        ]
+      }
+    ],
+    "unplaced": []
+  },
+  {
+    "planId": "pln_3005",
+    "studentNumber": "N00873005",
+    "label": "Advisor plan",
+    "createdOn": "2026-09-15",
+    "terms": [
+      {
+        "termCode": "202701",
+        "courseIds": [
+          "CS-1800",
+          "SPA-1010",
+          "CS-3200",
+          "CS-3400",
+          "STAT-3000"
+        ]
+      },
+      {
+        "termCode": "202708",
+        "courseIds": [
+          "GEN-2400",
+          "SPA-1020",
+          "CS-3500",
+          "CS-3700",
+          "ENG-2020"
+        ]
+      },
+      {
+        "termCode": "202801",
+        "courseIds": [
+          "ANT-1000",
+          "CS-4900",
+          "CS-4150",
+          "CS-3600",
+          "MUS-1000"
+        ]
+      },
+      {
+        "termCode": "202808",
+        "courseIds": [
+          "GEO-1000"
+        ]
+      }
+    ],
+    "unplaced": []
+  },
+  {
+    "planId": "pln_0218",
+    "studentNumber": "N00790218",
+    "label": "Advisor plan",
+    "createdOn": "2026-09-15",
+    "terms": [
+      {
+        "termCode": "202701",
+        "courseIds": [
+          "PHI-1010",
+          "SPA-1010",
+          "CS-3200",
+          "CS-3400",
+          "STAT-3000"
+        ]
+      },
+      {
+        "termCode": "202708",
+        "courseIds": [
+          "GEN-2400",
+          "SPA-1020",
+          "CS-3500",
+          "CS-3700",
+          "ENG-2020"
+        ]
+      },
+      {
+        "termCode": "202801",
+        "courseIds": [
+          "GEN-2300",
+          "ANT-1000",
+          "CS-4900",
+          "CS-4150",
+          "CS-3600"
+        ]
+      },
+      {
+        "termCode": "202808",
+        "courseIds": [
+          "MUS-1000"
+        ]
+      }
+    ],
+    "unplaced": []
+  },
+  {
+    "planId": "pln_1377",
+    "studentNumber": "N00701377",
+    "label": "Advisor plan",
+    "createdOn": "2026-09-15",
+    "terms": [
+      {
+        "termCode": "202701",
+        "courseIds": [
+          "ECO-2010",
+          "ART-1000",
+          "CS-3100"
+        ]
+      },
+      {
+        "termCode": "202708",
+        "courseIds": [
+          "CS-1800",
+          "CHM-1210"
+        ]
+      },
+      {
+        "termCode": "202801",
+        "courseIds": [
+          "PHI-1010",
+          "SPA-1010",
+          "CS-3200"
+        ]
+      },
+      {
+        "termCode": "202808",
+        "courseIds": [
+          "CS-3400",
+          "STAT-3000",
+          "GEN-2400"
+        ]
+      },
+      {
+        "termCode": "202901",
+        "courseIds": [
+          "SPA-1020",
+          "CS-3500",
+          "CS-3700"
+        ]
+      },
+      {
+        "termCode": "202908",
+        "courseIds": [
+          "ENG-2020",
+          "GEN-2300",
+          "ANT-1000"
+        ]
+      },
+      {
+        "termCode": "203001",
+        "courseIds": [
+          "CS-4900",
+          "CS-4150",
+          "CS-3600"
+        ]
+      },
+      {
+        "termCode": "203008",
+        "courseIds": [
+          "MUS-1000"
+        ]
+      }
+    ],
+    "unplaced": []
+  },
+  {
+    "planId": "pln_0954",
+    "studentNumber": "N00700954",
+    "label": "Advisor plan",
+    "createdOn": "2026-09-15",
+    "terms": [
+      {
+        "termCode": "202701",
+        "courseIds": [
+          "CS-3500",
+          "CS-3700",
+          "ENG-2020",
+          "GEN-2300",
+          "ANT-1000"
+        ]
+      },
+      {
+        "termCode": "202708",
+        "courseIds": [
+          "CS-4900",
+          "CS-3600",
+          "MUS-1000"
+        ]
+      },
+      {
+        "termCode": "202801",
+        "courseIds": [
+          "CS-4150"
+        ]
+      }
+    ],
+    "unplaced": []
+  },
+  {
+    "planId": "pln_3140",
+    "studentNumber": "N00873140",
+    "label": "Advisor plan",
+    "createdOn": "2026-09-15",
+    "terms": [
+      {
+        "termCode": "202701",
+        "courseIds": [
+          "BIO-1100",
+          "CS-2400",
+          "MTH-2410",
+          "ECO-2010"
+        ]
+      },
+      {
+        "termCode": "202708",
+        "courseIds": [
+          "ART-1000",
+          "CS-3100",
+          "CS-1800",
+          "CHM-1210"
+        ]
+      },
+      {
+        "termCode": "202801",
+        "courseIds": [
+          "PHI-1010",
+          "SPA-1010",
+          "CS-3200",
+          "CS-3400",
+          "STAT-3000"
+        ]
+      },
+      {
+        "termCode": "202808",
+        "courseIds": [
+          "GEN-2400",
+          "SPA-1020",
+          "CS-3500",
+          "CS-3700",
+          "ENG-2020"
+        ]
+      },
+      {
+        "termCode": "202901",
+        "courseIds": [
+          "GEN-2300",
+          "ANT-1000",
+          "CS-4900",
+          "CS-4150",
+          "CS-3600"
+        ]
+      }
+    ],
+    "unplaced": []
+  },
+  {
+    "planId": "pln_1802",
+    "studentNumber": "N00791802",
+    "label": "Advisor plan",
+    "createdOn": "2026-09-15",
+    "terms": [
+      {
+        "termCode": "202701",
+        "courseIds": [
+          "SPA-1020",
+          "CS-3700",
+          "ENG-2020",
+          "GEN-2300",
+          "ANT-1000"
+        ]
+      },
+      {
+        "termCode": "202705",
+        "courseIds": [
+          "CS-4150",
+          "MUS-1000"
+        ]
+      },
+      {
+        "termCode": "202708",
+        "courseIds": [
+          "CS-4900",
+          "CS-3600"
+        ]
+      }
+    ],
+    "unplaced": []
+  },
+  {
+    "planId": "pln_0461",
+    "studentNumber": "N00700461",
+    "label": "Advisor plan",
+    "createdOn": "2026-09-15",
+    "terms": [
+      {
+        "termCode": "202701",
+        "courseIds": [
+          "CS-2010",
+          "CS-2050",
+          "MTH-2410",
+          "CS-1800"
+        ]
+      },
+      {
+        "termCode": "202708",
+        "courseIds": [
+          "CS-2400",
+          "CS-3100",
+          "CHM-1210",
+          "CS-3200"
+        ]
+      },
+      {
+        "termCode": "202801",
+        "courseIds": [
+          "CS-3400",
+          "STAT-3000",
+          "CS-3500",
+          "CS-3700",
+          "ENG-2020"
+        ]
+      }
+    ],
+    "unplaced": [
+      "CS-4900",
+      "CS-4150"
+    ]
+  },
+  {
+    "planId": "pln_1266",
+    "studentNumber": "N00791266",
+    "label": "Advisor plan",
+    "createdOn": "2026-09-15",
+    "terms": [
+      {
+        "termCode": "202701",
+        "courseIds": [
+          "CS-3400",
+          "STAT-3000",
+          "GEN-2400",
+          "SPA-1020",
+          "CS-3500",
+          "CS-3700",
+          "ANT-1000"
+        ]
+      },
+      {
+        "termCode": "202708",
+        "courseIds": [
+          "ENG-2020",
+          "GEN-2300",
+          "CS-4900",
+          "CS-3600",
+          "MUS-1000"
+        ]
+      },
+      {
+        "termCode": "202801",
+        "courseIds": [
+          "CS-4150"
+        ]
+      }
+    ],
+    "unplaced": []
+  }
+]

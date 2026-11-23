@@ -1,0 +1,26 @@
+[
+  {
+    "STU_ID": "RB-004417",
+    "FIRST_NM": "MAYA",
+    "LAST_NM": "REYES",
+    "PROG_CD": "AS-CS-XFER",
+    "ENRL_STATUS": "PT",
+    "BIRTH_YR": 2001
+  },
+  {
+    "STU_ID": "RB-004902",
+    "FIRST_NM": "PRIYA",
+    "LAST_NM": "NAIR",
+    "PROG_CD": "AS-CS-XFER",
+    "ENRL_STATUS": "FT",
+    "BIRTH_YR": 2004
+  },
+  {
+    "STU_ID": "RB-005118",
+    "FIRST_NM": "SAMUEL",
+    "LAST_NM": "OKAFOR",
+    "PROG_CD": "AS-CS-XFER",
+    "ENRL_STATUS": "FT",
+    "BIRTH_YR": 2003
+  }
+]

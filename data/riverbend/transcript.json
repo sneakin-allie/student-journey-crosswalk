@@ -1,0 +1,443 @@
+[
+  {
+    "STU_ID": "RB-004417",
+    "TERM_CD": "2022FA",
+    "CRS_SUBJ": "CS",
+    "CRS_NUM": "110",
+    "ATT_HRS": 4,
+    "ERN_HRS": 4,
+    "GRD_PTS": 2.8
+  },
+  {
+    "STU_ID": "RB-004417",
+    "TERM_CD": "2022FA",
+    "CRS_SUBJ": "ENGL",
+    "CRS_NUM": "101",
+    "ATT_HRS": 5,
+    "ERN_HRS": 5,
+    "GRD_PTS": 2.9
+  },
+  {
+    "STU_ID": "RB-004417",
+    "TERM_CD": "2023WI",
+    "CRS_SUBJ": "MATH",
+    "CRS_NUM": "141",
+    "ATT_HRS": 5,
+    "ERN_HRS": 5,
+    "GRD_PTS": 3.3
+  },
+  {
+    "STU_ID": "RB-004417",
+    "TERM_CD": "2023WI",
+    "CRS_SUBJ": "HLTH",
+    "CRS_NUM": "110",
+    "ATT_HRS": 4,
+    "ERN_HRS": 4,
+    "GRD_PTS": 3.8
+  },
+  {
+    "STU_ID": "RB-004417",
+    "TERM_CD": "2023SP",
+    "CRS_SUBJ": "CS",
+    "CRS_NUM": "141",
+    "ATT_HRS": 5,
+    "ERN_HRS": 5,
+    "GRD_PTS": 2.9
+  },
+  {
+    "STU_ID": "RB-004417",
+    "TERM_CD": "2023SP",
+    "CRS_SUBJ": "PSYC",
+    "CRS_NUM": "100",
+    "ATT_HRS": 5,
+    "ERN_HRS": 5,
+    "GRD_PTS": 3.8
+  },
+  {
+    "STU_ID": "RB-004417",
+    "TERM_CD": "2023FA",
+    "CRS_SUBJ": "CS",
+    "CRS_NUM": "142",
+    "ATT_HRS": 5,
+    "ERN_HRS": 5,
+    "GRD_PTS": 2.6
+  },
+  {
+    "STU_ID": "RB-004417",
+    "TERM_CD": "2023FA",
+    "CRS_SUBJ": "ENGL",
+    "CRS_NUM": "102",
+    "ATT_HRS": 5,
+    "ERN_HRS": 5,
+    "GRD_PTS": 2.8
+  },
+  {
+    "STU_ID": "RB-004417",
+    "TERM_CD": "2024WI",
+    "CRS_SUBJ": "MATH",
+    "CRS_NUM": "151",
+    "ATT_HRS": 5,
+    "ERN_HRS": 5,
+    "GRD_PTS": 3.4
+  },
+  {
+    "STU_ID": "RB-004417",
+    "TERM_CD": "2024WI",
+    "CRS_SUBJ": "COMM",
+    "CRS_NUM": "110",
+    "ATT_HRS": 5,
+    "ERN_HRS": 5,
+    "GRD_PTS": 3.1
+  },
+  {
+    "STU_ID": "RB-004417",
+    "TERM_CD": "2024SP",
+    "CRS_SUBJ": "CS",
+    "CRS_NUM": "160",
+    "ATT_HRS": 4,
+    "ERN_HRS": 4,
+    "GRD_PTS": 3.1
+  },
+  {
+    "STU_ID": "RB-004417",
+    "TERM_CD": "2024SP",
+    "CRS_SUBJ": "ART",
+    "CRS_NUM": "100",
+    "ATT_HRS": 5,
+    "ERN_HRS": 5,
+    "GRD_PTS": 3.4
+  },
+  {
+    "STU_ID": "RB-004417",
+    "TERM_CD": "2024FA",
+    "CRS_SUBJ": "MATH",
+    "CRS_NUM": "146",
+    "ATT_HRS": 5,
+    "ERN_HRS": 5,
+    "GRD_PTS": 3.8
+  },
+  {
+    "STU_ID": "RB-004417",
+    "TERM_CD": "2024FA",
+    "CRS_SUBJ": "SPAN",
+    "CRS_NUM": "121",
+    "ATT_HRS": 4,
+    "ERN_HRS": 4,
+    "GRD_PTS": 3.7
+  },
+  {
+    "STU_ID": "RB-004417",
+    "TERM_CD": "2025WI",
+    "CRS_SUBJ": "ECON",
+    "CRS_NUM": "201",
+    "ATT_HRS": 5,
+    "ERN_HRS": 5,
+    "GRD_PTS": 3.6
+  },
+  {
+    "STU_ID": "RB-004417",
+    "TERM_CD": "2025SP",
+    "CRS_SUBJ": "HIST",
+    "CRS_NUM": "120",
+    "ATT_HRS": 5,
+    "ERN_HRS": 5,
+    "GRD_PTS": 2.6
+  },
+  {
+    "STU_ID": "RB-004417",
+    "TERM_CD": "2025SP",
+    "CRS_SUBJ": "BIOL",
+    "CRS_NUM": "160",
+    "ATT_HRS": 5,
+    "ERN_HRS": 5,
+    "GRD_PTS": 3.3
+  },
+  {
+    "STU_ID": "RB-004417",
+    "TERM_CD": "2025FA",
+    "CRS_SUBJ": "PHIL",
+    "CRS_NUM": "101",
+    "ATT_HRS": 5,
+    "ERN_HRS": 5,
+    "GRD_PTS": 3
+  },
+  {
+    "STU_ID": "RB-004417",
+    "TERM_CD": "2026WI",
+    "CRS_SUBJ": "CHEM",
+    "CRS_NUM": "121",
+    "ATT_HRS": 5,
+    "ERN_HRS": 5,
+    "GRD_PTS": 3.9
+  },
+  {
+    "STU_ID": "RB-004417",
+    "TERM_CD": "2026SP",
+    "CRS_SUBJ": "ANTH",
+    "CRS_NUM": "100",
+    "ATT_HRS": 5,
+    "ERN_HRS": 5,
+    "GRD_PTS": 3.7
+  },
+  {
+    "STU_ID": "RB-004902",
+    "TERM_CD": "2024FA",
+    "CRS_SUBJ": "CS",
+    "CRS_NUM": "141",
+    "ATT_HRS": 5,
+    "ERN_HRS": 5,
+    "GRD_PTS": 3.6
+  },
+  {
+    "STU_ID": "RB-004902",
+    "TERM_CD": "2024FA",
+    "CRS_SUBJ": "MATH",
+    "CRS_NUM": "151",
+    "ATT_HRS": 5,
+    "ERN_HRS": 5,
+    "GRD_PTS": 3.1
+  },
+  {
+    "STU_ID": "RB-004902",
+    "TERM_CD": "2024FA",
+    "CRS_SUBJ": "ENGL",
+    "CRS_NUM": "101",
+    "ATT_HRS": 5,
+    "ERN_HRS": 5,
+    "GRD_PTS": 3.3
+  },
+  {
+    "STU_ID": "RB-004902",
+    "TERM_CD": "2025WI",
+    "CRS_SUBJ": "CS",
+    "CRS_NUM": "142",
+    "ATT_HRS": 5,
+    "ERN_HRS": 5,
+    "GRD_PTS": 3.4
+  },
+  {
+    "STU_ID": "RB-004902",
+    "TERM_CD": "2025WI",
+    "CRS_SUBJ": "MATH",
+    "CRS_NUM": "152",
+    "ATT_HRS": 5,
+    "ERN_HRS": 5,
+    "GRD_PTS": 3
+  },
+  {
+    "STU_ID": "RB-004902",
+    "TERM_CD": "2025WI",
+    "CRS_SUBJ": "PSYC",
+    "CRS_NUM": "100",
+    "ATT_HRS": 5,
+    "ERN_HRS": 5,
+    "GRD_PTS": 3
+  },
+  {
+    "STU_ID": "RB-004902",
+    "TERM_CD": "2025SP",
+    "CRS_SUBJ": "CS",
+    "CRS_NUM": "143",
+    "ATT_HRS": 5,
+    "ERN_HRS": 5,
+    "GRD_PTS": 3.8
+  },
+  {
+    "STU_ID": "RB-004902",
+    "TERM_CD": "2025SP",
+    "CRS_SUBJ": "ENGL",
+    "CRS_NUM": "102",
+    "ATT_HRS": 5,
+    "ERN_HRS": 5,
+    "GRD_PTS": 3.5
+  },
+  {
+    "STU_ID": "RB-004902",
+    "TERM_CD": "2025SP",
+    "CRS_SUBJ": "COMM",
+    "CRS_NUM": "110",
+    "ATT_HRS": 5,
+    "ERN_HRS": 5,
+    "GRD_PTS": 2.8
+  },
+  {
+    "STU_ID": "RB-004902",
+    "TERM_CD": "2025FA",
+    "CRS_SUBJ": "CS",
+    "CRS_NUM": "210",
+    "ATT_HRS": 5,
+    "ERN_HRS": 5,
+    "GRD_PTS": 3.8
+  },
+  {
+    "STU_ID": "RB-004902",
+    "TERM_CD": "2025FA",
+    "CRS_SUBJ": "ECON",
+    "CRS_NUM": "201",
+    "ATT_HRS": 5,
+    "ERN_HRS": 5,
+    "GRD_PTS": 2.9
+  },
+  {
+    "STU_ID": "RB-004902",
+    "TERM_CD": "2025FA",
+    "CRS_SUBJ": "HIST",
+    "CRS_NUM": "120",
+    "ATT_HRS": 5,
+    "ERN_HRS": 5,
+    "GRD_PTS": 2.7
+  },
+  {
+    "STU_ID": "RB-004902",
+    "TERM_CD": "2026WI",
+    "CRS_SUBJ": "MATH",
+    "CRS_NUM": "220",
+    "ATT_HRS": 5,
+    "ERN_HRS": 5,
+    "GRD_PTS": 2.7
+  },
+  {
+    "STU_ID": "RB-004902",
+    "TERM_CD": "2026WI",
+    "CRS_SUBJ": "BIOL",
+    "CRS_NUM": "160",
+    "ATT_HRS": 5,
+    "ERN_HRS": 5,
+    "GRD_PTS": 3.9
+  },
+  {
+    "STU_ID": "RB-004902",
+    "TERM_CD": "2026WI",
+    "CRS_SUBJ": "PHIL",
+    "CRS_NUM": "101",
+    "ATT_HRS": 5,
+    "ERN_HRS": 5,
+    "GRD_PTS": 2.7
+  },
+  {
+    "STU_ID": "RB-004902",
+    "TERM_CD": "2026SP",
+    "CRS_SUBJ": "CHEM",
+    "CRS_NUM": "121",
+    "ATT_HRS": 5,
+    "ERN_HRS": 5,
+    "GRD_PTS": 2.6
+  },
+  {
+    "STU_ID": "RB-004902",
+    "TERM_CD": "2026SP",
+    "CRS_SUBJ": "ART",
+    "CRS_NUM": "100",
+    "ATT_HRS": 5,
+    "ERN_HRS": 5,
+    "GRD_PTS": 3.3
+  },
+  {
+    "STU_ID": "RB-004902",
+    "TERM_CD": "2026SP",
+    "CRS_SUBJ": "LIT",
+    "CRS_NUM": "230",
+    "ATT_HRS": 5,
+    "ERN_HRS": 5,
+    "GRD_PTS": 3
+  },
+  {
+    "STU_ID": "RB-005118",
+    "TERM_CD": "2024FA",
+    "CRS_SUBJ": "CS",
+    "CRS_NUM": "141",
+    "ATT_HRS": 5,
+    "ERN_HRS": 5,
+    "GRD_PTS": 2.7
+  },
+  {
+    "STU_ID": "RB-005118",
+    "TERM_CD": "2024FA",
+    "CRS_SUBJ": "MATH",
+    "CRS_NUM": "151",
+    "ATT_HRS": 5,
+    "ERN_HRS": 5,
+    "GRD_PTS": 3.4
+  },
+  {
+    "STU_ID": "RB-005118",
+    "TERM_CD": "2025WI",
+    "CRS_SUBJ": "CS",
+    "CRS_NUM": "142",
+    "ATT_HRS": 5,
+    "ERN_HRS": 5,
+    "GRD_PTS": 3.9
+  },
+  {
+    "STU_ID": "RB-005118",
+    "TERM_CD": "2025WI",
+    "CRS_SUBJ": "MATH",
+    "CRS_NUM": "152",
+    "ATT_HRS": 5,
+    "ERN_HRS": 5,
+    "GRD_PTS": 3.9
+  },
+  {
+    "STU_ID": "RB-005118",
+    "TERM_CD": "2025SP",
+    "CRS_SUBJ": "ENGL",
+    "CRS_NUM": "101",
+    "ATT_HRS": 5,
+    "ERN_HRS": 5,
+    "GRD_PTS": 3.9
+  },
+  {
+    "STU_ID": "RB-005118",
+    "TERM_CD": "2025SP",
+    "CRS_SUBJ": "COMM",
+    "CRS_NUM": "110",
+    "ATT_HRS": 5,
+    "ERN_HRS": 5,
+    "GRD_PTS": 3.9
+  },
+  {
+    "STU_ID": "RB-005118",
+    "TERM_CD": "2025FA",
+    "CRS_SUBJ": "PHYS",
+    "CRS_NUM": "121",
+    "ATT_HRS": 5,
+    "ERN_HRS": 5,
+    "GRD_PTS": 3.5
+  },
+  {
+    "STU_ID": "RB-005118",
+    "TERM_CD": "2025FA",
+    "CRS_SUBJ": "PSYC",
+    "CRS_NUM": "100",
+    "ATT_HRS": 5,
+    "ERN_HRS": 5,
+    "GRD_PTS": 3.3
+  },
+  {
+    "STU_ID": "RB-005118",
+    "TERM_CD": "2026WI",
+    "CRS_SUBJ": "PHYS",
+    "CRS_NUM": "122",
+    "ATT_HRS": 5,
+    "ERN_HRS": 5,
+    "GRD_PTS": 3.5
+  },
+  {
+    "STU_ID": "RB-005118",
+    "TERM_CD": "2026WI",
+    "CRS_SUBJ": "SOC",
+    "CRS_NUM": "101",
+    "ATT_HRS": 5,
+    "ERN_HRS": 5,
+    "GRD_PTS": 1.7
+  },
+  {
+    "STU_ID": "RB-005118",
+    "TERM_CD": "2026SP",
+    "CRS_SUBJ": "HIST",
+    "CRS_NUM": "120",
+    "ATT_HRS": 5,
+    "ERN_HRS": 5,
+    "GRD_PTS": 3.4
+  }
+]

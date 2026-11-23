@@ -1,0 +1,92 @@
+[
+  {
+    "studentNumber": "N00872311",
+    "situation": "Part-time Riverbend transfer with quarter credits",
+    "typicalCreditsPerTerm": [
+      9,
+      10
+    ],
+    "demoOrder": 1
+  },
+  {
+    "studentNumber": "N00791544",
+    "situation": "Full-time Northgate student, on track",
+    "typicalCreditsPerTerm": [
+      15,
+      16
+    ],
+    "demoOrder": 2
+  },
+  {
+    "studentNumber": "N00873005",
+    "situation": "Full-time transfer with a clean associate degree",
+    "typicalCreditsPerTerm": [
+      15,
+      15
+    ],
+    "demoOrder": 3
+  },
+  {
+    "studentNumber": "N00790218",
+    "situation": "Behind after withdrawing from Calculus II",
+    "typicalCreditsPerTerm": [
+      15,
+      16
+    ],
+    "demoOrder": 4
+  },
+  {
+    "studentNumber": "N00701377",
+    "situation": "Part-time, works 30 hours a week",
+    "typicalCreditsPerTerm": [
+      9,
+      9
+    ],
+    "demoOrder": 5
+  },
+  {
+    "studentNumber": "N00700954",
+    "situation": "Took Spring 2026 off; returning this fall",
+    "typicalCreditsPerTerm": [
+      15,
+      16
+    ],
+    "demoOrder": 6
+  },
+  {
+    "studentNumber": "N00873140",
+    "situation": "Transfer with 2 of 3 physics quarters and a low sociology grade",
+    "typicalCreditsPerTerm": [
+      15,
+      15
+    ],
+    "demoOrder": 7
+  },
+  {
+    "studentNumber": "N00791802",
+    "situation": "Wants to graduate early; takes summer courses",
+    "typicalCreditsPerTerm": [
+      17,
+      18
+    ],
+    "demoOrder": 8
+  },
+  {
+    "studentNumber": "N00700461",
+    "situation": "Switched into CS from Business this fall",
+    "typicalCreditsPerTerm": [
+      15,
+      15
+    ],
+    "demoOrder": 9
+  },
+  {
+    "studentNumber": "N00791266",
+    "situation": "Full-time with a heavy load near the credit cap",
+    "typicalCreditsPerTerm": [
+      18,
+      18
+    ],
+    "demoOrder": 10
+  }
+]

@@ -1,0 +1,67 @@
+[
+  {
+    "programCode": "BSCS",
+    "name": "B.S. Computer Science",
+    "totalHours": 120,
+    "requirements": [
+      {
+        "groupId": "CS_CORE",
+        "label": "CS Core",
+        "type": "ALL",
+        "courses": [
+          "CS-1010",
+          "CS-1020",
+          "CS-1500",
+          "CS-1800",
+          "CS-2010",
+          "CS-2050",
+          "CS-2400",
+          "CS-3100",
+          "CS-3200",
+          "CS-3400",
+          "CS-3500",
+          "CS-4900"
+        ]
+      },
+      {
+        "groupId": "MATH",
+        "label": "Math",
+        "type": "ALL",
+        "courses": [
+          "MTH-1510",
+          "MTH-2210",
+          "MTH-2410",
+          "MTH-2500",
+          "STAT-3000"
+        ]
+      },
+      {
+        "groupId": "CS_ELECTIVE",
+        "label": "CS Electives",
+        "type": "HOURS",
+        "attribute": "CS_ELECTIVE",
+        "minHours": 6,
+        "minLevel": 3000
+      },
+      {
+        "groupId": "GEN_ED",
+        "label": "Gen Ed",
+        "type": "GEN_ED",
+        "areas": {
+          "WRITING": 9,
+          "ORAL": 3,
+          "HUMANITIES": 9,
+          "SOCIAL": 9,
+          "LAB": 6
+        }
+      }
+    ],
+    "waivers": [
+      {
+        "courseId": "CS-1500",
+        "whenTransferOf": "CS-1020",
+        "note": "Waived for students with a transferred Programming II; the 3 credits move to free electives."
+      }
+    ]
+  }
+]

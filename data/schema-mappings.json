@@ -1,0 +1,132 @@
+[
+  {
+    "id": "M1",
+    "title": "Student identity",
+    "from": {
+      "RB": "STU_ID, FIRST_NM, LAST_NM, BIRTH_YR",
+      "NG": "studentNumber, name.given, name.family, birthYear"
+    },
+    "to": "Student.identities",
+    "rule": "Link records across schools by name and birth year.",
+    "example": "RB-004417 + N00872311 → stu_maya_reyes",
+    "confidence": 0.98,
+    "rationale": "Exact name and birth-year match; nicknames (Samuel → Sam) lower confidence."
+  },
+  {
+    "id": "M2",
+    "title": "Terms",
+    "from": {
+      "RB": "TERM_CD (2025WI)",
+      "NG": "termCode (202701)"
+    },
+    "to": "Term",
+    "rule": "Parse season and year; give every term a shared chronological order.",
+    "example": "2025WI → Winter 2025 · 202701 → Spring 2027",
+    "confidence": 0.99,
+    "rationale": "Both code formats are fixed-width and unambiguous."
+  },
+  {
+    "id": "M3",
+    "title": "Credits",
+    "from": {
+      "RB": "QTR_HRS",
+      "NG": "semesterHours"
+    },
+    "to": "Course.creditsSem",
+    "rule": "Quarter hours × 2/3, rounded to 2 decimals; totals converted from the quarter sum.",
+    "example": "5 qtr → 3.33 sem · 96 qtr → 64.00 sem",
+    "confidence": 0.97,
+    "rationale": "Standard quarter-to-semester conversion."
+  },
+  {
+    "id": "M4",
+    "title": "Course codes",
+    "from": {
+      "RB": "CRS_SUBJ + CRS_NUM",
+      "NG": "courseId"
+    },
+    "to": "Course.code / Course.id",
+    "rule": "Join subject and number with a space for display, a hyphen for the id.",
+    "example": "MATH, 151 → MATH 151 (RB:MATH-151)",
+    "confidence": 0.99,
+    "rationale": "Deterministic string join."
+  },
+  {
+    "id": "M5",
+    "title": "Course titles",
+    "from": {
+      "RB": "CRS_TITLE",
+      "NG": "title"
+    },
+    "to": "Course.title",
+    "rule": "Upper case to title case, keeping Roman numerals and acronyms.",
+    "example": "CALCULUS II → Calculus II",
+    "confidence": 0.95,
+    "rationale": "A short exceptions list covers numerals and \"US\"."
+  },
+  {
+    "id": "M6",
+    "title": "Grades",
+    "from": {
+      "RB": "GRD_PTS (0.0–4.0)",
+      "NG": "grade (A-, B+)"
+    },
+    "to": "Grade { letter, points }",
+    "rule": "Nearest point on the 4.0 table; transfer needs C (2.0) or better.",
+    "example": "3.4 → B+ · 1.7 → C- (not transferable)",
+    "confidence": 0.96,
+    "rationale": "Both scales are 4.0-based."
+  },
+  {
+    "id": "M7",
+    "title": "Prerequisites",
+    "from": {
+      "RB": "PREREQ_TXT (free text)",
+      "NG": "prerequisites[]"
+    },
+    "to": "Course.prereqs",
+    "rule": "Pull course references out of free text and keep any minimum grade.",
+    "example": "\"MATH 151 with C or better\" → [RB:MATH-151], min C",
+    "confidence": 0.9,
+    "rationale": "Free text varies; phrases like \"or placement\" are ignored."
+  },
+  {
+    "id": "M8",
+    "title": "Terms offered",
+    "from": {
+      "RB": "OFFERED (\"F,W,S\")",
+      "NG": "termsOffered[]"
+    },
+    "to": "Course.seasonsOffered",
+    "rule": "Map letters and words to seasons.",
+    "example": "\"F,W,S\" → Fall, Winter, Spring",
+    "confidence": 0.99,
+    "rationale": "Small fixed vocabulary."
+  },
+  {
+    "id": "M9",
+    "title": "Enrollment load",
+    "from": {
+      "RB": "ENRL_STATUS (FT/PT)",
+      "NG": "loadStatus"
+    },
+    "to": "Student.load",
+    "rule": "PT / PART_TIME → part_time; FT / FULL_TIME → full_time.",
+    "example": "PT → part_time",
+    "confidence": 0.99,
+    "rationale": "Direct value mapping."
+  },
+  {
+    "id": "M10",
+    "title": "Course equivalency",
+    "from": {
+      "RB": "Riverbend course",
+      "NG": "Northgate course"
+    },
+    "to": "TransferMapping",
+    "rule": "Curated answer key first, then title/subject/credit scoring; below 0.70 needs review.",
+    "example": "CS 141 → CS-1010 (97%)",
+    "confidence": 0.9,
+    "rationale": "Simulated AI; every match can be accepted, rejected or overridden."
+  }
+]

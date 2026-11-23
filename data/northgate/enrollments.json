@@ -1,0 +1,1332 @@
+[
+  {
+    "studentNumber": "N00872311",
+    "termCode": "202608",
+    "courseId": "CS-1800",
+    "status": "ENROLLED",
+    "grade": null
+  },
+  {
+    "studentNumber": "N00872311",
+    "termCode": "202608",
+    "courseId": "CS-2050",
+    "status": "ENROLLED",
+    "grade": null
+  },
+  {
+    "studentNumber": "N00872311",
+    "termCode": "202608",
+    "courseId": "ENG-2020",
+    "status": "ENROLLED",
+    "grade": null
+  },
+  {
+    "studentNumber": "N00791544",
+    "termCode": "202408",
+    "courseId": "CS-1010",
+    "status": "COMPLETED",
+    "grade": "B-"
+  },
+  {
+    "studentNumber": "N00791544",
+    "termCode": "202408",
+    "courseId": "MTH-1510",
+    "status": "COMPLETED",
+    "grade": "B+"
+  },
+  {
+    "studentNumber": "N00791544",
+    "termCode": "202408",
+    "courseId": "ENG-1010",
+    "status": "COMPLETED",
+    "grade": "B+"
+  },
+  {
+    "studentNumber": "N00791544",
+    "termCode": "202408",
+    "courseId": "GEN-1100",
+    "status": "COMPLETED",
+    "grade": "B-"
+  },
+  {
+    "studentNumber": "N00791544",
+    "termCode": "202408",
+    "courseId": "PSY-1010",
+    "status": "COMPLETED",
+    "grade": "A"
+  },
+  {
+    "studentNumber": "N00791544",
+    "termCode": "202501",
+    "courseId": "CS-1020",
+    "status": "COMPLETED",
+    "grade": "A-"
+  },
+  {
+    "studentNumber": "N00791544",
+    "termCode": "202501",
+    "courseId": "MTH-2210",
+    "status": "COMPLETED",
+    "grade": "A-"
+  },
+  {
+    "studentNumber": "N00791544",
+    "termCode": "202501",
+    "courseId": "ENG-1020",
+    "status": "COMPLETED",
+    "grade": "A"
+  },
+  {
+    "studentNumber": "N00791544",
+    "termCode": "202501",
+    "courseId": "COM-1100",
+    "status": "COMPLETED",
+    "grade": "A"
+  },
+  {
+    "studentNumber": "N00791544",
+    "termCode": "202501",
+    "courseId": "PE-1100",
+    "status": "COMPLETED",
+    "grade": "B"
+  },
+  {
+    "studentNumber": "N00791544",
+    "termCode": "202508",
+    "courseId": "CS-2010",
+    "status": "COMPLETED",
+    "grade": "A-"
+  },
+  {
+    "studentNumber": "N00791544",
+    "termCode": "202508",
+    "courseId": "CS-1500",
+    "status": "COMPLETED",
+    "grade": "A"
+  },
+  {
+    "studentNumber": "N00791544",
+    "termCode": "202508",
+    "courseId": "MTH-2500",
+    "status": "COMPLETED",
+    "grade": "B-"
+  },
+  {
+    "studentNumber": "N00791544",
+    "termCode": "202508",
+    "courseId": "BIO-1100",
+    "status": "COMPLETED",
+    "grade": "A"
+  },
+  {
+    "studentNumber": "N00791544",
+    "termCode": "202508",
+    "courseId": "HIS-1200",
+    "status": "COMPLETED",
+    "grade": "B"
+  },
+  {
+    "studentNumber": "N00791544",
+    "termCode": "202601",
+    "courseId": "CS-2050",
+    "status": "COMPLETED",
+    "grade": "B"
+  },
+  {
+    "studentNumber": "N00791544",
+    "termCode": "202601",
+    "courseId": "CS-2400",
+    "status": "COMPLETED",
+    "grade": "B"
+  },
+  {
+    "studentNumber": "N00791544",
+    "termCode": "202601",
+    "courseId": "MTH-2410",
+    "status": "COMPLETED",
+    "grade": "A-"
+  },
+  {
+    "studentNumber": "N00791544",
+    "termCode": "202601",
+    "courseId": "ECO-2010",
+    "status": "COMPLETED",
+    "grade": "B"
+  },
+  {
+    "studentNumber": "N00791544",
+    "termCode": "202601",
+    "courseId": "ART-1000",
+    "status": "COMPLETED",
+    "grade": "A-"
+  },
+  {
+    "studentNumber": "N00791544",
+    "termCode": "202608",
+    "courseId": "CS-3100",
+    "status": "ENROLLED",
+    "grade": null
+  },
+  {
+    "studentNumber": "N00791544",
+    "termCode": "202608",
+    "courseId": "CS-1800",
+    "status": "ENROLLED",
+    "grade": null
+  },
+  {
+    "studentNumber": "N00791544",
+    "termCode": "202608",
+    "courseId": "CHM-1210",
+    "status": "ENROLLED",
+    "grade": null
+  },
+  {
+    "studentNumber": "N00791544",
+    "termCode": "202608",
+    "courseId": "PHI-1010",
+    "status": "ENROLLED",
+    "grade": null
+  },
+  {
+    "studentNumber": "N00791544",
+    "termCode": "202608",
+    "courseId": "SPA-1010",
+    "status": "ENROLLED",
+    "grade": null
+  },
+  {
+    "studentNumber": "N00873005",
+    "termCode": "202608",
+    "courseId": "GEN-1100",
+    "status": "ENROLLED",
+    "grade": null
+  },
+  {
+    "studentNumber": "N00873005",
+    "termCode": "202608",
+    "courseId": "PE-1100",
+    "status": "ENROLLED",
+    "grade": null
+  },
+  {
+    "studentNumber": "N00873005",
+    "termCode": "202608",
+    "courseId": "CS-2050",
+    "status": "ENROLLED",
+    "grade": null
+  },
+  {
+    "studentNumber": "N00873005",
+    "termCode": "202608",
+    "courseId": "CS-2400",
+    "status": "ENROLLED",
+    "grade": null
+  },
+  {
+    "studentNumber": "N00873005",
+    "termCode": "202608",
+    "courseId": "CS-3100",
+    "status": "ENROLLED",
+    "grade": null
+  },
+  {
+    "studentNumber": "N00790218",
+    "termCode": "202408",
+    "courseId": "CS-1010",
+    "status": "COMPLETED",
+    "grade": "B"
+  },
+  {
+    "studentNumber": "N00790218",
+    "termCode": "202408",
+    "courseId": "MTH-1510",
+    "status": "COMPLETED",
+    "grade": "B-"
+  },
+  {
+    "studentNumber": "N00790218",
+    "termCode": "202408",
+    "courseId": "ENG-1010",
+    "status": "COMPLETED",
+    "grade": "B-"
+  },
+  {
+    "studentNumber": "N00790218",
+    "termCode": "202408",
+    "courseId": "GEN-1100",
+    "status": "COMPLETED",
+    "grade": "C+"
+  },
+  {
+    "studentNumber": "N00790218",
+    "termCode": "202408",
+    "courseId": "PSY-1010",
+    "status": "COMPLETED",
+    "grade": "B"
+  },
+  {
+    "studentNumber": "N00790218",
+    "termCode": "202501",
+    "courseId": "CS-1020",
+    "status": "COMPLETED",
+    "grade": "B-"
+  },
+  {
+    "studentNumber": "N00790218",
+    "termCode": "202501",
+    "courseId": "ENG-1020",
+    "status": "COMPLETED",
+    "grade": "B"
+  },
+  {
+    "studentNumber": "N00790218",
+    "termCode": "202501",
+    "courseId": "COM-1100",
+    "status": "COMPLETED",
+    "grade": "A-"
+  },
+  {
+    "studentNumber": "N00790218",
+    "termCode": "202501",
+    "courseId": "PE-1100",
+    "status": "COMPLETED",
+    "grade": "B+"
+  },
+  {
+    "studentNumber": "N00790218",
+    "termCode": "202501",
+    "courseId": "MTH-2210",
+    "status": "WITHDRAWN",
+    "grade": "W"
+  },
+  {
+    "studentNumber": "N00790218",
+    "termCode": "202508",
+    "courseId": "MTH-2210",
+    "status": "COMPLETED",
+    "grade": "B+"
+  },
+  {
+    "studentNumber": "N00790218",
+    "termCode": "202508",
+    "courseId": "CS-2010",
+    "status": "COMPLETED",
+    "grade": "B"
+  },
+  {
+    "studentNumber": "N00790218",
+    "termCode": "202508",
+    "courseId": "CS-1500",
+    "status": "COMPLETED",
+    "grade": "A-"
+  },
+  {
+    "studentNumber": "N00790218",
+    "termCode": "202508",
+    "courseId": "MTH-2500",
+    "status": "COMPLETED",
+    "grade": "B+"
+  },
+  {
+    "studentNumber": "N00790218",
+    "termCode": "202508",
+    "courseId": "HIS-1200",
+    "status": "COMPLETED",
+    "grade": "C+"
+  },
+  {
+    "studentNumber": "N00790218",
+    "termCode": "202601",
+    "courseId": "BIO-1100",
+    "status": "COMPLETED",
+    "grade": "A-"
+  },
+  {
+    "studentNumber": "N00790218",
+    "termCode": "202601",
+    "courseId": "CS-2050",
+    "status": "COMPLETED",
+    "grade": "A"
+  },
+  {
+    "studentNumber": "N00790218",
+    "termCode": "202601",
+    "courseId": "CS-2400",
+    "status": "COMPLETED",
+    "grade": "B-"
+  },
+  {
+    "studentNumber": "N00790218",
+    "termCode": "202601",
+    "courseId": "MTH-2410",
+    "status": "COMPLETED",
+    "grade": "B+"
+  },
+  {
+    "studentNumber": "N00790218",
+    "termCode": "202608",
+    "courseId": "ECO-2010",
+    "status": "ENROLLED",
+    "grade": null
+  },
+  {
+    "studentNumber": "N00790218",
+    "termCode": "202608",
+    "courseId": "ART-1000",
+    "status": "ENROLLED",
+    "grade": null
+  },
+  {
+    "studentNumber": "N00790218",
+    "termCode": "202608",
+    "courseId": "CS-3100",
+    "status": "ENROLLED",
+    "grade": null
+  },
+  {
+    "studentNumber": "N00790218",
+    "termCode": "202608",
+    "courseId": "CS-1800",
+    "status": "ENROLLED",
+    "grade": null
+  },
+  {
+    "studentNumber": "N00790218",
+    "termCode": "202608",
+    "courseId": "CHM-1210",
+    "status": "ENROLLED",
+    "grade": null
+  },
+  {
+    "studentNumber": "N00701377",
+    "termCode": "202308",
+    "courseId": "CS-1010",
+    "status": "COMPLETED",
+    "grade": "B-"
+  },
+  {
+    "studentNumber": "N00701377",
+    "termCode": "202308",
+    "courseId": "MTH-1510",
+    "status": "COMPLETED",
+    "grade": "A"
+  },
+  {
+    "studentNumber": "N00701377",
+    "termCode": "202308",
+    "courseId": "PE-1100",
+    "status": "COMPLETED",
+    "grade": "A-"
+  },
+  {
+    "studentNumber": "N00701377",
+    "termCode": "202401",
+    "courseId": "ENG-1010",
+    "status": "COMPLETED",
+    "grade": "A-"
+  },
+  {
+    "studentNumber": "N00701377",
+    "termCode": "202401",
+    "courseId": "GEN-1100",
+    "status": "COMPLETED",
+    "grade": "A-"
+  },
+  {
+    "studentNumber": "N00701377",
+    "termCode": "202401",
+    "courseId": "PSY-1010",
+    "status": "COMPLETED",
+    "grade": "B+"
+  },
+  {
+    "studentNumber": "N00701377",
+    "termCode": "202408",
+    "courseId": "CS-1020",
+    "status": "COMPLETED",
+    "grade": "B-"
+  },
+  {
+    "studentNumber": "N00701377",
+    "termCode": "202408",
+    "courseId": "MTH-2210",
+    "status": "COMPLETED",
+    "grade": "B+"
+  },
+  {
+    "studentNumber": "N00701377",
+    "termCode": "202501",
+    "courseId": "ENG-1020",
+    "status": "COMPLETED",
+    "grade": "A"
+  },
+  {
+    "studentNumber": "N00701377",
+    "termCode": "202501",
+    "courseId": "COM-1100",
+    "status": "COMPLETED",
+    "grade": "A-"
+  },
+  {
+    "studentNumber": "N00701377",
+    "termCode": "202501",
+    "courseId": "CS-2010",
+    "status": "COMPLETED",
+    "grade": "A"
+  },
+  {
+    "studentNumber": "N00701377",
+    "termCode": "202508",
+    "courseId": "CS-1500",
+    "status": "COMPLETED",
+    "grade": "B+"
+  },
+  {
+    "studentNumber": "N00701377",
+    "termCode": "202508",
+    "courseId": "MTH-2500",
+    "status": "COMPLETED",
+    "grade": "B-"
+  },
+  {
+    "studentNumber": "N00701377",
+    "termCode": "202508",
+    "courseId": "HIS-1200",
+    "status": "COMPLETED",
+    "grade": "B+"
+  },
+  {
+    "studentNumber": "N00701377",
+    "termCode": "202601",
+    "courseId": "BIO-1100",
+    "status": "COMPLETED",
+    "grade": "B+"
+  },
+  {
+    "studentNumber": "N00701377",
+    "termCode": "202601",
+    "courseId": "CS-2050",
+    "status": "COMPLETED",
+    "grade": "C+"
+  },
+  {
+    "studentNumber": "N00701377",
+    "termCode": "202608",
+    "courseId": "CS-2400",
+    "status": "ENROLLED",
+    "grade": null
+  },
+  {
+    "studentNumber": "N00701377",
+    "termCode": "202608",
+    "courseId": "MTH-2410",
+    "status": "ENROLLED",
+    "grade": null
+  },
+  {
+    "studentNumber": "N00700954",
+    "termCode": "202308",
+    "courseId": "CS-1010",
+    "status": "COMPLETED",
+    "grade": "B+"
+  },
+  {
+    "studentNumber": "N00700954",
+    "termCode": "202308",
+    "courseId": "MTH-1510",
+    "status": "COMPLETED",
+    "grade": "A-"
+  },
+  {
+    "studentNumber": "N00700954",
+    "termCode": "202308",
+    "courseId": "ENG-1010",
+    "status": "COMPLETED",
+    "grade": "B-"
+  },
+  {
+    "studentNumber": "N00700954",
+    "termCode": "202308",
+    "courseId": "GEN-1100",
+    "status": "COMPLETED",
+    "grade": "B"
+  },
+  {
+    "studentNumber": "N00700954",
+    "termCode": "202308",
+    "courseId": "PSY-1010",
+    "status": "COMPLETED",
+    "grade": "B+"
+  },
+  {
+    "studentNumber": "N00700954",
+    "termCode": "202401",
+    "courseId": "CS-1020",
+    "status": "COMPLETED",
+    "grade": "A-"
+  },
+  {
+    "studentNumber": "N00700954",
+    "termCode": "202401",
+    "courseId": "MTH-2210",
+    "status": "COMPLETED",
+    "grade": "B"
+  },
+  {
+    "studentNumber": "N00700954",
+    "termCode": "202401",
+    "courseId": "ENG-1020",
+    "status": "COMPLETED",
+    "grade": "B+"
+  },
+  {
+    "studentNumber": "N00700954",
+    "termCode": "202401",
+    "courseId": "COM-1100",
+    "status": "COMPLETED",
+    "grade": "A-"
+  },
+  {
+    "studentNumber": "N00700954",
+    "termCode": "202401",
+    "courseId": "PE-1100",
+    "status": "COMPLETED",
+    "grade": "B+"
+  },
+  {
+    "studentNumber": "N00700954",
+    "termCode": "202408",
+    "courseId": "CS-2010",
+    "status": "COMPLETED",
+    "grade": "A"
+  },
+  {
+    "studentNumber": "N00700954",
+    "termCode": "202408",
+    "courseId": "CS-1500",
+    "status": "COMPLETED",
+    "grade": "A"
+  },
+  {
+    "studentNumber": "N00700954",
+    "termCode": "202408",
+    "courseId": "MTH-2500",
+    "status": "COMPLETED",
+    "grade": "C+"
+  },
+  {
+    "studentNumber": "N00700954",
+    "termCode": "202408",
+    "courseId": "BIO-1100",
+    "status": "COMPLETED",
+    "grade": "C+"
+  },
+  {
+    "studentNumber": "N00700954",
+    "termCode": "202408",
+    "courseId": "HIS-1200",
+    "status": "COMPLETED",
+    "grade": "B"
+  },
+  {
+    "studentNumber": "N00700954",
+    "termCode": "202501",
+    "courseId": "CS-2050",
+    "status": "COMPLETED",
+    "grade": "A"
+  },
+  {
+    "studentNumber": "N00700954",
+    "termCode": "202501",
+    "courseId": "CS-2400",
+    "status": "COMPLETED",
+    "grade": "A-"
+  },
+  {
+    "studentNumber": "N00700954",
+    "termCode": "202501",
+    "courseId": "MTH-2410",
+    "status": "COMPLETED",
+    "grade": "B+"
+  },
+  {
+    "studentNumber": "N00700954",
+    "termCode": "202501",
+    "courseId": "ECO-2010",
+    "status": "COMPLETED",
+    "grade": "A"
+  },
+  {
+    "studentNumber": "N00700954",
+    "termCode": "202501",
+    "courseId": "ART-1000",
+    "status": "COMPLETED",
+    "grade": "A-"
+  },
+  {
+    "studentNumber": "N00700954",
+    "termCode": "202508",
+    "courseId": "CS-3100",
+    "status": "COMPLETED",
+    "grade": "B+"
+  },
+  {
+    "studentNumber": "N00700954",
+    "termCode": "202508",
+    "courseId": "CS-1800",
+    "status": "COMPLETED",
+    "grade": "B+"
+  },
+  {
+    "studentNumber": "N00700954",
+    "termCode": "202508",
+    "courseId": "CHM-1210",
+    "status": "COMPLETED",
+    "grade": "B-"
+  },
+  {
+    "studentNumber": "N00700954",
+    "termCode": "202508",
+    "courseId": "PHI-1010",
+    "status": "COMPLETED",
+    "grade": "B"
+  },
+  {
+    "studentNumber": "N00700954",
+    "termCode": "202508",
+    "courseId": "SPA-1010",
+    "status": "COMPLETED",
+    "grade": "B-"
+  },
+  {
+    "studentNumber": "N00700954",
+    "termCode": "202608",
+    "courseId": "CS-3200",
+    "status": "ENROLLED",
+    "grade": null
+  },
+  {
+    "studentNumber": "N00700954",
+    "termCode": "202608",
+    "courseId": "CS-3400",
+    "status": "ENROLLED",
+    "grade": null
+  },
+  {
+    "studentNumber": "N00700954",
+    "termCode": "202608",
+    "courseId": "STAT-3000",
+    "status": "ENROLLED",
+    "grade": null
+  },
+  {
+    "studentNumber": "N00700954",
+    "termCode": "202608",
+    "courseId": "GEN-2400",
+    "status": "ENROLLED",
+    "grade": null
+  },
+  {
+    "studentNumber": "N00700954",
+    "termCode": "202608",
+    "courseId": "SPA-1020",
+    "status": "ENROLLED",
+    "grade": null
+  },
+  {
+    "studentNumber": "N00873140",
+    "termCode": "202608",
+    "courseId": "GEN-1100",
+    "status": "ENROLLED",
+    "grade": null
+  },
+  {
+    "studentNumber": "N00873140",
+    "termCode": "202608",
+    "courseId": "ENG-1020",
+    "status": "ENROLLED",
+    "grade": null
+  },
+  {
+    "studentNumber": "N00873140",
+    "termCode": "202608",
+    "courseId": "CS-2010",
+    "status": "ENROLLED",
+    "grade": null
+  },
+  {
+    "studentNumber": "N00873140",
+    "termCode": "202608",
+    "courseId": "MTH-2500",
+    "status": "ENROLLED",
+    "grade": null
+  },
+  {
+    "studentNumber": "N00873140",
+    "termCode": "202608",
+    "courseId": "CS-2050",
+    "status": "ENROLLED",
+    "grade": null
+  },
+  {
+    "studentNumber": "N00791802",
+    "termCode": "202408",
+    "courseId": "CS-1010",
+    "status": "COMPLETED",
+    "grade": "A-"
+  },
+  {
+    "studentNumber": "N00791802",
+    "termCode": "202408",
+    "courseId": "MTH-1510",
+    "status": "COMPLETED",
+    "grade": "B"
+  },
+  {
+    "studentNumber": "N00791802",
+    "termCode": "202408",
+    "courseId": "ENG-1010",
+    "status": "COMPLETED",
+    "grade": "B"
+  },
+  {
+    "studentNumber": "N00791802",
+    "termCode": "202408",
+    "courseId": "GEN-1100",
+    "status": "COMPLETED",
+    "grade": "B"
+  },
+  {
+    "studentNumber": "N00791802",
+    "termCode": "202408",
+    "courseId": "PSY-1010",
+    "status": "COMPLETED",
+    "grade": "A"
+  },
+  {
+    "studentNumber": "N00791802",
+    "termCode": "202408",
+    "courseId": "PE-1100",
+    "status": "COMPLETED",
+    "grade": "C+"
+  },
+  {
+    "studentNumber": "N00791802",
+    "termCode": "202501",
+    "courseId": "CS-1020",
+    "status": "COMPLETED",
+    "grade": "B"
+  },
+  {
+    "studentNumber": "N00791802",
+    "termCode": "202501",
+    "courseId": "MTH-2210",
+    "status": "COMPLETED",
+    "grade": "B"
+  },
+  {
+    "studentNumber": "N00791802",
+    "termCode": "202501",
+    "courseId": "ENG-1020",
+    "status": "COMPLETED",
+    "grade": "B"
+  },
+  {
+    "studentNumber": "N00791802",
+    "termCode": "202501",
+    "courseId": "COM-1100",
+    "status": "COMPLETED",
+    "grade": "B"
+  },
+  {
+    "studentNumber": "N00791802",
+    "termCode": "202501",
+    "courseId": "CS-1500",
+    "status": "COMPLETED",
+    "grade": "A-"
+  },
+  {
+    "studentNumber": "N00791802",
+    "termCode": "202505",
+    "courseId": "HIS-1200",
+    "status": "COMPLETED",
+    "grade": "B+"
+  },
+  {
+    "studentNumber": "N00791802",
+    "termCode": "202505",
+    "courseId": "ECO-2010",
+    "status": "COMPLETED",
+    "grade": "A-"
+  },
+  {
+    "studentNumber": "N00791802",
+    "termCode": "202508",
+    "courseId": "CS-2010",
+    "status": "COMPLETED",
+    "grade": "B+"
+  },
+  {
+    "studentNumber": "N00791802",
+    "termCode": "202508",
+    "courseId": "MTH-2500",
+    "status": "COMPLETED",
+    "grade": "B"
+  },
+  {
+    "studentNumber": "N00791802",
+    "termCode": "202508",
+    "courseId": "BIO-1100",
+    "status": "COMPLETED",
+    "grade": "A"
+  },
+  {
+    "studentNumber": "N00791802",
+    "termCode": "202508",
+    "courseId": "CS-2050",
+    "status": "COMPLETED",
+    "grade": "B+"
+  },
+  {
+    "studentNumber": "N00791802",
+    "termCode": "202508",
+    "courseId": "MTH-2410",
+    "status": "COMPLETED",
+    "grade": "C+"
+  },
+  {
+    "studentNumber": "N00791802",
+    "termCode": "202601",
+    "courseId": "CS-2400",
+    "status": "COMPLETED",
+    "grade": "A"
+  },
+  {
+    "studentNumber": "N00791802",
+    "termCode": "202601",
+    "courseId": "ART-1000",
+    "status": "COMPLETED",
+    "grade": "A"
+  },
+  {
+    "studentNumber": "N00791802",
+    "termCode": "202601",
+    "courseId": "CS-3100",
+    "status": "COMPLETED",
+    "grade": "B"
+  },
+  {
+    "studentNumber": "N00791802",
+    "termCode": "202601",
+    "courseId": "CS-1800",
+    "status": "COMPLETED",
+    "grade": "A"
+  },
+  {
+    "studentNumber": "N00791802",
+    "termCode": "202601",
+    "courseId": "CHM-1210",
+    "status": "COMPLETED",
+    "grade": "B"
+  },
+  {
+    "studentNumber": "N00791802",
+    "termCode": "202605",
+    "courseId": "STAT-3000",
+    "status": "COMPLETED",
+    "grade": "A-"
+  },
+  {
+    "studentNumber": "N00791802",
+    "termCode": "202605",
+    "courseId": "GEN-2400",
+    "status": "COMPLETED",
+    "grade": "A-"
+  },
+  {
+    "studentNumber": "N00791802",
+    "termCode": "202608",
+    "courseId": "PHI-1010",
+    "status": "ENROLLED",
+    "grade": null
+  },
+  {
+    "studentNumber": "N00791802",
+    "termCode": "202608",
+    "courseId": "SPA-1010",
+    "status": "ENROLLED",
+    "grade": null
+  },
+  {
+    "studentNumber": "N00791802",
+    "termCode": "202608",
+    "courseId": "CS-3200",
+    "status": "ENROLLED",
+    "grade": null
+  },
+  {
+    "studentNumber": "N00791802",
+    "termCode": "202608",
+    "courseId": "CS-3400",
+    "status": "ENROLLED",
+    "grade": null
+  },
+  {
+    "studentNumber": "N00791802",
+    "termCode": "202608",
+    "courseId": "CS-3500",
+    "status": "ENROLLED",
+    "grade": null
+  },
+  {
+    "studentNumber": "N00700461",
+    "termCode": "202408",
+    "courseId": "BUS-1010",
+    "status": "COMPLETED",
+    "grade": "B+"
+  },
+  {
+    "studentNumber": "N00700461",
+    "termCode": "202408",
+    "courseId": "ENG-1010",
+    "status": "COMPLETED",
+    "grade": "A"
+  },
+  {
+    "studentNumber": "N00700461",
+    "termCode": "202408",
+    "courseId": "MTH-1410",
+    "status": "COMPLETED",
+    "grade": "B"
+  },
+  {
+    "studentNumber": "N00700461",
+    "termCode": "202408",
+    "courseId": "PSY-1010",
+    "status": "COMPLETED",
+    "grade": "B+"
+  },
+  {
+    "studentNumber": "N00700461",
+    "termCode": "202408",
+    "courseId": "GEN-1100",
+    "status": "COMPLETED",
+    "grade": "B+"
+  },
+  {
+    "studentNumber": "N00700461",
+    "termCode": "202501",
+    "courseId": "ACC-2010",
+    "status": "COMPLETED",
+    "grade": "B+"
+  },
+  {
+    "studentNumber": "N00700461",
+    "termCode": "202501",
+    "courseId": "ENG-1020",
+    "status": "COMPLETED",
+    "grade": "A"
+  },
+  {
+    "studentNumber": "N00700461",
+    "termCode": "202501",
+    "courseId": "MTH-1510",
+    "status": "COMPLETED",
+    "grade": "B"
+  },
+  {
+    "studentNumber": "N00700461",
+    "termCode": "202501",
+    "courseId": "ECO-2010",
+    "status": "COMPLETED",
+    "grade": "B"
+  },
+  {
+    "studentNumber": "N00700461",
+    "termCode": "202501",
+    "courseId": "COM-1100",
+    "status": "COMPLETED",
+    "grade": "A"
+  },
+  {
+    "studentNumber": "N00700461",
+    "termCode": "202508",
+    "courseId": "MKT-2100",
+    "status": "COMPLETED",
+    "grade": "A"
+  },
+  {
+    "studentNumber": "N00700461",
+    "termCode": "202508",
+    "courseId": "BUS-2300",
+    "status": "COMPLETED",
+    "grade": "B+"
+  },
+  {
+    "studentNumber": "N00700461",
+    "termCode": "202508",
+    "courseId": "ECO-2020",
+    "status": "COMPLETED",
+    "grade": "B+"
+  },
+  {
+    "studentNumber": "N00700461",
+    "termCode": "202508",
+    "courseId": "HIS-1200",
+    "status": "COMPLETED",
+    "grade": "B+"
+  },
+  {
+    "studentNumber": "N00700461",
+    "termCode": "202508",
+    "courseId": "BIO-1100",
+    "status": "COMPLETED",
+    "grade": "A"
+  },
+  {
+    "studentNumber": "N00700461",
+    "termCode": "202601",
+    "courseId": "BUS-2500",
+    "status": "COMPLETED",
+    "grade": "B+"
+  },
+  {
+    "studentNumber": "N00700461",
+    "termCode": "202601",
+    "courseId": "CS-1010",
+    "status": "COMPLETED",
+    "grade": "B+"
+  },
+  {
+    "studentNumber": "N00700461",
+    "termCode": "202601",
+    "courseId": "ART-1000",
+    "status": "COMPLETED",
+    "grade": "B"
+  },
+  {
+    "studentNumber": "N00700461",
+    "termCode": "202601",
+    "courseId": "GEO-1000",
+    "status": "COMPLETED",
+    "grade": "B-"
+  },
+  {
+    "studentNumber": "N00700461",
+    "termCode": "202601",
+    "courseId": "PHI-1010",
+    "status": "COMPLETED",
+    "grade": "A"
+  },
+  {
+    "studentNumber": "N00700461",
+    "termCode": "202608",
+    "courseId": "CS-1020",
+    "status": "ENROLLED",
+    "grade": null
+  },
+  {
+    "studentNumber": "N00700461",
+    "termCode": "202608",
+    "courseId": "MTH-2210",
+    "status": "ENROLLED",
+    "grade": null
+  },
+  {
+    "studentNumber": "N00700461",
+    "termCode": "202608",
+    "courseId": "CS-1500",
+    "status": "ENROLLED",
+    "grade": null
+  },
+  {
+    "studentNumber": "N00700461",
+    "termCode": "202608",
+    "courseId": "MTH-2500",
+    "status": "ENROLLED",
+    "grade": null
+  },
+  {
+    "studentNumber": "N00791266",
+    "termCode": "202408",
+    "courseId": "CS-1010",
+    "status": "COMPLETED",
+    "grade": "A"
+  },
+  {
+    "studentNumber": "N00791266",
+    "termCode": "202408",
+    "courseId": "MTH-1510",
+    "status": "COMPLETED",
+    "grade": "A-"
+  },
+  {
+    "studentNumber": "N00791266",
+    "termCode": "202408",
+    "courseId": "ENG-1010",
+    "status": "COMPLETED",
+    "grade": "B"
+  },
+  {
+    "studentNumber": "N00791266",
+    "termCode": "202408",
+    "courseId": "GEN-1100",
+    "status": "COMPLETED",
+    "grade": "A"
+  },
+  {
+    "studentNumber": "N00791266",
+    "termCode": "202408",
+    "courseId": "PSY-1010",
+    "status": "COMPLETED",
+    "grade": "B-"
+  },
+  {
+    "studentNumber": "N00791266",
+    "termCode": "202408",
+    "courseId": "PE-1100",
+    "status": "COMPLETED",
+    "grade": "A-"
+  },
+  {
+    "studentNumber": "N00791266",
+    "termCode": "202501",
+    "courseId": "CS-1020",
+    "status": "COMPLETED",
+    "grade": "A-"
+  },
+  {
+    "studentNumber": "N00791266",
+    "termCode": "202501",
+    "courseId": "MTH-2210",
+    "status": "COMPLETED",
+    "grade": "A-"
+  },
+  {
+    "studentNumber": "N00791266",
+    "termCode": "202501",
+    "courseId": "ENG-1020",
+    "status": "COMPLETED",
+    "grade": "B+"
+  },
+  {
+    "studentNumber": "N00791266",
+    "termCode": "202501",
+    "courseId": "COM-1100",
+    "status": "COMPLETED",
+    "grade": "A"
+  },
+  {
+    "studentNumber": "N00791266",
+    "termCode": "202501",
+    "courseId": "CS-1500",
+    "status": "COMPLETED",
+    "grade": "B"
+  },
+  {
+    "studentNumber": "N00791266",
+    "termCode": "202508",
+    "courseId": "CS-2010",
+    "status": "COMPLETED",
+    "grade": "B"
+  },
+  {
+    "studentNumber": "N00791266",
+    "termCode": "202508",
+    "courseId": "MTH-2500",
+    "status": "COMPLETED",
+    "grade": "A-"
+  },
+  {
+    "studentNumber": "N00791266",
+    "termCode": "202508",
+    "courseId": "BIO-1100",
+    "status": "COMPLETED",
+    "grade": "C+"
+  },
+  {
+    "studentNumber": "N00791266",
+    "termCode": "202508",
+    "courseId": "HIS-1200",
+    "status": "COMPLETED",
+    "grade": "A"
+  },
+  {
+    "studentNumber": "N00791266",
+    "termCode": "202508",
+    "courseId": "CS-2050",
+    "status": "COMPLETED",
+    "grade": "A"
+  },
+  {
+    "studentNumber": "N00791266",
+    "termCode": "202601",
+    "courseId": "CS-2400",
+    "status": "COMPLETED",
+    "grade": "B+"
+  },
+  {
+    "studentNumber": "N00791266",
+    "termCode": "202601",
+    "courseId": "MTH-2410",
+    "status": "COMPLETED",
+    "grade": "B+"
+  },
+  {
+    "studentNumber": "N00791266",
+    "termCode": "202601",
+    "courseId": "ECO-2010",
+    "status": "COMPLETED",
+    "grade": "A"
+  },
+  {
+    "studentNumber": "N00791266",
+    "termCode": "202601",
+    "courseId": "ART-1000",
+    "status": "COMPLETED",
+    "grade": "A"
+  },
+  {
+    "studentNumber": "N00791266",
+    "termCode": "202601",
+    "courseId": "CS-3100",
+    "status": "COMPLETED",
+    "grade": "A"
+  },
+  {
+    "studentNumber": "N00791266",
+    "termCode": "202608",
+    "courseId": "CS-1800",
+    "status": "ENROLLED",
+    "grade": null
+  },
+  {
+    "studentNumber": "N00791266",
+    "termCode": "202608",
+    "courseId": "CHM-1210",
+    "status": "ENROLLED",
+    "grade": null
+  },
+  {
+    "studentNumber": "N00791266",
+    "termCode": "202608",
+    "courseId": "PHI-1010",
+    "status": "ENROLLED",
+    "grade": null
+  },
+  {
+    "studentNumber": "N00791266",
+    "termCode": "202608",
+    "courseId": "SPA-1010",
+    "status": "ENROLLED",
+    "grade": null
+  },
+  {
+    "studentNumber": "N00791266",
+    "termCode": "202608",
+    "courseId": "CS-3200",
+    "status": "ENROLLED",
+    "grade": null
+  }
+]

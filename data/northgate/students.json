@@ -1,0 +1,114 @@
+[
+  {
+    "studentNumber": "N00872311",
+    "name": {
+      "given": "Maya",
+      "family": "Reyes"
+    },
+    "program": "BSCS",
+    "admitTerm": "202608",
+    "loadStatus": "PART_TIME",
+    "birthYear": 2001
+  },
+  {
+    "studentNumber": "N00791544",
+    "name": {
+      "given": "Jordan",
+      "family": "Kim"
+    },
+    "program": "BSCS",
+    "admitTerm": "202408",
+    "loadStatus": "FULL_TIME",
+    "birthYear": 2005
+  },
+  {
+    "studentNumber": "N00873005",
+    "name": {
+      "given": "Priya",
+      "family": "Nair"
+    },
+    "program": "BSCS",
+    "admitTerm": "202608",
+    "loadStatus": "FULL_TIME",
+    "birthYear": 2004
+  },
+  {
+    "studentNumber": "N00790218",
+    "name": {
+      "given": "Marcus",
+      "family": "Bell"
+    },
+    "program": "BSCS",
+    "admitTerm": "202408",
+    "loadStatus": "FULL_TIME",
+    "birthYear": 2005
+  },
+  {
+    "studentNumber": "N00701377",
+    "name": {
+      "given": "Elena",
+      "family": "Petrova"
+    },
+    "program": "BSCS",
+    "admitTerm": "202308",
+    "loadStatus": "PART_TIME",
+    "birthYear": 1996
+  },
+  {
+    "studentNumber": "N00700954",
+    "name": {
+      "given": "Dev",
+      "family": "Patel"
+    },
+    "program": "BSCS",
+    "admitTerm": "202308",
+    "loadStatus": "FULL_TIME",
+    "birthYear": 2004
+  },
+  {
+    "studentNumber": "N00873140",
+    "name": {
+      "given": "Sam",
+      "family": "Okafor"
+    },
+    "program": "BSCS",
+    "admitTerm": "202608",
+    "loadStatus": "FULL_TIME",
+    "birthYear": 2003
+  },
+  {
+    "studentNumber": "N00791802",
+    "name": {
+      "given": "Lena",
+      "family": "Fischer"
+    },
+    "program": "BSCS",
+    "admitTerm": "202408",
+    "loadStatus": "FULL_TIME",
+    "birthYear": 2006
+  },
+  {
+    "studentNumber": "N00700461",
+    "name": {
+      "given": "Chris",
+      "family": "Alvarez"
+    },
+    "program": "BSCS",
+    "priorProgram": "BSBA",
+    "programChangeTerm": "202608",
+    "admitTerm": "202408",
+    "loadStatus": "FULL_TIME",
+    "birthYear": 2004
+  },
+  {
+    "studentNumber": "N00791266",
+    "name": {
+      "given": "Taylor",
+      "family": "Brooks"
+    },
+    "program": "BSCS",
+    "admitTerm": "202408",
+    "loadStatus": "FULL_TIME",
+    "birthYear": 2005
+  }
+]
