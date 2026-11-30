@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { DATA } from "./data";
 import { evaluatePlan } from "./lib/planEngine";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, CircleX, Info, TriangleAlert } from "lucide-react";
 
 const pct = (n: number) => `${Math.round(n * 100)}%`;
 
@@ -177,48 +177,7 @@ export default function App() {
 
       {student.transferMappings.length > 0 && (
         <section className="rounded-xl border border-line bg-white p-5">
-          <h2 className="text-sm font-bold">Transfer credits (simulated AI)</h2>
-          <div className="mt-3 overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead className="text-xs text-muted">
-                <tr>
-                  <th className="py-1 pr-3 font-semibold">Riverbend</th>
-                  <th className="py-1 pr-3 font-semibold">Qtr</th>
-                  <th className="py-1 pr-3 font-semibold">Northgate</th>
-                  <th className="py-1 pr-3 font-semibold">Sem</th>
-                  <th className="py-1 pr-3 font-semibold">Confidence</th>
-                  <th className="py-1 font-semibold">Why</th>
-                </tr>
-              </thead>
-              <tbody>
-                {student.transferMappings.map((m) => {
-                  const from = courseById.get(m.fromCourseId)!;
-                  const to = m.toCourseId ? courseById.get(m.toCourseId) : null;
-                  return (
-                    <tr key={m.id} className="border-t border-line align-top">
-                      <td className="py-2 pr-3">
-                        {from.code} · {from.title}
-                      </td>
-                      <td className="py-2 pr-3">{m.creditsQtr}</td>
-                      <td className="py-2 pr-3">
-                        {to ? `${to.code} · ${to.title}` : "Elective credit"}
-                      </td>
-                      <td className="py-2 pr-3">
-                        {m.creditsAwardedSem.toFixed(2)}
-                      </td>
-                      <td
-                        className={`py-2 pr-3 ${m.confidence < 0.7 ? "font-semibold text-warn" : ""}`}
-                      >
-                        {pct(m.confidence)}
-                        {m.confidence < 0.7 ? " · needs review" : ""}
-                      </td>
-                      <td className="py-2 text-ink-2">{m.rationale}</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+          <TransferCredits student={student} courseById={courseById} />
         </section>
       )}
     </div>
@@ -240,5 +199,181 @@ function Metric({
       <span className="text-xl font-bold tracking-tight">{value}</span>
       {sub && <span className="text-xs text-muted">{sub}</span>}
     </div>
+  );
+}
+
+// ---- Transfer credits -------------------------------------------------------
+// Order: items that need the student's attention first, then everything else in
+// transcript order (oldest Riverbend term first).
+type Mapping = (typeof DATA.students)[number]["transferMappings"][number];
+type CourseMap = Map<string, (typeof DATA.courses)[number]>;
+
+const termLabelById = new Map(DATA.terms.map((t) => [t.id, t.label]));
+
+const FLAG_LABEL: Record<string, string> = {
+  credit_shortfall: "Credit shortfall",
+  partial_sequence: "Partial sequence",
+  no_direct_equivalent: "No direct match",
+  below_min_grade: "Below C · not transferred",
+};
+
+const needsReview = (m: Mapping) => m.status !== "rejected" && m.confidence < 0.7;
+const notApplied = (m: Mapping) => m.status === "rejected" || m.flags.includes("below_min_grade");
+
+function TransferCredits({
+  student,
+  courseById,
+}: {
+  student: (typeof DATA.students)[number];
+  courseById: CourseMap;
+}) {
+  const termOf = (m: Mapping) =>
+    student.records.find((r) => r.courseId === m.fromCourseId)?.termId ?? "";
+  const review = student.transferMappings.filter(needsReview);
+  const blocked = student.transferMappings.filter((m) => !needsReview(m) && notApplied(m));
+  const matched = student.transferMappings.filter((m) => !needsReview(m) && !notApplied(m));
+  const qtr = student.transferMappings.reduce((s, m) => s + m.creditsQtr, 0);
+
+  return (
+    <>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-sm font-bold">Transfer credits (simulated AI)</h2>
+        <div className="flex flex-wrap items-center gap-2 text-sm text-muted">
+          <span>
+            {student.transferMappings.length} courses · {qtr} qtr credits
+          </span>
+          {review.length > 0 ? (
+            <Tag tone="review" label={`${review.length} needs review`} />
+          ) : (
+            <span className="font-semibold text-good">All matched</span>
+          )}
+        </div>
+      </div>
+      <div className="mt-3 overflow-x-auto">
+        <table className="w-full text-left text-sm">
+          <thead className="text-xs text-muted">
+            <tr>
+              <th className="py-1 pr-3 font-semibold">Term</th>
+              <th className="py-1 pr-3 font-semibold">Riverbend</th>
+              <th className="py-1 pr-3 font-semibold">Qtr</th>
+              <th className="py-1 pr-3 font-semibold">Northgate</th>
+              <th className="py-1 pr-3 font-semibold">Sem</th>
+              <th className="py-1 pr-3 font-semibold">Confidence</th>
+              <th className="py-1 font-semibold">Why</th>
+            </tr>
+          </thead>
+          <MappingGroup title="Needs review" rows={review} tone="review" termOf={termOf} courseById={courseById} />
+          <MappingGroup title="Not transferred" rows={blocked} tone="blocked" termOf={termOf} courseById={courseById} />
+          <MappingGroup title="Matched" rows={matched} tone="normal" termOf={termOf} courseById={courseById} />
+        </table>
+      </div>
+    </>
+  );
+}
+
+function MappingGroup({
+  title,
+  rows,
+  tone,
+  termOf,
+  courseById,
+}: {
+  title: string;
+  rows: Mapping[];
+  tone: "review" | "blocked" | "normal";
+  termOf: (m: Mapping) => string;
+  courseById: CourseMap;
+}) {
+  if (!rows.length) return null;
+  const rowClass =
+    tone === "review"
+      ? "bg-[#fff6e5]"
+      : tone === "blocked"
+        ? "bg-ground text-muted"
+        : "";
+  return (
+    <tbody>
+      <tr>
+        <th
+          colSpan={7}
+          scope="rowgroup"
+          className={`pt-4 pb-1 text-left text-xs font-semibold uppercase tracking-wide ${
+            tone === "review" ? "text-warn" : "text-muted"
+          }`}
+        >
+          {title} ({rows.length})
+        </th>
+      </tr>
+      {rows.map((m) => {
+        const from = courseById.get(m.fromCourseId)!;
+        const to = m.toCourseId ? courseById.get(m.toCourseId) : null;
+        const tags = tagsFor(m, tone);
+        return (
+          <tr key={m.id} className={`border-t border-line align-top ${rowClass}`}>
+            <td className="py-2 pr-3 pl-2 whitespace-nowrap text-muted">
+              {termLabelById.get(termOf(m)) ?? ""}
+            </td>
+            <td className="py-2 pr-3">
+              {from.code} · {from.title}
+            </td>
+            <td className="py-2 pr-3">{m.creditsQtr}</td>
+            <td className="py-2 pr-3">{to ? `${to.code} · ${to.title}` : "Elective credit"}</td>
+            <td className="py-2 pr-3">{m.creditsAwardedSem.toFixed(2)}</td>
+            <td className="py-2 pr-3 whitespace-nowrap">
+              <span className={m.confidence < 0.7 ? "font-semibold text-warn" : ""}>{pct(m.confidence)}</span>
+            </td>
+            <td className="py-2 pr-2 text-ink-2">
+              {m.rationale}
+              {tags.length > 0 && (
+                <div className="mt-1.5 flex flex-wrap gap-1.5">
+                  {tags.map((t) => (
+                    <Tag key={t.label} tone={t.tone} label={t.label} />
+                  ))}
+                </div>
+              )}
+            </td>
+          </tr>
+        );
+      })}
+    </tbody>
+  );
+}
+
+/** Which tags a transfer row shows, most important first. */
+function tagsFor(m: Mapping, tone: "review" | "blocked" | "normal"): { tone: TagTone; label: string }[] {
+  const out: { tone: TagTone; label: string }[] = [];
+  const flags = [...m.flags];
+  if (tone === "review") {
+    // The row's "Needs review" group already gives the status, so the amber tag just names the reason.
+    const reason = flags.find((f) => f !== "below_min_grade");
+    out.push({ tone: "review", label: reason ? FLAG_LABEL[reason] ?? reason : "Low confidence" });
+    if (reason) flags.splice(flags.indexOf(reason), 1);
+  }
+  for (const f of flags) {
+    if (f === "below_min_grade") out.push({ tone: "blocked", label: FLAG_LABEL[f] });
+    else out.push({ tone: "info", label: FLAG_LABEL[f] ?? f });
+  }
+  return out;
+}
+
+// ---- Tag: one shape for every note; tone sets color + icon --------------------
+// review  = the student should act · info = good to know · blocked = didn't count
+type TagTone = "review" | "info" | "blocked";
+
+const TAG_STYLE: Record<TagTone, { className: string; Icon: typeof Info }> = {
+  review: { className: "bg-[#fde8c4] text-warn", Icon: TriangleAlert },
+  info: { className: "bg-[#eef0f3] text-ink-2", Icon: Info },
+  blocked: { className: "bg-[#fde7e5] text-bad", Icon: CircleX },
+};
+
+function Tag({ tone, label }: { tone: TagTone; label: string }) {
+  const { className, Icon } = TAG_STYLE[tone];
+  return (
+    <span
+      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold whitespace-nowrap ${className}`}
+    >
+      <Icon size={12} strokeWidth={2.4} aria-hidden="true" />
+      {label}
+    </span>
   );
 }

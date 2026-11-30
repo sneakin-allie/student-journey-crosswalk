@@ -243,6 +243,7 @@ Wired up in the wireframe: switching between the three suggestion-strip states. 
 ### Shared UI patterns
 - **AI suggestion card:** AI badge, confidence (High / Med / Low + %), a one-line rationale with a "More" expand, and Accept / Reject buttons. Used in sections 2, 3, and 5.
 - **Source badge:** Riverbend vs. Northgate (color plus label, never color alone).
+- **Tag:** one pill shape for every note; the tone sets color and icon. **Review** (amber, warning icon) means the student should act; **Info** (gray, info icon) is good to know, e.g. Credit shortfall or Partial sequence; **Blocked** (red, x icon) means it didn't count, e.g. Below C · not transferred. Tags sit together under the explanation text. A row in the "Needs review" group gets one amber tag naming only the reason (e.g. "No direct match"); the group heading already gives the status. First built in the Phase 1 preview (`Tag` in `src/App.tsx`); move it to a shared component in Phase 4.
 - **Load meter:** a consistent scale used in the Planner and Compare views.
 - **Toast with undo** after any change.
 - **Empty and reset states** for each section.

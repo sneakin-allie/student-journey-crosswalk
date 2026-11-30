@@ -199,7 +199,7 @@ export const EQUIVALENCY_KEY: EquivalencyKey = {
     { from: 'CS 141', to: 'CS-1010', satisfies: 'CS_CORE', confidence: 0.97, rationale: 'Same topics and language; matching outcomes.' },
     { from: 'CS 142', to: 'CS-1020', satisfies: 'CS_CORE', confidence: 0.94, rationale: 'Object-oriented design and testing; matching outcomes. Also waives CS-1500.' },
     { from: 'CS 143', to: 'CS-2010', satisfies: 'CS_CORE', confidence: 0.93, rationale: 'Covers lists, trees, hashing and complexity, matching Data Structures.' },
-    { from: 'CS 160', to: null, satisfies: 'FREE_ELECTIVE', confidence: 0.64, rationale: 'Northgate has no 1000-level web course; applied as lower-division elective credit. Needs review.', flags: ['no_direct_equivalent'] },
+    { from: 'CS 160', to: null, satisfies: 'FREE_ELECTIVE', confidence: 0.64, rationale: 'Northgate has no 1000-level web course; applied as lower-division elective credit.', flags: ['no_direct_equivalent'] },
     { from: 'CS 210', to: 'MTH-2500', satisfies: 'MATH', confidence: 0.89, rationale: 'Logic, sets, proofs and graphs match Discrete Mathematics.' },
     { from: 'MATH 141', to: 'MTH-1410', satisfies: 'FREE_ELECTIVE', confidence: 0.95, rationale: "Below the major's math level; counts as elective credit." },
     { from: 'MATH 146', to: 'MTH-1460', satisfies: 'FREE_ELECTIVE', confidence: 0.91, rationale: 'Lower-division statistics; does not satisfy STAT-3000 (upper-division).' },

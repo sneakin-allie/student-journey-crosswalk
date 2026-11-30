@@ -363,6 +363,11 @@ Also generated: `data/demo-personas.json` (each student's situation and typical 
 | Chris Alvarez | Not yet | 116.00 | — | Plan only covers 3 terms; 2 courses unscheduled (expected) |
 | Taylor Brooks | Spring 2028 | 120.00 | — | Spring 2027 at 21 credits, over the 18 max (expected) |
 
-## 8. Open items
+## 8. Decisions after Phase 1 review
+
+- **Single-course final terms stay** (Priya, Marcus, Elena). The "Light" load label explains them, and they give the Pathway Planner something to tidy up.
+- **Transfer list order:** items needing review come first, then courses that didn't transfer, then matched courses in transcript order (oldest term first).
+
+## 9. Open items
 
 - Confirm "120 credits" and the gen-ed area split are fine as plausible synthetic numbers.

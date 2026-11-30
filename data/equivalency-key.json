@@ -33,7 +33,7 @@
       "to": null,
       "satisfies": "FREE_ELECTIVE",
       "confidence": 0.64,
-      "rationale": "Northgate has no 1000-level web course; applied as lower-division elective credit. Needs review.",
+      "rationale": "Northgate has no 1000-level web course; applied as lower-division elective credit.",
       "flags": [
         "no_direct_equivalent"
       ]
