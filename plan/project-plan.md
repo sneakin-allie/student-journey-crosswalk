@@ -245,6 +245,8 @@ Wired up in the wireframe: switching between the three suggestion-strip states. 
 - **Source badge:** Riverbend vs. Northgate (color plus label, never color alone).
 - **Tag:** one pill shape for every note; the tone sets color and icon. **Review** (amber, warning icon) means the student should act; **Info** (gray, info icon) is good to know, e.g. Credit shortfall or Partial sequence; **Blocked** (red, x icon) means it didn't count, e.g. Below C · not transferred. Tags sit together under the explanation text. A row in the "Needs review" group gets one amber tag naming only the reason (e.g. "No direct match"); the group heading already gives the status. First built in the Phase 1 preview (`Tag` in `src/App.tsx`); move it to a shared component in Phase 4.
 - **Load meter:** a consistent scale used in the Planner and Compare views.
+- **Severity colors:** **red** = breaks the plan (over the credit limit, can't finish, prerequisite out of order, not offered that term); **amber** = needs the student's review; **gray** = good to know. Matches the three Tag tones.
+- **Problems show where they happen:** the affected term column or course card gets a red outline and a red tag; affected metrics turn red with a short reason ("over the 18 max", "2 courses not scheduled"); a summary banner lists each problem as a plain headline (cause first) plus one line on what to do. Unscheduled courses sit in a visible tray, not a text line.
 - **Toast with undo** after any change.
 - **Empty and reset states** for each section.
 

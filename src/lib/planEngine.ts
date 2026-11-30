@@ -17,8 +17,13 @@ export type IssueKind = 'prereq_order' | 'not_offered' | 'over_max' | 'duplicate
 
 export interface PlanIssue {
   kind: IssueKind;
+  /** All current kinds break the plan; 'warning' is reserved for softer checks. */
+  severity: 'error' | 'warning';
   termId?: string;
   courseId?: string;
+  /** Plain-language headline, cause first: "Spring 2027 is over the credit limit". */
+  title: string;
+  /** One line of detail and, where possible, what to do. */
   message: string;
 }
 
@@ -52,10 +57,13 @@ export interface PlanEvaluation {
 
 const EPS = 0.005;
 
+/** Never call 12+ credits "Light": that's a full-time load even for a heavy-load student. */
+export const FULL_TIME_CREDITS = 12;
+
 export function loadLabel(credits: number, isSummer: boolean, typical: [number, number], max: number): LoadLabel {
   if (credits === 0) return isSummer ? 'Off · optional' : 'No courses';
   if (credits > max) return 'Over max';
-  if (credits < typical[0] - 1) return 'Light';
+  if (credits < typical[0] - 1 && credits < FULL_TIME_CREDITS) return 'Light';
   if (credits <= typical[1] + 1) return 'Normal for you';
   return 'Heavy';
 }
@@ -180,22 +188,49 @@ export function evaluatePlan(data: UnifiedData, student: Student, plan: DegreePl
       if (!c) continue;
       credits += c.credits;
       if (doneBefore.has(id) || seen.has(id)) {
-        issues.push({ kind: 'duplicate', termId: term.id, courseId: id, message: `${c.code} is already completed or planned.` });
+        issues.push({
+          kind: 'duplicate',
+          severity: 'error',
+          termId: term.id,
+          courseId: id,
+          title: `${c.code} is in the plan twice`,
+          message: `${c.code} is already completed or planned in another term. Remove one.`,
+        });
       }
       seen.add(id);
       const missingPre = c.prereqs.filter((p) => !doneBefore.has(p));
       if (missingPre.length) {
         const names = missingPre.map((p) => courseById.get(p)?.code ?? p).join(', ');
-        issues.push({ kind: 'prereq_order', termId: term.id, courseId: id, message: `${c.code} needs ${names} first.` });
+        issues.push({
+          kind: 'prereq_order',
+          severity: 'error',
+          termId: term.id,
+          courseId: id,
+          title: `${c.code} comes before its prerequisite`,
+          message: `${c.code} needs ${names} first. Move it to a later term.`,
+        });
       }
       if (!c.seasonsOffered.includes(term.season)) {
-        issues.push({ kind: 'not_offered', termId: term.id, courseId: id, message: `${c.code} isn't offered in ${term.label.split(' ')[0]}.` });
+        issues.push({
+          kind: 'not_offered',
+          severity: 'error',
+          termId: term.id,
+          courseId: id,
+          title: `${c.code} isn't offered in ${term.label.split(' ')[0]}`,
+          message: `Move ${c.code} to a term when it runs.`,
+        });
       }
       addCourse(running, c, c.credits);
     }
     plannedCredits += credits;
     if (credits > maxCredits) {
-      issues.push({ kind: 'over_max', termId: term.id, message: `${term.label} has ${credits} credits (max ${maxCredits}).` });
+      issues.push({
+        kind: 'over_max',
+        severity: 'error',
+        termId: term.id,
+        title: `${term.label} is over the credit limit`,
+        message: `${credits} credits planned; the max is ${maxCredits}. Move ${credits - maxCredits} or more credits to another term.`,
+      });
     }
     pt.courseIds.forEach((id) => doneBefore.add(id));
     if (!finishTermId && credits > 0 && allMet(running)) finishTermId = term.id;
@@ -210,16 +245,28 @@ export function evaluatePlan(data: UnifiedData, student: Student, plan: DegreePl
 
   const groups = evaluateGroups(program, running, waived, courseById);
   if (!finishTermId) {
+    // Lead with the cause the student can act on: courses that aren't in any term.
+    const codes = plan.unscheduled.map((id) => courseById.get(id)?.code ?? id);
     const short = groups.filter((g) => !g.met).map((g) => g.label);
     const creditGap = round2(program.totalCredits - running.totalCredits);
-    issues.push({
-      kind: 'incomplete',
-      message:
-        `Plan doesn't finish the degree yet` +
-        (short.length ? `: ${short.join(', ')} not met` : '') +
-        (creditGap > EPS ? `${short.length ? ';' : ':'} ${creditGap} credits short` : '') +
-        '.',
-    });
+    if (codes.length) {
+      issues.push({
+        kind: 'incomplete',
+        severity: 'error',
+        title: `${codes.length} ${codes.length === 1 ? "course isn't" : "courses aren't"} in any term yet`,
+        message: `${joinList(codes)} ${codes.length === 1 ? 'needs' : 'need'} a term to finish the degree.`,
+      });
+    } else {
+      issues.push({
+        kind: 'incomplete',
+        severity: 'error',
+        title: "This plan doesn't finish the degree",
+        message:
+          [short.length ? `Still needed: ${joinList(short)}` : '', creditGap > EPS ? `${creditGap} more credits` : '']
+            .filter(Boolean)
+            .join('; ') + '.',
+      });
+    }
   }
 
   // ---- Metrics (through the finish term) ----
@@ -257,4 +304,10 @@ export function moveCourse(plan: DegreePlan, courseId: string, toTermId: string 
     target.courseIds.push(courseId);
   }
   return { ...plan, terms, unscheduled, updatedAt: new Date(0).toISOString() };
+}
+
+/** ['A','B','C'] → "A, B and C" */
+function joinList(items: string[]): string {
+  if (items.length <= 1) return items.join('');
+  return `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
 }

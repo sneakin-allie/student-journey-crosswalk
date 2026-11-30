@@ -2,10 +2,11 @@
 // Replaced by the real app shell and Pathway Planner in Phase 4.
 import { useMemo, useState } from "react";
 import { DATA } from "./data";
-import { evaluatePlan } from "./lib/planEngine";
-import { ChevronDown, CircleX, Info, TriangleAlert } from "lucide-react";
+import { evaluatePlan, type PlanIssue } from "./lib/planEngine";
+import { ChevronDown, CircleAlert, CircleX, Info, TriangleAlert } from "lucide-react";
 
 const pct = (n: number) => `${Math.round(n * 100)}%`;
+const MAX_CREDITS = DATA.institutions.find((i) => i.id === "NG")!.maxCreditsPerTerm;
 
 export default function App() {
   const [studentId, setStudentId] = useState(DATA.students[0].id);
@@ -19,6 +20,16 @@ export default function App() {
     [student],
   );
   const plan = student.plans[0];
+  const finishes = ev.finishTermId !== null;
+  const overMax = ev.metrics.heaviest.credits > MAX_CREDITS;
+  const unscheduledCount = plan.unscheduled.length;
+  // Course-level problems, keyed by term + course, shown on the cards themselves.
+  const cardIssues = new Map<string, PlanIssue[]>();
+  for (const i of ev.issues) {
+    if (!i.termId || !i.courseId) continue;
+    const k = `${i.termId}|${i.courseId}`;
+    cardIssues.set(k, [...(cardIssues.get(k) ?? []), i]);
+  }
 
   return (
     <div className="mx-auto max-w-6xl px-6 py-8 flex flex-col gap-6">
@@ -59,7 +70,18 @@ export default function App() {
       <section className="rounded-xl border border-line bg-white p-5">
         <p className="text-sm text-muted">{student.situation}</p>
         <div className="mt-3 grid grid-cols-2 gap-4 sm:grid-cols-5">
-          <Metric label="Projected finish" value={ev.metrics.finishLabel} />
+          <Metric
+            label="Projected finish"
+            value={ev.metrics.finishLabel}
+            tone={finishes ? "normal" : "bad"}
+            sub={
+              finishes
+                ? undefined
+                : unscheduledCount
+                  ? `${unscheduledCount} ${unscheduledCount === 1 ? "course" : "courses"} not scheduled`
+                  : "Degree not complete"
+            }
+          />
           <Metric
             label="Total credits"
             value={ev.totalCredits.toFixed(1)}
@@ -77,16 +99,15 @@ export default function App() {
           <Metric
             label="Heaviest term"
             value={`${ev.metrics.heaviest.credits} cr`}
-            sub={ev.metrics.heaviest.label}
+            tone={overMax ? "bad" : "normal"}
+            sub={
+              overMax
+                ? `${ev.metrics.heaviest.label} · over the ${MAX_CREDITS} max`
+                : ev.metrics.heaviest.label
+            }
           />
         </div>
-        {ev.issues.length > 0 && (
-          <ul className="mt-4 flex flex-col gap-1 text-sm text-warn">
-            {ev.issues.map((i, n) => (
-              <li key={n}>⚠ {i.message}</li>
-            ))}
-          </ul>
-        )}
+        <IssueBanner issues={ev.issues} />
       </section>
 
       <section className="flex flex-col gap-2">
@@ -95,30 +116,44 @@ export default function App() {
           <div className="flex min-w-max gap-2.5">
             {plan.terms.map((pt) => {
               const t = ev.terms.find((x) => x.termId === pt.termId)!;
+              const termOver = t.credits > MAX_CREDITS;
               return (
                 <div
                   key={pt.termId}
                   className={`flex w-44 flex-col gap-2 rounded-xl p-2.5 ${
-                    t.isSummer
-                      ? "border border-dashed border-line-strong bg-white/60"
-                      : "border border-line bg-[#eef1f5]"
+                    termOver
+                      ? "border-2 border-bad bg-[#fdf1f0]"
+                      : t.isSummer
+                        ? "border border-dashed border-line-strong bg-white/60"
+                        : "border border-line bg-[#eef1f5]"
                   }`}
                 >
                   <div className="flex items-baseline justify-between">
                     <span className="text-[13px] font-bold">{t.label}</span>
-                    <span className="text-xs font-semibold text-ink-2">
+                    <span
+                      className={`text-xs font-semibold ${termOver ? "text-bad" : "text-ink-2"}`}
+                    >
                       {t.credits} cr
                     </span>
                   </div>
-                  <span className="text-[11px] font-semibold text-muted">
-                    {t.load}
-                  </span>
+                  {termOver ? (
+                    <span>
+                      <Tag tone="blocked" label={`Over max (${MAX_CREDITS})`} />
+                    </span>
+                  ) : (
+                    <span className="text-[11px] font-semibold text-muted">
+                      {t.load}
+                    </span>
+                  )}
                   {pt.courseIds.map((id) => {
                     const c = courseById.get(id)!;
+                    const problems = cardIssues.get(`${pt.termId}|${id}`) ?? [];
                     return (
                       <div
                         key={id}
-                        className="rounded-lg border border-line bg-white px-3 py-2"
+                        className={`rounded-lg bg-white px-3 py-2 ${
+                          problems.length ? "border-2 border-bad" : "border border-line"
+                        }`}
                       >
                         <div className="flex justify-between text-xs">
                           <span className="font-bold">{c.code}</span>
@@ -127,6 +162,15 @@ export default function App() {
                         <div className="text-[13px] leading-snug">
                           {c.title}
                         </div>
+                        {problems.map((i) => (
+                          <div
+                            key={i.kind}
+                            className="mt-1.5 flex items-start gap-1 text-[11px] font-semibold leading-snug text-bad"
+                          >
+                            <CircleAlert size={12} strokeWidth={2.4} className="mt-px shrink-0" aria-hidden="true" />
+                            {i.title}
+                          </div>
+                        ))}
                       </div>
                     );
                   })}
@@ -135,11 +179,32 @@ export default function App() {
             })}
           </div>
         </div>
-        {plan.unscheduled.length > 0 && (
-          <p className="text-sm text-muted">
-            Unscheduled:{" "}
-            {plan.unscheduled.map((id) => courseById.get(id)!.code).join(", ")}
-          </p>
+        {unscheduledCount > 0 && (
+          <div className="rounded-xl border-2 border-dashed border-bad bg-[#fdf1f0] p-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="text-[13px] font-bold">
+                Unscheduled ({unscheduledCount})
+              </h3>
+              <Tag tone="blocked" label="Needed to finish" />
+            </div>
+            <div className="mt-2 flex flex-wrap gap-2.5">
+              {plan.unscheduled.map((id) => {
+                const c = courseById.get(id)!;
+                return (
+                  <div
+                    key={id}
+                    className="w-44 rounded-lg border border-line bg-white px-3 py-2"
+                  >
+                    <div className="flex justify-between text-xs">
+                      <span className="font-bold">{c.code}</span>
+                      <span className="text-muted">{c.credits} cr</span>
+                    </div>
+                    <div className="text-[13px] leading-snug">{c.title}</div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         )}
       </section>
 
@@ -150,7 +215,7 @@ export default function App() {
             {ev.groups.map((g) => (
               <li key={g.groupId} className="flex justify-between gap-4">
                 <span>{g.label}</span>
-                <span className={g.met ? "text-good" : "text-warn"}>
+                <span className={g.met ? "text-good" : "font-semibold text-bad"}>
                   {g.met
                     ? "Met by plan"
                     : `Missing: ${g.missing.map((m) => courseById.get(m)?.code ?? m).join(", ")}`}
@@ -188,16 +253,47 @@ function Metric({
   label,
   value,
   sub,
+  tone = "normal",
 }: {
   label: string;
   value: string;
   sub?: string;
+  tone?: "normal" | "bad";
 }) {
+  const bad = tone === "bad";
   return (
     <div className="flex flex-col gap-0.5 border-line sm:border-l sm:pl-4 sm:first:border-l-0 sm:first:pl-0">
       <span className="text-xs text-muted">{label}</span>
-      <span className="text-xl font-bold tracking-tight">{value}</span>
-      {sub && <span className="text-xs text-muted">{sub}</span>}
+      <span className={`text-xl font-bold tracking-tight ${bad ? "text-bad" : ""}`}>{value}</span>
+      {sub && (
+        <span className={`text-xs ${bad ? "font-semibold text-bad" : "text-muted"}`}>{sub}</span>
+      )}
+    </div>
+  );
+}
+
+// ---- Issue banner -------------------------------------------------------------
+// Red = something that breaks the plan. Headline first (cause), then what to do.
+function IssueBanner({ issues }: { issues: PlanIssue[] }) {
+  if (!issues.length) return null;
+  return (
+    <div role="alert" className="mt-4 rounded-lg border border-[#f3b8b2] bg-[#fdf1f0] px-4 py-3">
+      {issues.length > 1 && (
+        <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-bad">
+          {issues.length} problems with this plan
+        </p>
+      )}
+      <ul className="flex flex-col gap-2.5">
+        {issues.map((i, n) => (
+          <li key={n} className="flex items-start gap-2.5">
+            <CircleAlert size={18} strokeWidth={2.2} className="mt-0.5 shrink-0 text-bad" aria-hidden="true" />
+            <div>
+              <p className="text-sm font-semibold text-ink">{i.title}</p>
+              <p className="text-sm text-ink-2">{i.message}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

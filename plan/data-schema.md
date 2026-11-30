@@ -228,7 +228,7 @@ Labels are relative to the student's own `typicalCreditsPerTerm`:
 | Credits | Label |
 |---|---|
 | 0 | `No courses` (summer: `Off · optional`) |
-| below typical min − 2 | `Light` |
+| below typical min − 1, and under 12 credits | `Light` (12+ is a full-time load, so it's never "Light") |
 | within typical range ± 1 | `Normal for you` |
 | above that, up to 18 | `Heavy` |
 | over 18 (`maxCreditsPerTerm`) | `Over max (18)`, which is a validation error |
