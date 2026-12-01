@@ -104,6 +104,8 @@ export interface DegreePlan {
   isOriginal: boolean;
   terms: PlanTerm[]; // includes empty summer terms
   unscheduled: string[];
+  /** Terms the student chose to sit out ("Take a term off"). Empty in seed plans. */
+  offTermIds: string[];
   createdAt: string;
   updatedAt: string;
 }
@@ -136,12 +138,19 @@ export interface RequirementGroup {
   rule: RequirementRule;
 }
 
+export interface ProgramWaiver {
+  courseId: string; // waived course, e.g. 'NG:CS-1500'
+  whenCourseId: string; // applies when this course is transferred in, e.g. 'NG:CS-1020'
+  note: string;
+}
+
 export interface Program {
   id: string; // 'NG:BSCS'
   institution: InstitutionId;
   name: string;
   totalCredits: number;
   groups: RequirementGroup[];
+  waivers: ProgramWaiver[];
 }
 
 /** One row on the Data Crosswalk screen (rules M1–M10). */

@@ -234,6 +234,7 @@ export function unify(raw: RawData): UnifiedData {
         rule: { type: 'gen_ed_areas', minByArea },
       };
     }),
+    waivers: p.waivers.map((w) => ({ courseId: ngId(w.courseId), whenCourseId: ngId(w.whenTransferOf), note: w.note })),
   }));
   const waivers = ng.programs.flatMap((p) => p.waivers);
 
@@ -419,6 +420,7 @@ function toDegreePlan(p: NGPlan, studentId: string, currentTermId: string): Degr
     isOriginal: true,
     terms: range.map((t) => ({ termId: t, courseIds: byTerm.get(t) ?? [] })),
     unscheduled: p.unplaced.map(ngId),
+    offTermIds: [],
     createdAt: p.createdOn,
     updatedAt: p.createdOn,
   };

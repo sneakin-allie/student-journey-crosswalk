@@ -22,6 +22,8 @@ npm run dev          # http://localhost:5173
 | `npm run dev` | Starts the app locally |
 | `npm run seed` | Regenerates the synthetic raw data in `data/` (same input, same output) |
 | `npm run check:data` | Runs raw → unified → plan engine and checks the demo numbers (Maya's totals, finish terms, issues) |
+| `npm run check:scenarios` | Checks the plan actions, saving and undo against the demo stories (Phase 2) |
+| `npm run check` | Typecheck plus both checks; run this before committing |
 | `npm run typecheck` | Runs the TypeScript compiler |
 | `npm run build` | Typechecks and builds a static site into `dist/` |
 
@@ -43,12 +45,16 @@ src/
   lib/raw.ts              Raw source types (data-schema.md §1)
   lib/unify.ts            Raw → unified, applying rules M1–M10
   lib/planEngine.ts       Requirement progress, finish term, load labels, validation
+  lib/scenarios.ts        Plan actions: move, finish by, use summer, lighter term, take a term off, compare
+  lib/storage.ts          Browser saving: scenarios and course-match decisions (crosswalk:v1:*)
+  state/store.ts          App state (Zustand): selected student, working plan, undo, saving
+  preview/PlanActions.tsx Phase 2 preview controls (replaced by Quick actions in Phase 4)
   lib/terms.ts            Term codes, labels and ordering
   lib/credits.ts          Credit and grade conversion, title casing
   data/                   Loads data/ and runs unify() for the app
-  App.tsx                 Phase 1 preview page (replaced in Phase 4)
+  App.tsx                 Preview page (replaced by the real screens in Phase 4)
 ```
 
 ## Saved data
 
-Nothing is written to a database. The app will store a student's own changes (saved scenarios and decisions on course matches) in the browser's `localStorage` under `crosswalk:v1:*`. "Reset demo data" clears those keys.
+Nothing is written to a database. A student's own changes (saved scenarios and decisions on course matches) are stored in the browser's `localStorage` under `crosswalk:v1:*`, so they're per browser. Seed data is never changed. "Reset demo data" clears those keys.

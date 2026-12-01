@@ -10,6 +10,8 @@
     "preview": "vite preview",
     "seed": "tsx scripts/generate-seed.ts",
     "check:data": "tsx scripts/check-data.ts",
+    "check:scenarios": "tsx scripts/check-scenarios.ts",
+    "check": "npm run typecheck && npm run check:data && npm run check:scenarios",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

@@ -370,6 +370,13 @@ Also generated: `data/demo-personas.json` (each student's situation and typical 
 - **"Today" is fixed at Fall 2026** (`currentTerm: "202608"` in `data/northgate/institution.json`). Fall 2026 is in progress and plans start Spring 2027, whatever the real date, so the demo always looks the same.
 - **Transfer list order:** items needing review come first, then courses that didn't transfer, then matched courses in transcript order (oldest term first).
 
-## 9. Open items
+## 9. Phase 2 changes
+
+- **`DegreePlan.offTermIds`**: terms the student chose to sit out. They show as "Term off" (gray); courses placed in an off term are flagged.
+- **`Program.waivers`**: waiver rules now live on the program (e.g. CS-1500 is waived when CS-1020 is transferred in). Waivers are worked out from the matches that currently count, so rejecting CS 142 brings CS-1500 back.
+- **Browser storage** (`src/lib/storage.ts`): each value is saved as `{ v: 1, data }` under `crosswalk:v1:{studentId}:plans` or `crosswalk:v1:{studentId}:mappingDecisions`. Bad JSON, another version, or a scenario that mentions an unknown course is ignored rather than crashing. If `localStorage` is blocked, changes last for the session only.
+- **Course-match decisions** apply on top of the seed: accepted, rejected, or overridden (with the chosen Northgate course). Rejecting Maya's CS 160 drops her to 117.33 credits and the plan no longer finishes.
+
+## 10. Open items
 
 - Confirm "120 credits" and the gen-ed area split are fine as plausible synthetic numbers.

@@ -1,26 +1,37 @@
 // Phase 1 preview: shows the unified seed data and plan-engine results.
 // Replaced by the real app shell and Pathway Planner in Phase 4.
-import { Fragment, useMemo, useState } from "react";
+import { Fragment, useMemo } from "react";
 import { DATA } from "./data";
 import { evaluatePlan, type PlanIssue } from "./lib/planEngine";
-import { offeringNote } from "./lib/terms";
+import { offeringNote, labelOfTermId } from "./lib/terms";
+import { diffPlans, UNSCHEDULED } from "./lib/scenarios";
+import { PlanActions } from "./preview/PlanActions";
+import { useCrosswalk } from "./state/store";
 import { CalendarDays, ChevronDown, CircleAlert, CircleX, GraduationCap, Info, TriangleAlert } from "lucide-react";
 
 const pct = (n: number) => `${Math.round(n * 100)}%`;
 const MAX_CREDITS = DATA.institutions.find((i) => i.id === "NG")!.maxCreditsPerTerm;
 
 export default function App() {
-  const [studentId, setStudentId] = useState(DATA.students[0].id);
-  const student = DATA.students.find((s) => s.id === studentId)!;
+  const studentId = useCrosswalk((s) => s.studentId);
+  const selectStudent = useCrosswalk((s) => s.selectStudent);
+  // The student with their course-match decisions applied, and the plan being edited.
+  const student = useCrosswalk((s) => s.student);
+  const plan = useCrosswalk((s) => s.working);
+  const original = useCrosswalk((s) => s.original);
   const courseById = useMemo(
     () => new Map(DATA.courses.map((c) => [c.id, c])),
     [],
   );
   const ev = useMemo(
-    () => evaluatePlan(DATA, student, student.plans[0]),
-    [student],
+    () => evaluatePlan(DATA, student, plan),
+    [student, plan],
   );
-  const plan = student.plans[0];
+  // Where each moved course came from, compared with the original plan.
+  const movedFrom = useMemo(
+    () => new Map(diffPlans(original, plan).map((m) => [m.courseId, m.from])),
+    [original, plan],
+  );
   const finishes = ev.finishTermId !== null;
   const overMax = ev.metrics.heaviest.credits > MAX_CREDITS;
   const unscheduledCount = plan.unscheduled.length;
@@ -52,7 +63,7 @@ export default function App() {
             <select
               className="min-h-10 appearance-none rounded-lg border border-line-strong bg-white pl-3 pr-9 font-semibold text-ink"
               value={studentId}
-              onChange={(e) => setStudentId(e.target.value)}
+              onChange={(e) => selectStudent(e.target.value)}
             >
               {DATA.students.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -111,8 +122,17 @@ export default function App() {
         <IssueBanner issues={ev.issues} />
       </section>
 
+      <PlanActions />
+
       <section className="flex flex-col gap-2">
-        <h2 className="text-sm font-bold">Original plan</h2>
+        <h2 className="text-sm font-bold">
+          {plan === original ? "Original plan" : plan.isOriginal ? "Edited plan (not saved)" : plan.name}
+          {plan !== original && movedFrom.size > 0 && (
+            <span className="ml-2 font-normal text-muted">
+              · {movedFrom.size} {movedFrom.size === 1 ? "course" : "courses"} moved from the original
+            </span>
+          )}
+        </h2>
         <div className="overflow-x-auto pb-2">
           <div className="flex min-w-max gap-2.5">
             {plan.terms.map((pt) => {
@@ -153,7 +173,11 @@ export default function App() {
                       <div
                         key={id}
                         className={`rounded-lg bg-white px-3 py-2 ${
-                          problems.length ? "border-2 border-bad" : "border border-line"
+                          problems.length
+                            ? "border-2 border-bad"
+                            : movedFrom.has(id)
+                              ? "border-2 border-accent"
+                              : "border border-line"
                         }`}
                       >
                         <div className="flex justify-between text-xs">
@@ -164,6 +188,11 @@ export default function App() {
                           {c.title}
                         </div>
                         <OfferingNote seasons={c.seasonsOffered} />
+                        {movedFrom.has(id) && (
+                          <div className="mt-1 text-[11px] font-semibold text-accent-ink">
+                            Moved from {movedFrom.get(id) === UNSCHEDULED ? "Unscheduled" : labelOfTermId(movedFrom.get(id)!)}
+                          </div>
+                        )}
                         {problems.map((i) => (
                           <div
                             key={i.kind}
@@ -331,7 +360,8 @@ const FLAG_LABEL: Record<string, string> = {
   below_min_grade: "Below C · not transferred",
 };
 
-const needsReview = (m: Mapping) => m.status !== "rejected" && m.confidence < 0.7;
+// Needs review = a low-confidence AI suggestion the student hasn't decided on yet.
+const needsReview = (m: Mapping) => m.status === "suggested" && m.confidence < 0.7;
 const notApplied = (m: Mapping) => m.status === "rejected" || m.flags.includes("below_min_grade");
 
 function TransferCredits({
@@ -445,6 +475,7 @@ function MappingGroup({
                   ))}
                 </div>
               )}
+              <MappingDecisionButtons m={m} />
             </td>
           </tr>
         );
@@ -457,6 +488,8 @@ function MappingGroup({
 function tagsFor(m: Mapping, tone: "review" | "blocked" | "normal"): { tone: TagTone; label: string }[] {
   const out: { tone: TagTone; label: string }[] = [];
   const flags = [...m.flags];
+  if (m.status === "rejected" && !flags.includes("below_min_grade")) out.push({ tone: "blocked", label: "Rejected by you" });
+  if (m.status === "accepted") out.push({ tone: "info", label: "Accepted by you" });
   if (tone === "review") {
     // The row's "Needs review" group already gives the status, so the amber tag just names the reason.
     const reason = flags.find((f) => f !== "below_min_grade");
@@ -530,6 +563,34 @@ function FinishMarker({ finishes, termLabel }: { finishes: boolean; termLabel: s
       <span className={`text-[13px] font-bold leading-snug ${finishes ? "text-ink" : "text-bad"}`}>
         {termLabel}
       </span>
+    </div>
+  );
+}
+
+// ---- Accept / reject a transfer match (decisions are saved in the browser) ------------------
+function MappingDecisionButtons({ m }: { m: Mapping }) {
+  const decide = useCrosswalk((s) => s.decideMapping);
+  const decided = useCrosswalk((s) => s.decisions[m.id]);
+  if (m.flags.includes("below_min_grade")) return null;
+  const btn = "inline-flex min-h-8 items-center rounded-md px-2.5 text-xs font-semibold";
+  if (decided) {
+    return (
+      <div className="mt-2">
+        <button type="button" className={`${btn} border border-line-strong bg-white text-ink-2`} onClick={() => decide(m.id, null)}>
+          Undo decision
+        </button>
+      </div>
+    );
+  }
+  if (!needsReview(m)) return null;
+  return (
+    <div className="mt-2 flex gap-1.5">
+      <button type="button" className={`${btn} bg-accent text-white`} onClick={() => decide(m.id, { status: "accepted" })}>
+        Accept
+      </button>
+      <button type="button" className={`${btn} border border-line-strong bg-white text-ink`} onClick={() => decide(m.id, { status: "rejected" })}>
+        Reject
+      </button>
     </div>
   );
 }

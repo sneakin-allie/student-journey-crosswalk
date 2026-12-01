@@ -2,7 +2,7 @@
 
 _Originally scoped as a single planning feature. "Crosswalk" has two meanings here: a data crosswalk maps one system's records onto another's (Riverbend CC → Northgate State), and it's also the path a student walks from one school to the next. The **Pathway Planner** is the first feature within the broader app._
 
-_Status: v1.2. **Phase 1 (synthetic data) complete**; the code lives in this folder (see `README.md`). Last updated 2026-11-23._
+_Status: v1.3. **Phase 1 (synthetic data) and Phase 2 (core engine) complete**; the code lives in this folder (see `README.md`). Last updated 2026-12-01._
 
 ---
 
@@ -133,6 +133,22 @@ Human-in-the-loop: mappings are **suggestions** the user can accept, reject, or 
 7. **Original vs. edited comparison**: side by side or diff view showing finish term, total terms, average load, and moved courses.
 8. **Save / name / reset scenarios**: stored in localStorage.
 
+### 6.1 Plan action rules (Phase 2 ✅, `src/lib/scenarios.ts`)
+
+Every action returns a new plan plus a list of moves (course, from, to) and one plain sentence. Nothing changes the seed data, and every action can be undone.
+
+| Action | What it does | Rules |
+|---|---|---|
+| **Move a course** | Puts one course in a term or in Unscheduled | No rescheduling; problems (prerequisite order, not offered, over max) are flagged, not blocked |
+| **Finish by [term]** | Moves every course after the target (and any unscheduled ones) into terms up to it | Most-constrained course first. Prefers spots that keep a term at a usual load, then summers (up to 6 credits), then a heavier fall/spring term; never over 18. If it can't be done, the plan is left unchanged and the reply names the blocking courses and the **earliest possible finish** |
+| **Use summer** | Pulls courses forward into a summer term, latest courses first, up to 6 credits | Only courses offered in summer whose prerequisites come earlier |
+| **Lighter term** | Moves one course out of a term (or enough to get under 18) | Tries each course and keeps the one that delays the finish least; anything that depends on a moved course moves later too, never earlier |
+| **Take a term off** | Marks a fall/spring term as off and moves its courses later | Fills later terms up to the student's usual max, adding terms at the end as needed; critical-path courses (ones that hold others up) go first |
+
+If rearranging can't finish the degree (e.g. after rejecting a transfer match leaves the plan 2.67 credits short), the actions say so plainly: "Moving courses can't finish this plan: it's 2.67 credits short of 120. Add an elective to any term."
+
+Verified by `npm run check:scenarios` (Maya finish by Fall 2028 → the 3 demo moves; Dev use summer → Fall 2027; Taylor lighter term → no over-max; Maya term off or lighter term → one term later; Chris finish by Fall 2028 → unscheduled courses placed).
+
 ---
 
 ## 6a. Demo Story ✅
@@ -261,11 +277,11 @@ Wired up in the wireframe: switching between the three suggestion-strip states. 
 - **Frontend-only SPA**: React + TypeScript + Vite
 - **Drag and drop**: `dnd-kit`
 - **Styling**: Tailwind CSS
-- **State**: lightweight store (Zustand / React context) synced to localStorage
+- **State** ✅: Zustand store (`src/state/store.ts`): selected student, working plan, undo history (50 steps), saved scenarios, course-match decisions
 - **Data**: `data/riverbend/*.json`, `data/northgate/*.json`, `data/equivalency-key.json`, `data/schema-mappings.json`, plus a unification step (`src/lib/unify.ts`) run at app load. Layout is in `data-schema.md` §6
 - **Hosting** ✅: **local only for now** (`npm run dev`). A static deploy (Vercel / Netlify / GitHub Pages) comes later if and when the project is shared. Keep the build static-host friendly: no server code and relative asset paths.
 - **Seed generator**: a small script that generates the synthetic data deterministically (seeded random), so data can be regenerated
-- **Services layer**: `planEngine` (validation, credit totals, finish-term calc), `aiService` (simulated), `storage` (localStorage wrapper with versioning and reset)
+- **Services layer**: `planEngine` (validation, credit totals, finish-term calc) ✅, `scenarios` (plan actions) ✅, `storage` (localStorage wrapper with versioning and reset) ✅, `aiService` (simulated, Phase 3)
 
 ---
 
@@ -314,10 +330,12 @@ _All initial open questions are resolved. New questions will be added here as th
 - [x] Data checks (`npm run check:data`); results in `data-schema.md` §7
 - [x] Phase 1 review: transfer list grouping and tags, red problem states, offering notes, and decisions recorded in `data-schema.md` §8
 
-### Phase 2 — Core engine
+### Phase 2 — Core engine ✅
 - [x] Plan engine: credit totals, prereq/offering validation, finish-term calculation (`src/lib/planEngine.ts`, built early for the data checks)
-- [ ] Scenario operations: move, lighten, skip term, use summer, target finish
-- [ ] localStorage persistence (versioned, with reset to seed)
+- [x] Scenario operations: move, lighten, skip term, use summer, target finish, plus plan diff and compare (`src/lib/scenarios.ts`; rules in §6.1)
+- [x] localStorage persistence (versioned, with reset to seed): saved scenarios and course-match decisions (`src/lib/storage.ts`)
+- [x] Store with undo (`src/state/store.ts`) and Phase 2 preview controls (`src/preview/PlanActions.tsx`), including Accept/Reject on transfer matches that need review
+- [x] Checks: `npm run check:scenarios`; `npm run check` runs typecheck + both checks
 
 ### Phase 3 — Simulated AI
 - [ ] `aiService` interface + simulated implementations

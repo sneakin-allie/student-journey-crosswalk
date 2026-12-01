@@ -3,17 +3,19 @@
 import { qtrTotalToSem, round2 } from './credits';
 import type { Course, DegreePlan, GenEdArea, Program, Student, UnifiedData } from './types';
 
-export type LoadLabel = 'No courses' | 'Off · optional' | 'Light' | 'Normal for you' | 'Heavy' | 'Over max';
+export type LoadLabel = 'No courses' | 'Off · optional' | 'Term off' | 'Light' | 'Normal for you' | 'Heavy' | 'Over max';
 
 export interface TermSummary {
   termId: string;
   label: string;
   isSummer: boolean;
+  /** The student chose to sit this term out. */
+  isOff: boolean;
   credits: number;
   load: LoadLabel;
 }
 
-export type IssueKind = 'prereq_order' | 'not_offered' | 'over_max' | 'duplicate' | 'incomplete';
+export type IssueKind = 'prereq_order' | 'not_offered' | 'over_max' | 'duplicate' | 'incomplete' | 'off_term';
 
 export interface PlanIssue {
   kind: IssueKind;
@@ -60,12 +62,40 @@ const EPS = 0.005;
 /** Never call 12+ credits "Light": that's a full-time load even for a heavy-load student. */
 export const FULL_TIME_CREDITS = 12;
 
-export function loadLabel(credits: number, isSummer: boolean, typical: [number, number], max: number): LoadLabel {
-  if (credits === 0) return isSummer ? 'Off · optional' : 'No courses';
+export function loadLabel(
+  credits: number,
+  isSummer: boolean,
+  typical: [number, number],
+  max: number,
+  isOff = false,
+): LoadLabel {
+  if (credits === 0) return isOff ? 'Term off' : isSummer ? 'Off · optional' : 'No courses';
   if (credits > max) return 'Over max';
   if (credits < typical[0] - 1 && credits < FULL_TIME_CREDITS) return 'Light';
   if (credits <= typical[1] + 1) return 'Normal for you';
   return 'Heavy';
+}
+
+/**
+ * Northgate courses the student already has before any plan term: completed or in progress,
+ * transferred in (applied matches only), or waived.
+ */
+export function completedCourseIds(data: UnifiedData, student: Student): Set<string> {
+  const ng = new Set(data.courses.filter((c) => c.institution === 'NG').map((c) => c.id));
+  const ids = waivedCourseIds(data, student);
+  for (const r of student.records) if (ng.has(r.courseId) && r.status !== 'withdrawn') ids.add(r.courseId);
+  for (const m of appliedMappings(student)) if (m.toCourseId) ids.add(m.toCourseId);
+  return ids;
+}
+
+/**
+ * Waived courses, worked out from the transfer matches that currently count. Rejecting the match
+ * that triggers a waiver (e.g. CS 142 → CS-1020 waives CS-1500) removes the waiver too.
+ */
+export function waivedCourseIds(data: UnifiedData, student: Student): Set<string> {
+  const program = data.programs.find((p) => p.id === student.programId);
+  const transferred = new Set(appliedMappings(student).map((m) => m.toCourseId).filter(Boolean) as string[]);
+  return new Set((program?.waivers ?? []).filter((w) => transferred.has(w.whenCourseId)).map((w) => w.courseId));
 }
 
 /** Transfer mappings that count: everything not rejected and not below the minimum grade. */
@@ -139,7 +169,7 @@ export function evaluatePlan(data: UnifiedData, student: Student, plan: DegreePl
   const termById = new Map(data.terms.map((t) => [t.id, t]));
   const program = data.programs.find((p) => p.id === student.programId)!;
   const maxCredits = data.institutions.find((i) => i.id === 'NG')!.maxCreditsPerTerm;
-  const waived = new Set(student.waivedCourseIds);
+  const waived = waivedCourseIds(data, student);
   const issues: PlanIssue[] = [];
 
   // ---- Credit already earned or in progress ----
@@ -180,9 +210,20 @@ export function evaluatePlan(data: UnifiedData, student: Student, plan: DegreePl
   if (allMet(running)) finishTermId = data.currentTermId;
 
   const terms: TermSummary[] = [];
+  const offTerms = new Set(plan.offTermIds ?? []);
   for (const pt of ordered) {
     const term = termById.get(pt.termId)!;
+    const isOff = offTerms.has(term.id);
     let credits = 0;
+    if (isOff && pt.courseIds.length) {
+      issues.push({
+        kind: 'off_term',
+        severity: 'error',
+        termId: term.id,
+        title: `${term.label} is marked as a term off`,
+        message: `Move its courses to another term, or turn the term back on.`,
+      });
+    }
     for (const id of pt.courseIds) {
       const c = courseById.get(id);
       if (!c) continue;
@@ -238,8 +279,9 @@ export function evaluatePlan(data: UnifiedData, student: Student, plan: DegreePl
       termId: term.id,
       label: term.label,
       isSummer: term.isSummer,
+      isOff,
       credits,
-      load: loadLabel(credits, term.isSummer, student.typicalCreditsPerTerm, maxCredits),
+      load: loadLabel(credits, term.isSummer, student.typicalCreditsPerTerm, maxCredits, isOff),
     });
   }
 
@@ -260,11 +302,12 @@ export function evaluatePlan(data: UnifiedData, student: Student, plan: DegreePl
       issues.push({
         kind: 'incomplete',
         severity: 'error',
-        title: "This plan doesn't finish the degree",
-        message:
-          [short.length ? `Still needed: ${joinList(short)}` : '', creditGap > EPS ? `${creditGap} more credits` : '']
-            .filter(Boolean)
-            .join('; ') + '.',
+        title: short.length
+          ? "This plan doesn't finish the degree"
+          : `This plan is ${creditGap} credits short of ${program.totalCredits}`,
+        message: short.length
+          ? `Still needed: ${joinList(short)}${creditGap > EPS ? `, plus ${creditGap} more credits` : ''}.`
+          : 'Add an elective to any term to reach the total.',
       });
     }
   }

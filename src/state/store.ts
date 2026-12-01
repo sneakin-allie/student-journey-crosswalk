@@ -1,0 +1,201 @@
+// App state (Phase 2): the selected student, their working plan, undo history, saved scenarios
+// and course-match decisions. Plan actions run through here so every change can be undone.
+// UI-agnostic: React reads it with useCrosswalk(); scripts can use crosswalkStore directly.
+import { useStore } from 'zustand';
+import { createStore } from 'zustand/vanilla';
+import { DATA } from '../data';
+import {
+  finishBy,
+  lighterTerm,
+  moveCourseTo,
+  takeTermOff,
+  turnTermOn,
+  fillSummer,
+  UNSCHEDULED,
+  type ScenarioResult,
+} from '../lib/scenarios';
+import {
+  applyMappingDecisions,
+  deleteScenario as removeSaved,
+  loadMappingDecisions,
+  loadScenarios,
+  resetAll,
+  saveScenario,
+  setMappingDecision,
+  type MappingDecision,
+  type SavedScenario,
+} from '../lib/storage';
+import type { DegreePlan, Student } from '../lib/types';
+
+export type PlanAction =
+  | { kind: 'move'; courseId: string; to: string | typeof UNSCHEDULED }
+  | { kind: 'finishBy'; termId: string }
+  | { kind: 'useSummer'; termId?: string }
+  | { kind: 'lighterTerm'; termId: string; targetCredits?: number }
+  | { kind: 'takeTermOff'; termId: string }
+  | { kind: 'turnTermOn'; termId: string };
+
+export interface CrosswalkState {
+  studentId: string;
+  /** Seed student with this student's course-match decisions applied. */
+  student: Student;
+  decisions: Record<string, MappingDecision>;
+  /** The advisor's original plan (seed data, read-only). */
+  original: DegreePlan;
+  /** The plan being edited. */
+  working: DegreePlan;
+  /** Saved scenario being edited, if any. */
+  activeScenarioId: string | null;
+  scenarios: SavedScenario[];
+  /** Earlier versions of `working`, newest last. */
+  history: DegreePlan[];
+  /** Result of the last plan action, for the summary line and suggestion strip. */
+  lastResult: ScenarioResult | null;
+
+  selectStudent: (studentId: string) => void;
+  run: (action: PlanAction) => ScenarioResult;
+  /** Applies a plan directly (e.g. accepting an AI suggestion that was previewed). */
+  applyPlan: (plan: DegreePlan) => void;
+  undo: () => void;
+  resetToOriginal: () => void;
+  saveAs: (name: string) => SavedScenario;
+  saveActive: () => SavedScenario | null;
+  openScenario: (scenarioId: string | null) => void;
+  deleteScenario: (scenarioId: string) => void;
+  decideMapping: (mappingId: string, decision: Omit<MappingDecision, 'decidedAt'> | null) => void;
+  resetDemo: () => void;
+}
+
+const MAX_HISTORY = 50;
+const knownCourses = new Set(DATA.courses.map((c) => c.id));
+
+function seedStudent(studentId: string): Student {
+  const s = DATA.students.find((x) => x.id === studentId);
+  if (!s) throw new Error(`Unknown student ${studentId}`);
+  return s;
+}
+
+function loadStudent(studentId: string) {
+  const seed = seedStudent(studentId);
+  const decisions = loadMappingDecisions(studentId);
+  const original = seed.plans[0];
+  return {
+    studentId,
+    student: applyMappingDecisions(seed, decisions),
+    decisions,
+    original,
+    working: original,
+    activeScenarioId: null,
+    scenarios: loadScenarios(studentId, knownCourses),
+    history: [],
+    lastResult: null,
+  };
+}
+
+export const crosswalkStore = createStore<CrosswalkState>()((set, get) => {
+  const commit = (plan: DegreePlan, result: ScenarioResult | null) =>
+    set((s) => ({
+      working: plan,
+      history: [...s.history, s.working].slice(-MAX_HISTORY),
+      lastResult: result,
+    }));
+
+  return {
+    ...loadStudent(DATA.students[0].id),
+
+    selectStudent: (studentId) => set(loadStudent(studentId)),
+
+    run: (action) => {
+      const { student, working } = get();
+      let result: ScenarioResult;
+      switch (action.kind) {
+        case 'move':
+          result = moveCourseTo(DATA, student, working, action.courseId, action.to);
+          break;
+        case 'finishBy':
+          result = finishBy(DATA, student, working, action.termId);
+          break;
+        case 'useSummer':
+          result = fillSummer(DATA, student, working, action.termId);
+          break;
+        case 'lighterTerm':
+          result = lighterTerm(DATA, student, working, action.termId, action.targetCredits);
+          break;
+        case 'takeTermOff':
+          result = takeTermOff(DATA, student, working, action.termId);
+          break;
+        case 'turnTermOn': {
+          const plan = turnTermOn(working, action.termId);
+          result = { ok: true, plan, moves: [], summary: 'Term turned back on.' };
+          break;
+        }
+      }
+      if (result.ok || result.moves.length) commit(result.plan, result);
+      else set({ lastResult: result }); // Show why nothing changed; nothing to undo.
+      return result;
+    },
+
+    applyPlan: (plan) => commit(plan, null),
+
+    undo: () =>
+      set((s) =>
+        s.history.length
+          ? { working: s.history[s.history.length - 1], history: s.history.slice(0, -1), lastResult: null }
+          : {},
+      ),
+
+    resetToOriginal: () => {
+      const { working, original } = get();
+      if (working !== original) commit(original, null);
+    },
+
+    saveAs: (name) => {
+      const { studentId, working } = get();
+      const saved = saveScenario(studentId, working, name);
+      set({ scenarios: loadScenarios(studentId, knownCourses), activeScenarioId: saved.id, working: saved.plan });
+      return saved;
+    },
+
+    saveActive: () => {
+      const { studentId, working, activeScenarioId, scenarios } = get();
+      const current = scenarios.find((s) => s.id === activeScenarioId);
+      if (!current) return null;
+      const saved = saveScenario(studentId, working, current.name, current.id);
+      set({ scenarios: loadScenarios(studentId, knownCourses), working: saved.plan });
+      return saved;
+    },
+
+    openScenario: (scenarioId) => {
+      const { scenarios, original } = get();
+      const plan = scenarioId ? scenarios.find((s) => s.id === scenarioId)?.plan : original;
+      if (!plan) return;
+      set({ working: plan, activeScenarioId: scenarioId, history: [], lastResult: null });
+    },
+
+    deleteScenario: (scenarioId) => {
+      const { studentId, activeScenarioId, original } = get();
+      removeSaved(studentId, scenarioId);
+      set({
+        scenarios: loadScenarios(studentId, knownCourses),
+        ...(activeScenarioId === scenarioId ? { activeScenarioId: null, working: original, history: [] } : {}),
+      });
+    },
+
+    decideMapping: (mappingId, decision) => {
+      const { studentId } = get();
+      setMappingDecision(studentId, mappingId, decision);
+      const decisions = loadMappingDecisions(studentId);
+      set({ decisions, student: applyMappingDecisions(seedStudent(studentId), decisions) });
+    },
+
+    resetDemo: () => {
+      resetAll();
+      set(loadStudent(get().studentId));
+    },
+  };
+});
+
+/** React hook: `const working = useCrosswalk((s) => s.working)`. */
+export function useCrosswalk<T>(selector: (s: CrosswalkState) => T): T {
+  return useStore(crosswalkStore, selector);
+}
