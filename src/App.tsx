@@ -1,4 +1,4 @@
-// Phase 1 preview: shows the unified seed data and plan-engine results.
+// Preview (Phases 1–2): unified seed data, plan-engine results and plan actions.
 // Replaced by the real app shell and Pathway Planner in Phase 4.
 import { Fragment, useMemo } from "react";
 import { DATA } from "./data";
@@ -54,7 +54,7 @@ export default function App() {
             </span>
           </div>
           <p className="text-sm text-muted">
-            Seed data preview · Phase 1. The full app comes in Phase 4.
+            Preview · Phases 1–2: seed data and plan actions. The full app comes in Phase 4.
           </p>
         </div>
         <label className="flex items-center gap-2 text-sm text-muted">
