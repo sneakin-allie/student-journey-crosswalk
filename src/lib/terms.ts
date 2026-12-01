@@ -100,3 +100,16 @@ export function ngTermRange(from: string, to: string): string[] {
 export function isSummer(id: string): boolean {
   return parseTermId(id).season === 'SU';
 }
+
+/**
+ * A short note for courses that don't run every fall and spring, e.g. "Spring & summer only".
+ * Returns null for courses offered both fall and spring (the normal case).
+ */
+export function offeringNote(seasons: Season[]): string | null {
+  if (seasons.includes('FA') && seasons.includes('SP')) return null;
+  const order: Season[] = ['FA', 'WI', 'SP', 'SU'];
+  const names = order.filter((x) => seasons.includes(x)).map((x) => SEASON_LABEL[x].toLowerCase());
+  if (!names.length) return null;
+  const text = names.length === 1 ? names[0] : `${names.slice(0, -1).join(', ')} & ${names[names.length - 1]}`;
+  return `${text[0].toUpperCase()}${text.slice(1)} only`;
+}

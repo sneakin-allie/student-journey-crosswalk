@@ -228,7 +228,7 @@ The app is student-first and organized so the main navigation follows Maya's sto
 | Plan summary | `PlanSummary`, `MetricTile` | Plan selector, Save scenario, Reset to original; 5 tiles (finish, terms remaining, avg credits/term, heaviest term, summers used), each with a comparison to the original |
 | Quick actions & ask bar | `QuickActions`, `AskBar` | Lighter term · Take a term off · Use summer · Finish by [term ▾]; AI-labeled text input ("Can I finish by Fall 2028?") |
 | AI suggestion strip | `SuggestionPanel`, `MoveCard` | 3 states: empty (example prompts) → suggestion (confidence, trade-off, one card per move with Accept/Reject, Accept all / Dismiss) → applied (Compare with original →, Undo) |
-| Term board | `TermBoard`, `TermColumn`, `CourseCard` | Requirement legend (color + shape); columns with credits ("9 → 12 cr" during preview), load meter and label; narrower dashed summer columns; card states: normal, suggested arrival, leaving, moved; empty-term placeholder |
+| Term board | `TermBoard`, `TermColumn`, `CourseCard` | Requirement legend (color + shape); columns with credits ("9 → 12 cr" during preview), load meter and label; narrower summer columns (white, solid border); card states: normal, suggested arrival, leaving, moved; empty-term placeholder |
 | Tray & issues | `UnscheduledTray`, `IssuesSummary` | Drop target for unscheduling; "No issues found" or an "Issues (n)" list that opens |
 
 Wired up in the wireframe: switching between the three suggestion-strip states. To build: drag-and-drop, per-move accept/reject, save, and Compare (Phases 2 and 4).
@@ -247,6 +247,10 @@ Wired up in the wireframe: switching between the three suggestion-strip states. 
 - **Load meter:** a consistent scale used in the Planner and Compare views.
 - **Severity colors:** **red** = breaks the plan (over the credit limit, can't finish, prerequisite out of order, not offered that term); **amber** = needs the student's review; **gray** = good to know. Matches the three Tag tones.
 - **Problems show where they happen:** the affected term column or course card gets a red outline and a red tag; affected metrics turn red with a short reason ("over the 18 max", "2 courses not scheduled"); a summary banner lists each problem as a plain headline (cause first) plus one line on what to do. Unscheduled courses sit in a visible tray, not a text line.
+- **Offering note:** course cards for courses that don't run every fall and spring show a small gray note with a calendar icon ("Spring & summer only", "Fall only"), so it's clear why a course sits where it does. Helper: `offeringNote()` in `src/lib/terms.ts`.
+- **No dashed lines anywhere.** Use solid borders and fills to tell things apart: summer columns are white with a light border; unscheduled courses sit in a light-red tray with a solid border.
+- **Term columns keep a fixed width** (no stretching to fill the row), so the board doesn't jump while dragging and plans compare at the same scale. Open space to the right is part of the timeline.
+- **Finish marker:** an endcap (no divider line; icon and text centered vertically in the column height) right after the finish term, with a graduation-cap icon, "Finish" and the term. If the plan can't finish, it sits after the last term in red ("Can't finish yet · 2 courses not scheduled"). Phase 4 adds an "Add a term" drop column after it.
 - **Toast with undo** after any change.
 - **Empty and reset states** for each section.
 
@@ -308,6 +312,7 @@ _All initial open questions are resolved. New questions will be added here as th
 - [x] Generate the 10 synthetic students, transcripts, and existing plans (`npm run seed`; Maya lands on Spring 2029, and the Fall 2028 path checks out)
 - [x] Build the unification step → unified records (`src/lib/unify.ts`)
 - [x] Data checks (`npm run check:data`); results in `data-schema.md` §7
+- [x] Phase 1 review: transfer list grouping and tags, red problem states, offering notes, and decisions recorded in `data-schema.md` §8
 
 ### Phase 2 — Core engine
 - [x] Plan engine: credit totals, prereq/offering validation, finish-term calculation (`src/lib/planEngine.ts`, built early for the data checks)

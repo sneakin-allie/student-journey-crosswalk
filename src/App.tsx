@@ -1,9 +1,10 @@
 // Phase 1 preview: shows the unified seed data and plan-engine results.
 // Replaced by the real app shell and Pathway Planner in Phase 4.
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import { DATA } from "./data";
 import { evaluatePlan, type PlanIssue } from "./lib/planEngine";
-import { ChevronDown, CircleAlert, CircleX, Info, TriangleAlert } from "lucide-react";
+import { offeringNote } from "./lib/terms";
+import { CalendarDays, ChevronDown, CircleAlert, CircleX, GraduationCap, Info, TriangleAlert } from "lucide-react";
 
 const pct = (n: number) => `${Math.round(n * 100)}%`;
 const MAX_CREDITS = DATA.institutions.find((i) => i.id === "NG")!.maxCreditsPerTerm;
@@ -118,13 +119,13 @@ export default function App() {
               const t = ev.terms.find((x) => x.termId === pt.termId)!;
               const termOver = t.credits > MAX_CREDITS;
               return (
+                <Fragment key={pt.termId}>
                 <div
-                  key={pt.termId}
                   className={`flex w-44 flex-col gap-2 rounded-xl p-2.5 ${
                     termOver
                       ? "border-2 border-bad bg-[#fdf1f0]"
                       : t.isSummer
-                        ? "border border-dashed border-line-strong bg-white/60"
+                        ? "border border-line bg-white"
                         : "border border-line bg-[#eef1f5]"
                   }`}
                 >
@@ -162,6 +163,7 @@ export default function App() {
                         <div className="text-[13px] leading-snug">
                           {c.title}
                         </div>
+                        <OfferingNote seasons={c.seasonsOffered} />
                         {problems.map((i) => (
                           <div
                             key={i.kind}
@@ -175,12 +177,27 @@ export default function App() {
                     );
                   })}
                 </div>
+                {/* The finish marker sits right after the term the degree is completed in. */}
+                {pt.termId === ev.finishTermId && (
+                  <FinishMarker finishes termLabel={t.label} />
+                )}
+                </Fragment>
               );
             })}
+            {!finishes && (
+              <FinishMarker
+                finishes={false}
+                termLabel={
+                  unscheduledCount
+                    ? `${unscheduledCount} ${unscheduledCount === 1 ? "course" : "courses"} not scheduled`
+                    : "Degree not complete"
+                }
+              />
+            )}
           </div>
         </div>
         {unscheduledCount > 0 && (
-          <div className="rounded-xl border-2 border-dashed border-bad bg-[#fdf1f0] p-3">
+          <div className="rounded-xl border border-[#f3b8b2] bg-[#fdf1f0] p-3">
             <div className="flex flex-wrap items-center gap-2">
               <h3 className="text-[13px] font-bold">
                 Unscheduled ({unscheduledCount})
@@ -200,6 +217,7 @@ export default function App() {
                       <span className="text-muted">{c.credits} cr</span>
                     </div>
                     <div className="text-[13px] leading-snug">{c.title}</div>
+                    <OfferingNote seasons={c.seasonsOffered} />
                   </div>
                 );
               })}
@@ -471,5 +489,47 @@ function Tag({ tone, label }: { tone: TagTone; label: string }) {
       <Icon size={12} strokeWidth={2.4} aria-hidden="true" />
       {label}
     </span>
+  );
+}
+
+// ---- Offering note --------------------------------------------------------------
+// Gray (info): explains why a course sits where it does, e.g. "Spring & summer only".
+function OfferingNote({ seasons }: { seasons: (typeof DATA.courses)[number]["seasonsOffered"] }) {
+  const note = offeringNote(seasons);
+  if (!note) return null;
+  return (
+    <div className="mt-1 flex items-start gap-1 text-[11px] font-medium leading-snug text-muted">
+      <CalendarDays size={12} strokeWidth={2.2} className="mt-px shrink-0" aria-hidden="true" />
+      {note}
+    </div>
+  );
+}
+
+// ---- Finish marker ------------------------------------------------------------
+// Endcap after the finish term, so the board itself shows when the degree is done.
+// If the plan can't finish, it sits after the last term in red (breaks the plan).
+function FinishMarker({ finishes, termLabel }: { finishes: boolean; termLabel: string }) {
+  return (
+    <div className="flex w-32 shrink-0 flex-col items-center justify-center gap-2 self-stretch text-center">
+      <span
+        className={`flex h-10 w-10 items-center justify-center rounded-full ${
+          finishes ? "bg-accent-soft text-accent-ink" : "bg-[#fde7e5] text-bad"
+        }`}
+      >
+        {finishes ? (
+          <GraduationCap size={20} strokeWidth={2} aria-hidden="true" />
+        ) : (
+          <CircleAlert size={20} strokeWidth={2} aria-hidden="true" />
+        )}
+      </span>
+      <span
+        className={`text-[11px] font-semibold uppercase tracking-wide ${finishes ? "text-accent-ink" : "text-bad"}`}
+      >
+        {finishes ? "Finish" : "Can't finish yet"}
+      </span>
+      <span className={`text-[13px] font-bold leading-snug ${finishes ? "text-ink" : "text-bad"}`}>
+        {termLabel}
+      </span>
+    </div>
   );
 }

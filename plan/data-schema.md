@@ -366,6 +366,8 @@ Also generated: `data/demo-personas.json` (each student's situation and typical 
 ## 8. Decisions after Phase 1 review
 
 - **Single-course final terms stay** (Priya, Marcus, Elena). The "Light" load label explains them, and they give the Pathway Planner something to tidy up.
+- **Pending course matches count toward totals.** Every match counts unless it's rejected or below a C, including ones still marked "suggested". Rejecting one (e.g. Maya's CS 160) removes its credits right away, so totals and the finish term update. This is a deliberate demo moment.
+- **"Today" is fixed at Fall 2026** (`currentTerm: "202608"` in `data/northgate/institution.json`). Fall 2026 is in progress and plans start Spring 2027, whatever the real date, so the demo always looks the same.
 - **Transfer list order:** items needing review come first, then courses that didn't transfer, then matched courses in transcript order (oldest term first).
 
 ## 9. Open items
