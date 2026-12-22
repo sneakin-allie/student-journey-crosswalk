@@ -11,7 +11,8 @@
     "seed": "tsx scripts/generate-seed.ts",
     "check:data": "tsx scripts/check-data.ts",
     "check:scenarios": "tsx scripts/check-scenarios.ts",
-    "check": "npm run typecheck && npm run check:data && npm run check:scenarios",
+    "check:ai": "tsx scripts/check-ai.ts",
+    "check": "npm run typecheck && npm run check:data && npm run check:scenarios && npm run check:ai",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

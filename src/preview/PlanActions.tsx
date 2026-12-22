@@ -1,9 +1,13 @@
-// Phase 2 preview controls: run plan actions, undo, and save scenarios.
-// A stand-in for the Phase 4 Quick actions + Plan summary. Copy follows the plan's UI rules.
+// Preview controls (Phases 2–3): quick actions and the "Ask about your plan" box go to the simulated AI,
+// which returns a suggestion to accept or reject; plus undo and saved scenarios.
+// A stand-in for the Phase 4 Quick actions, Ask bar, Suggestion strip and Plan summary.
 import { useMemo, useState } from "react";
+import { EXAMPLE_QUESTIONS } from "../ai/intents";
+import { AiBadge, SuggestionCard, Thinking } from "../components/ai";
 import {
   ArrowRight,
   CalendarOff,
+  CircleCheck,
   Feather,
   Flag,
   Info,
@@ -30,7 +34,13 @@ export function PlanActions() {
   const scenarios = useCrosswalk((s) => s.scenarios);
   const activeScenarioId = useCrosswalk((s) => s.activeScenarioId);
   const lastResult = useCrosswalk((s) => s.lastResult);
-  const { run, undo, resetToOriginal, saveAs, saveActive, openScenario, deleteScenario } = useCrosswalk((s) => s);
+  const { undo, resetToOriginal, saveAs, saveActive, openScenario, deleteScenario } = useCrosswalk((s) => s);
+  const { suggest, ask, acceptMove, rejectMove, acceptAll, dismissSuggestion } = useCrosswalk((s) => s);
+  const thinking = useCrosswalk((s) => s.thinking);
+  const suggestion = useCrosswalk((s) => s.suggestion);
+  const answer = useCrosswalk((s) => s.answer);
+  const applied = useCrosswalk((s) => s.applied);
+  const [question, setQuestion] = useState("");
 
   const courseCode = (id: string) => DATA.courses.find((c) => c.id === id)?.code ?? id;
   const finishId = useMemo(() => evaluatePlan(DATA, student, working).finishTermId, [student, working]);
@@ -74,27 +84,122 @@ export function PlanActions() {
     <section className="flex flex-col gap-3 rounded-xl border border-line bg-white p-5">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-sm font-bold">Plan actions</h2>
-        <span className="text-xs text-muted">Phase 2 preview controls · the real Quick actions arrive in Phase 4</span>
+        <span className="text-xs text-muted">Preview controls · the real Quick actions and suggestion strip arrive in Phase 4</span>
       </div>
 
       <div className="flex flex-wrap gap-2">
         <ActionGroup icon={<Flag size={14} />} label="Finish by">
           <TermSelect value={ft} options={finishOptions} onChange={setFinishTerm} label="Finish by term" />
-          <GoButton onClick={() => run({ kind: "finishBy", termId: ft })} />
+          <GoButton onClick={() => suggest({ kind: "finishBy", termId: ft })} />
         </ActionGroup>
         <ActionGroup icon={<Sun size={14} />} label="Use summer">
           <TermSelect value={st} options={summers} onChange={setSummerTerm} label="Summer term" />
-          <GoButton disabled={!st} onClick={() => run({ kind: "useSummer", termId: st })} />
+          <GoButton disabled={!st} onClick={() => suggest({ kind: "useSummer", termId: st })} />
         </ActionGroup>
         <ActionGroup icon={<Feather size={14} />} label="Lighter term">
           <TermSelect value={lt} options={withCourses} onChange={setLightTerm} label="Term to lighten" />
-          <GoButton disabled={!lt} onClick={() => run({ kind: "lighterTerm", termId: lt })} />
+          <GoButton disabled={!lt} onClick={() => suggest({ kind: "lighterTerm", termId: lt })} />
         </ActionGroup>
         <ActionGroup icon={<CalendarOff size={14} />} label="Take a term off">
           <TermSelect value={ot} options={regularInPlan} onChange={setOffTerm} label="Term to take off" />
-          <GoButton disabled={!ot} onClick={() => run({ kind: "takeTermOff", termId: ot })} />
+          <GoButton disabled={!ot} onClick={() => suggest({ kind: "takeTermOff", termId: ot })} />
         </ActionGroup>
       </div>
+
+      <form
+        className="flex items-center gap-2 rounded-lg border border-line-strong bg-white py-1 pr-1 pl-3"
+        onSubmit={(e) => {
+          e.preventDefault();
+          ask(question);
+        }}
+      >
+        <AiBadge />
+        <label htmlFor="ask" className="sr-only">
+          Ask about your plan
+        </label>
+        <input
+          id="ask"
+          value={question}
+          onChange={(e) => setQuestion(e.target.value)}
+          placeholder="Ask about your plan, e.g. Can I finish by Fall 2028?"
+          className="min-h-9 min-w-0 flex-1 bg-transparent text-sm text-ink outline-none"
+        />
+        <button type="submit" className="min-h-9 rounded-md bg-accent px-4 text-sm font-semibold text-white">
+          Ask
+        </button>
+      </form>
+
+      {thinking && <Thinking />}
+
+      {!thinking && answer && (
+        <div className="flex flex-col gap-2 text-sm">
+          <p className="text-ink">
+            <span className="font-semibold">You asked:</span> “{answer.text}” <span className="text-ink-2">· {answer.reply}</span>
+          </p>
+          {answer.examples && (
+            <div className="flex flex-wrap gap-2">
+              {answer.examples.map((q) => (
+                <button
+                  key={q}
+                  type="button"
+                  onClick={() => {
+                    setQuestion(q);
+                    ask(q);
+                  }}
+                  className="min-h-8 rounded-full border border-line-strong bg-white px-3 text-xs text-ink"
+                >
+                  {q}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {!thinking && !suggestion && !answer && !applied && (
+        <div className="flex flex-wrap items-center gap-2 text-sm text-ink-2">
+          Try:
+          {EXAMPLE_QUESTIONS.slice(0, 3).map((q) => (
+            <button
+              key={q}
+              type="button"
+              onClick={() => {
+                setQuestion(q);
+                ask(q);
+              }}
+              className="min-h-8 rounded-full border border-line-strong bg-white px-3 text-xs text-ink"
+            >
+              {q}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {!thinking && suggestion && (
+        <SuggestionCard
+          suggestion={suggestion}
+          onAcceptMove={acceptMove}
+          onRejectMove={rejectMove}
+          onAcceptAll={acceptAll}
+          onDismiss={dismissSuggestion}
+          onTryAlternative={suggestion.alternative ? () => suggest(suggestion.alternative!) : undefined}
+        />
+      )}
+
+      {!thinking && applied && (
+        <div role="status" className="flex flex-wrap items-center gap-3 rounded-lg border border-line bg-ground px-4 py-3 text-sm">
+          <CircleCheck size={18} className="text-good" aria-hidden="true" />
+          <p className="flex-1 text-ink">
+            <strong>
+              {applied.count} {applied.count === 1 ? "change" : "changes"} applied.
+            </strong>{" "}
+            You'd finish in <strong>{applied.finishLabel}</strong>.
+          </p>
+          <SmallButton onClick={undo} icon={<Undo2 size={14} />}>
+            Undo
+          </SmallButton>
+        </div>
+      )}
 
       {lastResult && (
         <div

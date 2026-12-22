@@ -552,6 +552,32 @@ export function turnTermOn(plan: DegreePlan, termId: string): DegreePlan {
   return { ...clonePlan(plan), offTermIds: (plan.offTermIds ?? []).filter((t) => t !== termId) };
 }
 
+/**
+ * Applies a chosen subset of moves to a plan (used when a student accepts only some suggested moves).
+ * `offTermIds` lets a "take a term off" suggestion keep its term marked off.
+ */
+export function applyMoves(
+  data: UnifiedData,
+  student: Student,
+  plan: DegreePlan,
+  moves: Move[],
+  offTermIds: string[] = [],
+): DegreePlan {
+  const ctx = makeCtx(data, student);
+  const next = clonePlan(plan);
+  for (const m of moves) {
+    if (m.to !== UNSCHEDULED) ensureTerms(ctx, next, m.to);
+    putCourse(next, m.courseId, m.to);
+  }
+  for (const t of offTermIds) {
+    ensureTerms(ctx, next, t);
+    if (!next.offTermIds.includes(t)) next.offTermIds.push(t);
+  }
+  trimTrailing(next);
+  for (const t of offTermIds) ensureTerms(ctx, next, t);
+  return next;
+}
+
 // ---- Comparing plans ----------------------------------------------------------------------------
 
 /** Fall/spring terms from `a` to `b` (positive = `b` is later). Summers don't count as a "term sooner". */

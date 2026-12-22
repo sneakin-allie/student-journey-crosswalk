@@ -2,7 +2,7 @@
 
 _Originally scoped as a single planning feature. "Crosswalk" has two meanings here: a data crosswalk maps one system's records onto another's (Riverbend CC → Northgate State), and it's also the path a student walks from one school to the next. The **Pathway Planner** is the first feature within the broader app._
 
-_Status: v1.3. **Phase 1 (synthetic data) and Phase 2 (core engine) complete**; the code lives in this folder (see `README.md`). Last updated 2026-12-01._
+_Status: v1.4. **Phases 1–3 complete** (synthetic data, core engine, simulated AI); the code lives in this folder (see `README.md`). Last updated 2026-12-22._
 
 ---
 
@@ -119,6 +119,16 @@ All four features below are **must-have** ✅. AI output is **visibly labeled** 
 | **Natural-language plan questions** | "Can I take Spring off?" → applies the scenario | Pattern-matched intents mapped to scenario actions |
 
 Human-in-the-loop: mappings are **suggestions** the user can accept, reject, or override. Accepted overrides persist to localStorage.
+
+### 5.1 How the simulated AI works (Phase 3 ✅, `src/ai/`)
+
+- **One interface, `AiService`** (`src/ai/types.ts`), with a simulated version (`src/ai/aiService.ts`) that waits ~650 ms so the UI behaves like it's calling a model. A real LLM can replace it without changing the screens. The plan engine stays the source of truth for every number the AI shows.
+- **Plan suggestions** (`suggestPlan.ts`) wrap the deterministic plan actions (§6.1) with a title, a two-sentence rationale, a **"why" for each move** (prerequisites and when it's offered), **trade-offs** (heavier terms, added summers, a later finish), and before/after numbers. Students can accept or reject each move, or accept all; rejecting a move recomputes the result and says what it costs ("Without the moves you rejected, you'd finish in Spring 2029 instead of Fall 2028").
+- **Simulated confidence:** starts at 95%, minus 2 points per new summer, 5 per newly heavy term, 4 per term later (for lighter term / term off), 25 per problem created. Bands: High ≥ 80%, Medium ≥ 60%, Low below. Maya's "Finish by Fall 2028" = **High · 86%**, matching the wireframe.
+- **Questions** (`intents.ts`) are pattern-matched: finish by a term, finish sooner, take a term off, lighter term, use summer, move a course (by code or title, e.g. "move algorithms to fall 2028"), and "when will I finish?". Terms can be written "Fall 2028", "fall '28", "FA28" or "next spring". Anything else gets example questions. If a goal is impossible, the reply says so and offers the earliest possible finish as a one-click alternative.
+- **Course matches** (`matches.ts`): the current suggestion per transfer course, plus **alternatives** for "Choose a different course": a shared title word (or a non-required course in the same subject), never an upper-division course for lower-division work, and never a different number in a sequence (Calculus I ≠ Calculus II).
+- **Data Crosswalk examples** (`schemaExamples.ts`): rules M1–M10, each filled in with the student's own raw records.
+- **Shared AI UI** (`src/components/ai.tsx`): AI badge, confidence chip (band + %), suggestion card, move card, "working on it" state. Verified by `npm run check:ai`, including a scan that no AI text uses "what-if" wording.
 
 ---
 
@@ -281,7 +291,7 @@ Wired up in the wireframe: switching between the three suggestion-strip states. 
 - **Data**: `data/riverbend/*.json`, `data/northgate/*.json`, `data/equivalency-key.json`, `data/schema-mappings.json`, plus a unification step (`src/lib/unify.ts`) run at app load. Layout is in `data-schema.md` §6
 - **Hosting** ✅: **local only for now** (`npm run dev`). A static deploy (Vercel / Netlify / GitHub Pages) comes later if and when the project is shared. Keep the build static-host friendly: no server code and relative asset paths.
 - **Seed generator**: a small script that generates the synthetic data deterministically (seeded random), so data can be regenerated
-- **Services layer**: `planEngine` (validation, credit totals, finish-term calc) ✅, `scenarios` (plan actions) ✅, `storage` (localStorage wrapper with versioning and reset) ✅, `aiService` (simulated, Phase 3)
+- **Services layer**: `planEngine` (validation, credit totals, finish-term calc) ✅, `scenarios` (plan actions) ✅, `storage` (localStorage wrapper with versioning and reset) ✅, `aiService` (simulated) ✅
 
 ---
 
@@ -337,13 +347,15 @@ _All initial open questions are resolved. New questions will be added here as th
 - [x] Store with undo (`src/state/store.ts`) and Phase 2 preview controls (`src/preview/PlanActions.tsx`), including Accept/Reject on transfer matches that need review
 - [x] Checks: `npm run check:scenarios`; `npm run check` runs typecheck + both checks
 
-### Phase 3 — Simulated AI
-- [ ] `aiService` interface + simulated implementations
-- [ ] Course equivalency suggestions with confidence and rationale (incl. quarter→semester credit conversion)
-- [ ] "Finish by term X" suggestion flow
-- [ ] Schema mapping view data (field maps, rationale)
-- [ ] Natural-language plan questions: intent patterns → scenario actions
-- [ ] Shared AI UI pattern: badge, confidence, rationale, accept/reject
+### Phase 3 — Simulated AI ✅
+- [x] `aiService` interface + simulated implementations (`src/ai/`; how it works in §5.1)
+- [x] Course equivalency suggestions with confidence and rationale, plus alternatives for "Choose a different course"
+- [x] "Finish by term X" suggestion flow (also use summer, lighter term, term off, move a course), with per-move Accept/Reject
+- [x] Schema mapping view data: rules M1–M10 applied to each student's records
+- [x] Natural-language plan questions: intent patterns → scenario actions
+- [x] Shared AI UI pattern: badge, confidence, rationale, accept/reject (`src/components/ai.tsx`)
+- [x] Preview: Ask box, suggestion card, ghost previews on the board, Data crosswalk section, Choose a different course
+- [x] Checks: `npm run check:ai`
 
 ### Phase 4 — UI
 - [ ] App shell and navigation

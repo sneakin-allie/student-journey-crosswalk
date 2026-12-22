@@ -3,8 +3,12 @@
 // UI-agnostic: React reads it with useCrosswalk(); scripts can use crosswalkStore directly.
 import { useStore } from 'zustand';
 import { createStore } from 'zustand/vanilla';
+import { aiService } from '../ai/aiService';
+import { withMoves } from '../ai/suggestPlan';
+import type { AiService, PlanGoal, PlanSuggestion, QuestionAnswer } from '../ai/types';
 import { DATA } from '../data';
 import {
+  applyMoves,
   finishBy,
   lighterTerm,
   moveCourseTo,
@@ -52,6 +56,18 @@ export interface CrosswalkState {
   /** Result of the last plan action, for the summary line and suggestion strip. */
   lastResult: ScenarioResult | null;
 
+  // ---- Simulated AI (Phase 3) ----
+  /** The AI is working on a request. */
+  thinking: boolean;
+  /** Current suggestion; its moves are the ones still waiting for Accept/Reject. */
+  suggestion: PlanSuggestion | null;
+  /** The plan the suggestion was built on (the working plan at the time). */
+  suggestionBase: DegreePlan | null;
+  /** The last answer to a typed question. */
+  answer: QuestionAnswer | null;
+  /** Shown after "Accept all": what was applied, for the confirmation + Undo. */
+  applied: { title: string; count: number; finishLabel: string } | null;
+
   selectStudent: (studentId: string) => void;
   run: (action: PlanAction) => ScenarioResult;
   /** Applies a plan directly (e.g. accepting an AI suggestion that was previewed). */
@@ -64,6 +80,13 @@ export interface CrosswalkState {
   deleteScenario: (scenarioId: string) => void;
   decideMapping: (mappingId: string, decision: Omit<MappingDecision, 'decidedAt'> | null) => void;
   resetDemo: () => void;
+
+  suggest: (goal: PlanGoal) => Promise<void>;
+  ask: (text: string) => Promise<void>;
+  acceptMove: (courseId: string) => void;
+  rejectMove: (courseId: string) => void;
+  acceptAll: () => void;
+  dismissSuggestion: () => void;
 }
 
 const MAX_HISTORY = 50;
@@ -89,7 +112,17 @@ function loadStudent(studentId: string) {
     scenarios: loadScenarios(studentId, knownCourses),
     history: [],
     lastResult: null,
+    ...NO_AI,
   };
+}
+
+const NO_AI = { thinking: false, suggestion: null, suggestionBase: null, answer: null, applied: null };
+/** Increments on every AI request, so a late answer to an old request is ignored. */
+let aiRequest = 0;
+let ai: AiService = aiService;
+/** Swap the AI service (scripts use one with no delay; a real LLM service could go here later). */
+export function setAiService(next: AiService) {
+  ai = next;
 }
 
 export const crosswalkStore = createStore<CrosswalkState>()((set, get) => {
@@ -98,12 +131,19 @@ export const crosswalkStore = createStore<CrosswalkState>()((set, get) => {
       working: plan,
       history: [...s.history, s.working].slice(-MAX_HISTORY),
       lastResult: result,
+      suggestion: null,
+      suggestionBase: null,
+      applied: null,
     }));
+  const offFor = (sug: PlanSuggestion) => (sug.goal.kind === 'takeTermOff' ? [sug.goal.termId] : []);
 
   return {
     ...loadStudent(DATA.students[0].id),
 
-    selectStudent: (studentId) => set(loadStudent(studentId)),
+    selectStudent: (studentId) => {
+      aiRequest++;
+      set(loadStudent(studentId));
+    },
 
     run: (action) => {
       const { student, working } = get();
@@ -140,7 +180,7 @@ export const crosswalkStore = createStore<CrosswalkState>()((set, get) => {
     undo: () =>
       set((s) =>
         s.history.length
-          ? { working: s.history[s.history.length - 1], history: s.history.slice(0, -1), lastResult: null }
+          ? { working: s.history[s.history.length - 1], history: s.history.slice(0, -1), lastResult: null, ...NO_AI }
           : {},
       ),
 
@@ -169,7 +209,7 @@ export const crosswalkStore = createStore<CrosswalkState>()((set, get) => {
       const { scenarios, original } = get();
       const plan = scenarioId ? scenarios.find((s) => s.id === scenarioId)?.plan : original;
       if (!plan) return;
-      set({ working: plan, activeScenarioId: scenarioId, history: [], lastResult: null });
+      set({ working: plan, activeScenarioId: scenarioId, history: [], lastResult: null, ...NO_AI });
     },
 
     deleteScenario: (scenarioId) => {
@@ -190,7 +230,67 @@ export const crosswalkStore = createStore<CrosswalkState>()((set, get) => {
 
     resetDemo: () => {
       resetAll();
+      aiRequest++;
       set(loadStudent(get().studentId));
+    },
+
+    // ---- Simulated AI ----
+    suggest: async (goal) => {
+      const id = ++aiRequest;
+      const { student, working } = get();
+      set({ thinking: true, answer: null, applied: null });
+      const suggestion = await ai.suggestPlan(student, working, goal);
+      if (id !== aiRequest || get().working !== working) return; // Stale: the plan changed meanwhile.
+      set({ thinking: false, suggestion, suggestionBase: working });
+    },
+
+    ask: async (text) => {
+      if (!text.trim()) return;
+      const id = ++aiRequest;
+      const { student, working } = get();
+      set({ thinking: true, applied: null });
+      const answer = await ai.answerQuestion(student, working, text);
+      if (id !== aiRequest || get().working !== working) return;
+      set({
+        thinking: false,
+        answer,
+        suggestion: answer.suggestion ?? null,
+        suggestionBase: answer.suggestion ? working : null,
+      });
+    },
+
+    acceptMove: (courseId) => {
+      const { suggestion, student, working } = get();
+      const move = suggestion?.moves.find((m) => m.courseId === courseId);
+      if (!suggestion || !move) return;
+      const next = applyMoves(DATA, student, working, [move], offFor(suggestion));
+      const rest = suggestion.moves.filter((m) => m.courseId !== courseId);
+      set((s) => ({ working: next, history: [...s.history, s.working].slice(-MAX_HISTORY), lastResult: null }));
+      set({
+        suggestion: rest.length ? withMoves(DATA, student, next, suggestion, rest) : null,
+        suggestionBase: rest.length ? next : null,
+        applied: rest.length ? null : { title: suggestion.title, count: suggestion.moves.length, finishLabel: suggestion.after.finishLabel },
+      });
+    },
+
+    rejectMove: (courseId) => {
+      const { suggestion, suggestionBase, student } = get();
+      if (!suggestion || !suggestionBase) return;
+      const rest = suggestion.moves.filter((m) => m.courseId !== courseId);
+      set({ suggestion: withMoves(DATA, student, suggestionBase, suggestion, rest) });
+    },
+
+    acceptAll: () => {
+      const { suggestion, student, working } = get();
+      if (!suggestion || !suggestion.moves.length) return;
+      const next = applyMoves(DATA, student, working, suggestion.moves, offFor(suggestion));
+      commit(next, null);
+      set({ applied: { title: suggestion.title, count: suggestion.moves.length, finishLabel: suggestion.after.finishLabel } });
+    },
+
+    dismissSuggestion: () => {
+      aiRequest++;
+      set({ thinking: false, suggestion: null, suggestionBase: null, applied: null });
     },
   };
 });

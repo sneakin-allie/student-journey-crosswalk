@@ -1,11 +1,15 @@
-// Preview (Phases 1–2): unified seed data, plan-engine results and plan actions.
+// Preview (Phases 1–3): unified seed data, plan-engine results, plan actions and simulated AI.
 // Replaced by the real app shell and Pathway Planner in Phase 4.
-import { Fragment, useMemo } from "react";
+import { Fragment, useMemo, useState } from "react";
 import { DATA } from "./data";
 import { evaluatePlan, type PlanIssue } from "./lib/planEngine";
-import { offeringNote, labelOfTermId } from "./lib/terms";
+import { offeringNote, labelOfTermId, isSummer, orderOfTermId } from "./lib/terms";
 import { diffPlans, UNSCHEDULED } from "./lib/scenarios";
 import { PlanActions } from "./preview/PlanActions";
+import { CrosswalkPreview } from "./preview/CrosswalkPreview";
+import { aiService } from "./ai/aiService";
+import type { AlternativeMatch } from "./ai/types";
+import { ConfidenceChip } from "./components/ai";
 import { useCrosswalk } from "./state/store";
 import { CalendarDays, ChevronDown, CircleAlert, CircleX, GraduationCap, Info, TriangleAlert } from "lucide-react";
 
@@ -35,6 +39,20 @@ export default function App() {
   const finishes = ev.finishTermId !== null;
   const overMax = ev.metrics.heaviest.credits > MAX_CREDITS;
   const unscheduledCount = plan.unscheduled.length;
+  // AI suggestion preview on the board: where courses would arrive and leave (Phase 3).
+  const suggestion = useCrosswalk((s) => s.suggestion);
+  const pendingMoves = suggestion?.ok ? suggestion.moves : [];
+  const leaving = new Map(pendingMoves.map((m) => [m.courseId, m.to]));
+  const arriving = new Map<string, { courseId: string; from: string }[]>();
+  for (const m of pendingMoves) arriving.set(m.to, [...(arriving.get(m.to) ?? []), m]);
+  const creditsIn = (p: typeof plan, termId: string) =>
+    (p.terms.find((t) => t.termId === termId)?.courseIds ?? []).reduce((n, id) => n + (courseById.get(id)?.credits ?? 0), 0);
+  const boardTerms = [
+    ...new Set([...plan.terms.map((t) => t.termId), ...(pendingMoves.length ? suggestion!.plan.terms.map((t) => t.termId) : [])]),
+  ]
+    .sort((a, b) => orderOfTermId(a) - orderOfTermId(b))
+    .map((termId) => ({ termId, courseIds: plan.terms.find((t) => t.termId === termId)?.courseIds ?? [] }));
+  const slotLabel = (x: string) => (x === UNSCHEDULED ? "Unscheduled" : labelOfTermId(x));
   // Course-level problems, keyed by term + course, shown on the cards themselves.
   const cardIssues = new Map<string, PlanIssue[]>();
   for (const i of ev.issues) {
@@ -54,7 +72,7 @@ export default function App() {
             </span>
           </div>
           <p className="text-sm text-muted">
-            Preview · Phases 1–2: seed data and plan actions. The full app comes in Phase 4.
+            Preview · Phases 1–3: seed data, plan actions and simulated AI. The full app comes in Phase 4.
           </p>
         </div>
         <label className="flex items-center gap-2 text-sm text-muted">
@@ -135,8 +153,16 @@ export default function App() {
         </h2>
         <div className="overflow-x-auto pb-2">
           <div className="flex min-w-max gap-2.5">
-            {plan.terms.map((pt) => {
-              const t = ev.terms.find((x) => x.termId === pt.termId)!;
+            {boardTerms.map((pt) => {
+              const t = ev.terms.find((x) => x.termId === pt.termId) ?? {
+                termId: pt.termId,
+                label: labelOfTermId(pt.termId),
+                isSummer: isSummer(pt.termId),
+                isOff: false,
+                credits: 0,
+                load: "No courses" as const,
+              };
+              const after = pendingMoves.length ? creditsIn(suggestion!.plan, pt.termId) : t.credits;
               const termOver = t.credits > MAX_CREDITS;
               return (
                 <Fragment key={pt.termId}>
@@ -154,7 +180,7 @@ export default function App() {
                     <span
                       className={`text-xs font-semibold ${termOver ? "text-bad" : "text-ink-2"}`}
                     >
-                      {t.credits} cr
+                      {after !== t.credits ? `${t.credits} → ${after}` : t.credits} cr
                     </span>
                   </div>
                   {termOver ? (
@@ -169,6 +195,21 @@ export default function App() {
                   {pt.courseIds.map((id) => {
                     const c = courseById.get(id)!;
                     const problems = cardIssues.get(`${pt.termId}|${id}`) ?? [];
+                    const goingTo = leaving.get(id);
+                    if (goingTo) {
+                      return (
+                        <div key={id} className="rounded-lg border border-line bg-ground px-3 py-2">
+                          <span className="mb-1 inline-block rounded bg-[#eef0f3] px-1.5 py-0.5 text-[10px] font-semibold text-muted">
+                            Moves to {slotLabel(goingTo)}
+                          </span>
+                          <div className="flex justify-between text-xs">
+                            <span className="font-bold text-muted line-through">{c.code}</span>
+                            <span className="text-muted">{c.credits} cr</span>
+                          </div>
+                          <div className="text-[13px] leading-snug text-muted">{c.title}</div>
+                        </div>
+                      );
+                    }
                     return (
                       <div
                         key={id}
@@ -202,6 +243,22 @@ export default function App() {
                             {i.title}
                           </div>
                         ))}
+                      </div>
+                    );
+                  })}
+                  {(arriving.get(pt.termId) ?? []).map((m) => {
+                    const c = courseById.get(m.courseId)!;
+                    return (
+                      <div key={`ghost-${m.courseId}`} className="rounded-lg border-2 border-accent bg-[#f5f8fe] px-3 py-2">
+                        <span className="mb-1 inline-block rounded bg-accent-soft px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-accent-ink">
+                          SUGGESTED · from {slotLabel(m.from)}
+                        </span>
+                        <div className="flex justify-between text-xs">
+                          <span className="font-bold text-accent-ink">{c.code}</span>
+                          <span className="text-muted">{c.credits} cr</span>
+                        </div>
+                        <div className="text-[13px] leading-snug">{c.title}</div>
+                        <OfferingNote seasons={c.seasonsOffered} />
                       </div>
                     );
                   })}
@@ -286,6 +343,8 @@ export default function App() {
           </ul>
         </div>
       </section>
+
+      <CrosswalkPreview />
 
       {student.transferMappings.length > 0 && (
         <section className="rounded-xl border border-line bg-white p-5">
@@ -490,6 +549,7 @@ function tagsFor(m: Mapping, tone: "review" | "blocked" | "normal"): { tone: Tag
   const flags = [...m.flags];
   if (m.status === "rejected" && !flags.includes("below_min_grade")) out.push({ tone: "blocked", label: "Rejected by you" });
   if (m.status === "accepted") out.push({ tone: "info", label: "Accepted by you" });
+  if (m.status === "overridden") out.push({ tone: "info", label: "Changed by you" });
   if (tone === "review") {
     // The row's "Needs review" group already gives the status, so the amber tag just names the reason.
     const reason = flags.find((f) => f !== "below_min_grade");
@@ -571,6 +631,9 @@ function FinishMarker({ finishes, termLabel }: { finishes: boolean; termLabel: s
 function MappingDecisionButtons({ m }: { m: Mapping }) {
   const decide = useCrosswalk((s) => s.decideMapping);
   const decided = useCrosswalk((s) => s.decisions[m.id]);
+  const student = useCrosswalk((s) => s.student);
+  const [options, setOptions] = useState<AlternativeMatch[] | null>(null);
+  const [open, setOpen] = useState(false);
   if (m.flags.includes("below_min_grade")) return null;
   const btn = "inline-flex min-h-8 items-center rounded-md px-2.5 text-xs font-semibold";
   if (decided) {
@@ -583,14 +646,53 @@ function MappingDecisionButtons({ m }: { m: Mapping }) {
     );
   }
   if (!needsReview(m)) return null;
+  const choose = () => {
+    setOpen(true);
+    if (!options) aiService.suggestAlternatives(student, m.id).then(setOptions);
+  };
   return (
-    <div className="mt-2 flex gap-1.5">
-      <button type="button" className={`${btn} bg-accent text-white`} onClick={() => decide(m.id, { status: "accepted" })}>
-        Accept
-      </button>
-      <button type="button" className={`${btn} border border-line-strong bg-white text-ink`} onClick={() => decide(m.id, { status: "rejected" })}>
-        Reject
-      </button>
+    <div className="mt-2 flex flex-col gap-2">
+      <div className="flex flex-wrap gap-1.5">
+        <button type="button" className={`${btn} bg-accent text-white`} onClick={() => decide(m.id, { status: "accepted" })}>
+          Accept
+        </button>
+        <button type="button" className={`${btn} border border-line-strong bg-white text-ink`} onClick={() => decide(m.id, { status: "rejected" })}>
+          Reject
+        </button>
+        <button type="button" className={`${btn} border border-line-strong bg-white text-ink`} onClick={open ? () => setOpen(false) : choose}>
+          {open ? "Hide options" : "Choose a different course"}
+        </button>
+      </div>
+      {open && (
+        <div className="rounded-lg border border-line bg-white p-2.5">
+          {!options ? (
+            <span className="text-xs text-muted">Looking for closer matches…</span>
+          ) : options.length === 0 ? (
+            <span className="text-xs text-ink-2">
+              No closer Northgate match found. Elective credit is the best fit, so Accept keeps it that way.
+            </span>
+          ) : (
+            <ul className="flex flex-col gap-2">
+              {options.map((o) => (
+                <li key={o.toCourseId ?? "elective"} className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-col">
+                    <span className="text-xs font-semibold text-ink">{o.label}</span>
+                    <span className="text-xs text-muted">{o.rationale}</span>
+                    <ConfidenceChip band={o.band} confidence={o.confidence} />
+                  </div>
+                  <button
+                    type="button"
+                    className={`${btn} border border-accent bg-white text-accent-ink`}
+                    onClick={() => decide(m.id, { status: "overridden", toCourseId: o.toCourseId })}
+                  >
+                    Use this
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
     </div>
   );
 }
