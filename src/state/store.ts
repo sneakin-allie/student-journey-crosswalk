@@ -67,6 +67,8 @@ export interface CrosswalkState {
   answer: QuestionAnswer | null;
   /** Shown after "Accept all": what was applied, for the confirmation + Undo. */
   applied: { title: string; count: number; finishLabel: string } | null;
+  /** Short confirmation after a change, with Undo (plan §6b "Toast with undo"). */
+  toast: Toast | null;
 
   selectStudent: (studentId: string) => void;
   run: (action: PlanAction) => ScenarioResult;
@@ -87,7 +89,17 @@ export interface CrosswalkState {
   rejectMove: (courseId: string) => void;
   acceptAll: () => void;
   dismissSuggestion: () => void;
+  dismissToast: () => void;
+  undoToast: () => void;
 }
+
+export interface Toast {
+  id: number;
+  message: string;
+  undo: { kind: 'plan' } | { kind: 'mapping'; mappingId: string } | null;
+}
+let toastId = 0;
+const toastFor = (message: string, undo: Toast['undo']): Toast => ({ id: ++toastId, message, undo });
 
 const MAX_HISTORY = 50;
 const knownCourses = new Set(DATA.courses.map((c) => c.id));
@@ -116,7 +128,7 @@ function loadStudent(studentId: string) {
   };
 }
 
-const NO_AI = { thinking: false, suggestion: null, suggestionBase: null, answer: null, applied: null };
+const NO_AI = { thinking: false, suggestion: null, suggestionBase: null, answer: null, applied: null, toast: null };
 /** Increments on every AI request, so a late answer to an old request is ignored. */
 let aiRequest = 0;
 let ai: AiService = aiService;
@@ -170,8 +182,10 @@ export const crosswalkStore = createStore<CrosswalkState>()((set, get) => {
           break;
         }
       }
-      if (result.ok || result.moves.length) commit(result.plan, result);
-      else set({ lastResult: result }); // Show why nothing changed; nothing to undo.
+      if (result.ok || result.moves.length) {
+        commit(result.plan, result);
+        set({ toast: toastFor(result.summary || 'Plan updated.', { kind: 'plan' }) });
+      } else set({ lastResult: result, toast: toastFor(result.reason ?? "That change isn't possible.", null) });
       return result;
     },
 
@@ -186,13 +200,21 @@ export const crosswalkStore = createStore<CrosswalkState>()((set, get) => {
 
     resetToOriginal: () => {
       const { working, original } = get();
-      if (working !== original) commit(original, null);
+      if (working !== original) {
+        commit(original, null);
+        set({ toast: toastFor('Back to the original plan.', { kind: 'plan' }) });
+      }
     },
 
     saveAs: (name) => {
       const { studentId, working } = get();
       const saved = saveScenario(studentId, working, name);
-      set({ scenarios: loadScenarios(studentId, knownCourses), activeScenarioId: saved.id, working: saved.plan });
+      set({
+        scenarios: loadScenarios(studentId, knownCourses),
+        activeScenarioId: saved.id,
+        working: saved.plan,
+        toast: toastFor(`Saved “${saved.name}”.`, null),
+      });
       return saved;
     },
 
@@ -201,7 +223,7 @@ export const crosswalkStore = createStore<CrosswalkState>()((set, get) => {
       const current = scenarios.find((s) => s.id === activeScenarioId);
       if (!current) return null;
       const saved = saveScenario(studentId, working, current.name, current.id);
-      set({ scenarios: loadScenarios(studentId, knownCourses), working: saved.plan });
+      set({ scenarios: loadScenarios(studentId, knownCourses), working: saved.plan, toast: toastFor(`Saved “${saved.name}”.`, null) });
       return saved;
     },
 
@@ -225,7 +247,12 @@ export const crosswalkStore = createStore<CrosswalkState>()((set, get) => {
       const { studentId } = get();
       setMappingDecision(studentId, mappingId, decision);
       const decisions = loadMappingDecisions(studentId);
-      set({ decisions, student: applyMappingDecisions(seedStudent(studentId), decisions) });
+      const words = { accepted: 'Match accepted.', rejected: "Match rejected; those credits won't count.", overridden: 'Match changed.' };
+      set({
+        decisions,
+        student: applyMappingDecisions(seedStudent(studentId), decisions),
+        toast: decision ? toastFor(words[decision.status], { kind: 'mapping', mappingId }) : toastFor('Back to the AI suggestion.', null),
+      });
     },
 
     resetDemo: () => {
@@ -285,12 +312,25 @@ export const crosswalkStore = createStore<CrosswalkState>()((set, get) => {
       if (!suggestion || !suggestion.moves.length) return;
       const next = applyMoves(DATA, student, working, suggestion.moves, offFor(suggestion));
       commit(next, null);
-      set({ applied: { title: suggestion.title, count: suggestion.moves.length, finishLabel: suggestion.after.finishLabel } });
+      set({
+        applied: { title: suggestion.title, count: suggestion.moves.length, finishLabel: suggestion.after.finishLabel },
+        toast: toastFor(`${suggestion.moves.length} ${suggestion.moves.length === 1 ? 'change' : 'changes'} applied. You'd finish in ${suggestion.after.finishLabel}.`, { kind: 'plan' }),
+      });
     },
 
     dismissSuggestion: () => {
       aiRequest++;
       set({ thinking: false, suggestion: null, suggestionBase: null, applied: null });
+    },
+
+    dismissToast: () => set({ toast: null }),
+
+    undoToast: () => {
+      const t = get().toast;
+      if (!t?.undo) return;
+      if (t.undo.kind === 'plan') get().undo();
+      else get().decideMapping(t.undo.mappingId, null);
+      set({ toast: toastFor('Undone.', null) });
     },
   };
 });

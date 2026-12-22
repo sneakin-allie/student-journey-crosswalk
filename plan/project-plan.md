@@ -2,7 +2,7 @@
 
 _Originally scoped as a single planning feature. "Crosswalk" has two meanings here: a data crosswalk maps one system's records onto another's (Riverbend CC → Northgate State), and it's also the path a student walks from one school to the next. The **Pathway Planner** is the first feature within the broader app._
 
-_Status: v1.4. **Phases 1–3 complete** (synthetic data, core engine, simulated AI); the code lives in this folder (see `README.md`). Last updated 2026-12-22._
+_Status: v1.5. **Phases 1–4 complete** (synthetic data, core engine, simulated AI, real screens); the code lives in this folder (see `README.md`). Last updated 2026-12-22._
 
 ---
 
@@ -200,6 +200,17 @@ The app is student-first and organized so the main navigation follows Maya's sto
 | 5 | **Pathway Planner** ⭐ | `/planner` | 4, 5, 7 | Term board, quick actions, ask bar, AI suggestions |
 | 6 | **Compare** | `/planner/compare` | 6 | Original vs. edited plan |
 
+**Built in Phase 4 ✅** (`src/App.tsx`, `src/screens/`, `src/components/ui.tsx`, `src/components/board.tsx`). Routes are hash routes (`#/planner`) so the build runs on any static host. Differences from the spec below:
+- **Quick actions** add "Finish sooner". Each action asks the simulated AI, so the result arrives as a suggestion to accept or reject.
+- **Moving courses:** drag a card by its handle, or use the small move button on the card (a menu of terms; the keyboard and screen-reader route). Drops on the "Add a term" column add the next term.
+- **Data Crosswalk** is a table (rule, raw fields, the student's example, confidence) rather than three columns with connector lines.
+- **Transfer Credits:** "override" is "Choose a different course", which lists AI alternatives instead of a catalog search.
+- **Degree Progress:** groups are always open (not collapsible); the optional prereq chain view isn't built.
+- **Load meter:** accent color up to the 18-credit max, red past it; the load label ("Light", "Normal for you", "Heavy") carries the meaning.
+- **Compare chart:** grouped bars, original orange `#f47230` and edited blue `#257de0`, a solid red 18-credit line, legend, hover tooltip and a "Show as table" view.
+- **Toasts** confirm each change (with Undo where it applies) and close after 7 seconds.
+- **Confirmations** (Reset demo data, Delete a saved plan) are a second click on the same button, not a browser dialog.
+
 ### 0. App shell
 - **Header:** app name, a persistent "Synthetic data" badge, and a **"Viewing as" student switcher dropdown** (all 10 students; Maya is the default).
 - **Left sidebar navigation (collapsible):** sections 1–5 (Compare is reached from the Planner).
@@ -220,7 +231,7 @@ The app is student-first and organized so the main navigation follows Maya's sto
 
 ### 3. Transfer Credits (course equivalency)
 - List or table rows: **Riverbend course (qtr credits) → Northgate equivalent (sem credits)**, plus a confidence chip and rationale.
-- Status per row: Suggested / Accepted / Rejected / Overridden. Actions: accept, reject, or **override** (search Northgate's catalog).
+- Status per row: Suggested / Accepted / Rejected / Overridden. Actions: accept, reject, or **Choose a different course** (AI alternatives).
 - Filters: "Needs review" (low confidence), "Partial sequence," "Accepted."
 - Summary strip: "96 qtr credits → 64.0 sem credits · 19 matched · 1 needs review."
 - Special case: **partial sequences** (e.g. 2 of 3 physics quarters) show as a partial match with guidance.
@@ -257,7 +268,7 @@ The app is student-first and organized so the main navigation follows Maya's sto
 | Term board | `TermBoard`, `TermColumn`, `CourseCard` | Requirement legend (color + shape); columns with credits ("9 → 12 cr" during preview), load meter and label; narrower summer columns (white, solid border); card states: normal, suggested arrival, leaving, moved; empty-term placeholder |
 | Tray & issues | `UnscheduledTray`, `IssuesSummary` | Drop target for unscheduling; "No issues found" or an "Issues (n)" list that opens |
 
-Wired up in the wireframe: switching between the three suggestion-strip states. To build: drag-and-drop, per-move accept/reject, save, and Compare (Phases 2 and 4).
+Wired up in the wireframe: switching between the three suggestion-strip states. Built in the app (Phases 2–4): drag-and-drop, per-move accept/reject, save, and Compare.
 
 ### 6. Compare (original vs. edited)
 - **Metric cards with deltas:** finish term, total terms, average load, heaviest term, and summer terms used.
@@ -269,14 +280,15 @@ Wired up in the wireframe: switching between the three suggestion-strip states. 
 ### Shared UI patterns
 - **AI suggestion card:** AI badge, confidence (High / Med / Low + %), a one-line rationale with a "More" expand, and Accept / Reject buttons. Used in sections 2, 3, and 5.
 - **Source badge:** Riverbend vs. Northgate (color plus label, never color alone).
-- **Tag:** one pill shape for every note; the tone sets color and icon. **Review** (amber, warning icon) means the student should act; **Info** (gray, info icon) is good to know, e.g. Credit shortfall or Partial sequence; **Blocked** (red, x icon) means it didn't count, e.g. Below C · not transferred. Tags sit together under the explanation text. A row in the "Needs review" group gets one amber tag naming only the reason (e.g. "No direct match"); the group heading already gives the status. First built in the Phase 1 preview (`Tag` in `src/App.tsx`); move it to a shared component in Phase 4.
+- **Dropdowns:** one style everywhere, the "Viewing as" look: 40px tall, white, rounded, a strong border, semibold text and a chevron on the right. Shared component: `Select` in `src/components/ui.tsx`. Buttons next to a dropdown match its height.
+- **Tag:** one pill shape for every note; the tone sets color and icon. **Review** (amber, warning icon) means the student should act; **Info** (gray, info icon) is good to know, e.g. Credit shortfall or Partial sequence; **Blocked** (red, x icon) means it didn't count, e.g. Below C · not transferred. Tags sit together under the explanation text. A row in the "Needs review" group gets one amber tag naming only the reason (e.g. "No direct match"); the group heading already gives the status. Shared component: `Tag` in `src/components/ui.tsx`.
 - **Load meter:** a consistent scale used in the Planner and Compare views.
 - **Severity colors:** **red** = breaks the plan (over the credit limit, can't finish, prerequisite out of order, not offered that term); **amber** = needs the student's review; **gray** = good to know. Matches the three Tag tones.
 - **Problems show where they happen:** the affected term column or course card gets a red outline and a red tag; affected metrics turn red with a short reason ("over the 18 max", "2 courses not scheduled"); a summary banner lists each problem as a plain headline (cause first) plus one line on what to do. Unscheduled courses sit in a visible tray, not a text line.
 - **Offering note:** course cards for courses that don't run every fall and spring show a small gray note with a calendar icon ("Spring & summer only", "Fall only"), so it's clear why a course sits where it does. Helper: `offeringNote()` in `src/lib/terms.ts`.
 - **No dashed lines anywhere.** Use solid borders and fills to tell things apart: summer columns are white with a light border; unscheduled courses sit in a light-red tray with a solid border.
 - **Term columns keep a fixed width** (no stretching to fill the row), so the board doesn't jump while dragging and plans compare at the same scale. Open space to the right is part of the timeline.
-- **Finish marker:** an endcap (no divider line; icon and text centered vertically in the column height) right after the finish term, with a graduation-cap icon, "Finish" and the term. If the plan can't finish, it sits after the last term in red ("Can't finish yet · 2 courses not scheduled"). Phase 4 adds an "Add a term" drop column after it.
+- **Finish marker:** an endcap (no divider line; icon and text centered vertically in the column height) right after the finish term, with a graduation-cap icon, "Finish" and the term. If the plan can't finish, it sits after the last term in red ("Can't finish yet · 2 courses not scheduled"). An "Add a term" drop column follows it.
 - **Toast with undo** after any change.
 - **Empty and reset states** for each section.
 
@@ -357,14 +369,16 @@ _All initial open questions are resolved. New questions will be added here as th
 - [x] Preview: Ask box, suggestion card, ghost previews on the board, Data crosswalk section, Choose a different course
 - [x] Checks: `npm run check:ai`
 
-### Phase 4 — UI
-- [ ] App shell and navigation
-- [ ] Student / plan selector
-- [ ] Pathway Planner components per §6b breakdown (`PlanSummary`, `QuickActions`, `AskBar`, `SuggestionPanel`, `TermBoard`, `TermColumn`, `CourseCard`, `UnscheduledTray`, `IssuesSummary`)
-- [ ] Term board with drag-and-drop course cards
-- [ ] Credit totals, load indicators, validation messages
-- [ ] Original vs. edited comparison view
-- [ ] Mapping review screen (accept / reject AI suggestions)
+### Phase 4 — UI ✅
+- [x] App shell and navigation (collapsible sidebar, hash routes, "Reset demo data")
+- [x] Student / plan selector ("Viewing as" in the header; plan selector with save, save as, delete, undo, reset)
+- [x] Pathway Planner components per §6b breakdown (`PlanSummary`, `QuickActions`, `AskBar`, suggestion strip, `TermBoard`, `TermColumn`, `CourseCard`, `UnscheduledTray`, `IssuesSummary`)
+- [x] Term board with drag-and-drop course cards, plus a move button on each card
+- [x] Credit totals, load indicators, validation messages
+- [x] Original vs. edited comparison view
+- [x] Mapping review screen (accept / reject / choose a different course)
+- [x] My Records, Data Crosswalk and Degree Progress screens; toasts with undo
+- [x] Preview page and `src/preview/` removed
 
 ### Phase 5 — Polish & demo
 - [ ] Demo script / walkthrough following Maya's story (§6a)

@@ -1,6 +1,6 @@
 # Project Summary — Higher Ed Student Persona Crosswalk
 
-_Paused 2026-12-01 after Phase 2; Phase 3 (simulated AI) completed 2026-12-22. All data is synthetic._
+_Paused 2026-12-01 after Phase 2; Phase 3 (simulated AI) and Phase 4 (real screens) completed 2026-12-22. All data is synthetic._
 
 ## What we made
 
@@ -17,7 +17,7 @@ _Paused 2026-12-01 after Phase 2; Phase 3 (simulated AI) completed 2026-12-22. A
 - **Plan engine:** degree progress, projected finish term, per-term load labels, and validation (prerequisite order, term offered, credit max, unfinished plans).
 - **Plan actions:** finish by a term, use summer, lighter term, take a term off, move a course, and compare two plans. Saving to the browser, undo, and accept/reject decisions on transfer matches.
 - **Simulated AI (Phase 3):** suggestions with a confidence score, a "why" for each move and trade-offs; per-move Accept/Reject; a "Can I finish by…?" question box; alternative course matches; and Data Crosswalk examples per student. All behind one `aiService` interface a real LLM can replace.
-- **Preview page:** shows any student's plan, problems, transfer credits, data crosswalk and finish marker, with controls and the question box to try it all.
+- **Real screens (Phase 4):** a collapsible sidebar and a "Viewing as" student switcher, plus six screens: My Records, Data Crosswalk, Transfer Credits, Degree Progress, the Pathway Planner (drag-and-drop term board, quick actions, question box, AI suggestions with previews on the board) and Compare plans (metric changes, a credits-per-term chart with a table view, both timelines and the list of moves). Toasts with Undo confirm each change.
 - **Automated checks:** `npm run check` confirms every number in the demo story, every action's result and every AI reply (84 checks, plus a problem check for each of the 10 students).
 
 **Design rules we settled** (in the plan's shared UI patterns): one tag shape with three tones (red = breaks the plan, amber = review, gray = info), problems shown where they happen, a finish marker, fixed-width term columns, no dashed lines, and no "what-if" wording anywhere in the app.
@@ -45,13 +45,14 @@ _Paused 2026-12-01 after Phase 2; Phase 3 (simulated AI) completed 2026-12-22. A
 ## What should happen next
 
 **Right away**
-- Commit Phase 3: `npm run check`, then commit the new `src/ai/` and `src/components/` folders and the changed files.
+- Commit Phase 4: `npm run check`, then commit the new `src/app/`, `src/screens/` and `src/components/` files, the changed `src/App.tsx`, `src/state/store.ts`, `README.md` and plan docs, and the removed `src/preview/` folder.
 
 **Phase 3, simulated AI: done ✅** (details in `project-plan.md` §5.1). An `aiService` interface with a simulated version: plan suggestions with confidence, a "why" per move and trade-offs; per-move Accept/Reject; the "Can I finish by…?" question box; course-match alternatives; and Data Crosswalk examples per student. Checked by `npm run check:ai`.
 
-**Remaining prototype phases** (in `project-plan.md` §10)
-1. **Phase 4, real screens:** the app shell and sidebar, My Records, Data Crosswalk, Transfer Credits (accept, reject or choose a different course), Degree Progress, the Pathway Planner with drag-and-drop, and Compare. Decide whether the wireframe should drop its dashed lines.
-2. **Phase 5, polish:** the demo script, empty and error states, and a final README pass.
+**Phase 4, real screens: done ✅** (details in `project-plan.md` §6b, "Built in Phase 4"). Every screen was checked in a browser with no console errors, and dragging and the move button both work.
+
+**Remaining prototype phase** (in `project-plan.md` §10)
+- **Phase 5, polish:** the demo script following Maya's story, empty and error states, a smaller-screen pass, and a final README pass. Decide whether the wireframe should drop its dashed lines.
 
 **Beyond a prototype**
 - **Real data:** data-sharing agreements with schools, student-privacy compliance (FERPA in the US), and evaluating existing education data standards for the unified format.

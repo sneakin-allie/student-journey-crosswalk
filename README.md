@@ -2,6 +2,19 @@
 
 A prototype that combines records from two synthetic schools, **Riverbend Community College** (quarters) and **Northgate State University** (semesters), into one shared format. It uses those records to power tools built around questions students ask. The first tool is the **Pathway Planner**.
 
+## Screens
+
+| Screen | Route | What it shows |
+|---|---|---|
+| My Records | `#/` | The combined profile: both schools, credits toward 120, projected finish, next steps, and the record history by term (gaps show as "Term off") |
+| Data Crosswalk | `#/crosswalk` | Rules M1–M10 that translate each school's raw fields, each applied to the student's own records; "Show raw record" shows the source rows |
+| Transfer Credits | `#/transfer` | How each Riverbend course counts at Northgate; filters; Accept, Reject or Choose a different course |
+| Degree Progress | `#/progress` | Each requirement group with a progress bar and the status of every course; Gen Ed by area |
+| Pathway Planner | `#/planner` | Plan summary vs the original, quick actions, "Ask about your plan", AI suggestions, and the term board (drag and drop, or the move button on each card) |
+| Compare plans | `#/planner/compare` | Original vs edited: metric changes, credits-per-term chart (with a table view), both timelines, and the list of moves |
+
+Switch students with **Viewing as** in the header. **Reset demo data** at the bottom of the sidebar clears saved plans and decisions.
+
 > **All data is synthetic.** Every student, course, grade and school is invented. No real records are used.
 
 The project plan is in [`plan/project-plan.md`](plan/project-plan.md) and the data format is in [`plan/data-schema.md`](plan/data-schema.md).
@@ -55,12 +68,16 @@ src/
   ai/matches.ts           Course-match suggestions and alternatives
   ai/schemaExamples.ts    Rules M1–M10 applied to a student's own records
   components/ai.tsx       Shared AI UI: AI badge, confidence chip, suggestion and move cards
-  preview/CrosswalkPreview.tsx  Data crosswalk preview (replaced by the Phase 4 screen)
-  preview/PlanActions.tsx Preview controls and Ask box (replaced by Quick actions in Phase 4)
+  components/ui.tsx       Shared UI: tags, requirement labels, source badges, metric tiles, problem banner,
+                          finish marker, cards, progress bars, buttons, toast with undo
+  components/board.tsx    The term board: drag-and-drop (dnd-kit), move button, suggestion previews,
+                          "Add a term" column, unscheduled tray
+  screens/                One file per screen (see Screens above) plus shared.ts helpers
+  app/router.tsx          Hash routes (#/planner etc.), so the build works on any static host
   lib/terms.ts            Term codes, labels and ordering
   lib/credits.ts          Credit and grade conversion, title casing
   data/                   Loads data/ and runs unify() for the app
-  App.tsx                 Preview page (replaced by the real screens in Phase 4)
+  App.tsx                 App shell: collapsible sidebar, page header with the student switcher, toasts
 ```
 
 ## Saved data
