@@ -381,6 +381,7 @@ _All initial open questions are resolved. New questions will be added here as th
 - [x] Preview page and `src/preview/` removed
 
 ### Phase 5 — Polish & demo
+- [x] UI smoke test: `npm run check:ui` (Playwright) walks Maya's story, Taylor's drag, Chris's unscheduled courses, saving, term off and reset; scans every screen for "what-if" wording, dashed lines and console errors
 - [ ] Demo script / walkthrough following Maya's story (§6a)
 - [ ] Empty, error, and reset states
 - [ ] README with setup and data notes (clearly state all data is synthetic)

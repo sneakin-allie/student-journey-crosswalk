@@ -37,7 +37,8 @@ npm run dev          # http://localhost:5173
 | `npm run check:data` | Runs raw → unified → plan engine and checks the demo numbers (Maya's totals, finish terms, issues) |
 | `npm run check:scenarios` | Checks the plan actions, saving and undo against the demo stories (Phase 2) |
 | `npm run check:ai` | Checks the simulated AI: suggestions, questions, course matches, crosswalk examples (Phase 3) |
-| `npm run check` | Typecheck plus all checks; run this before committing |
+| `npm run check:ui` | Builds the app and clicks through Maya's story and the edge-case students in a real browser; also checks for "what-if" wording, dashed lines and console errors. First time: `npx playwright install chromium` |
+| `npm run check` | Typecheck plus the data, scenario and AI checks; run this before committing (run `check:ui` too after UI changes) |
 | `npm run typecheck` | Runs the TypeScript compiler |
 | `npm run build` | Typechecks and builds a static site into `dist/` |
 
@@ -54,6 +55,7 @@ scripts/
   seed/                   Authored catalogs, program, students and rules
   generate-seed.ts        Writes data/ (includes a small prerequisite-aware scheduler)
   check-data.ts           End-to-end data checks
+  check-ui.ts             Browser smoke test of every screen (npm run check:ui)
 src/
   lib/types.ts            Unified types (data-schema.md §2)
   lib/raw.ts              Raw source types (data-schema.md §1)
